@@ -628,6 +628,17 @@ window.INITIAL_DASHBOARD_DATA = {
       "IMDb Link": "https://www.imdb.com/title/tt0032553/"
     },
     {
+      "Official Title": "You Can See Everything",
+      "Spanish Title": "Puedes verlo todo",
+      "Genres": "Documentary",
+      "Release Year": "2026",
+      "Release Date": "2026-10-16",
+      "IMDb Rating": 7.9,
+      "Vromlix Score": 88.5,
+      "Plot Summary": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "IMDb Link": "https://www.imdb.com/title/tt45368240/"
+    },
+    {
       "Official Title": "The Odyssey",
       "Spanish Title": "La odisea",
       "Genres": "Adventure, Action, Fantasy",
@@ -881,6 +892,17 @@ window.INITIAL_DASHBOARD_DATA = {
       "Vromlix Score": 71,
       "Plot Summary": "Georgie and Mandy raise their young family in Texas while navigating the challenges of adulthood, parenting, and marriage.",
       "IMDb Link": "https://www.imdb.com/title/tt31589662/"
+    },
+    {
+      "Official Title": "Stick",
+      "Spanish Title": "Stick: El swing perfecto",
+      "Current Season": 0,
+      "Current Episode": 0,
+      "Show Status": "Returning Series",
+      "Watch Status": "Unstarted",
+      "Vromlix Score": 72,
+      "Plot Summary": "Pryce Cahill was headed for golf greatness when an on-course meltdown derailed his career. Now struggling to stay afloat, he goes all in to mentor Santi—a teenage phenom with immense potential—and maybe save himself.",
+      "IMDb Link": "https://www.imdb.com/title/tt31710249/"
     },
     {
       "Official Title": "Lupin",
@@ -1259,5 +1281,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-11-28 03:17:51"
+  "last_updated": "2026-11-29 01:40:18"
 };
