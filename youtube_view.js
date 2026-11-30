@@ -271,7 +271,7 @@ async function loadYouTubeSummaries() {
         const data = await res.json();
 
         ytUnreadCache = data.unread || [];
-        ytAllCache = data.all_summaries || [];
+        ytAllCache = data.history || data.all_summaries || [];
         ytChannelsCache = data.channels || [];
         const stats = data.stats || {};
         if (data.scan_status) {
@@ -996,10 +996,14 @@ async function handleYouTubeCardAction(videoId, actionType, markWatchedUrl) {
     // Actualización inmediata de la cola local (deslizar el siguiente video al lugar del visto)
     if (actionType === 'watched' || actionType === 'dismiss') {
         setTimeout(() => {
+            const movedItem = ytUnreadCache.find(item => item.video_id === videoId);
             ytUnreadCache = ytUnreadCache.filter(item => item.video_id !== videoId);
+            const newStatus = (actionType === 'watched') ? 'READ_WATCHED' : 'DISMISSED';
             const found = ytAllCache.find(item => item.video_id === videoId);
             if (found) {
-                found.status = (actionType === 'watched') ? 'READ_WATCHED' : 'DISMISSED';
+                found.status = newStatus;
+            } else if (movedItem) {
+                ytAllCache.push({ ...movedItem, status: newStatus });
             }
             const badgeUnread = document.getElementById('yt-metric-unread');
             const pillUnread = document.getElementById('yt-pill-unread-count');
@@ -1113,6 +1117,7 @@ async function triggerYouTubeChannelScan() {
         // Polling no bloqueante en segundo plano (revisa cada 5s sin congelar la pantalla)
         if (ytScanPollTimer) clearInterval(ytScanPollTimer);
         ytScanPollTimer = setInterval(async () => {
+            if (document.hidden) return;
             try {
                 const sRes = await fetch('/api/youtube/scan-status');
                 if (!sRes.ok) return;

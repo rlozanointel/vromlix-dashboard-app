@@ -16,7 +16,9 @@ function initAgentOpsView() {
     }
 }
 
-async function loadAgentActions() {
+let _lastAgentActionsSig = '';
+
+async function loadAgentActions(forceRender = false) {
     const pendingContainer = document.getElementById('agent-pending-container');
     const historyContainer = document.getElementById('agent-history-container');
     const badgePending = document.getElementById('badge-agent-pending');
@@ -28,7 +30,10 @@ async function loadAgentActions() {
     try {
         const res = await fetch('/api/agent/actions');
         if (!res.ok) throw new Error('Error al consultar /api/agent/actions');
-        const data = await res.json();
+        const rawText = await res.text();
+        if (!forceRender && rawText === _lastAgentActionsSig) return;
+        _lastAgentActionsSig = rawText;
+        const data = JSON.parse(rawText);
 
         const pending = data.pending || [];
         const history = data.history || [];
@@ -362,6 +367,11 @@ function escapeHtml(str) {
 }
 
 window.loadAgentActions = loadAgentActions;
-// Actualizar alertas del agente en segundo plano cada 30 segundos
-setInterval(loadAgentActions, 30000);
+// Actualizar alertas del agente en segundo plano cada 30 segundos solo cuando la pestaña está visible
+setInterval(() => {
+    if (!document.hidden) loadAgentActions();
+}, 30000);
+document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) loadAgentActions();
+});
 

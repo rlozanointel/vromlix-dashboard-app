@@ -156,12 +156,15 @@ function initClock() {
         }
     }
 
+    const timeFormatter = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const dateFormatter = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'long', day: 'numeric', month: 'short' });
+    let lastDateDisplay = '';
+
     function updateClock() {
         const now = new Date();
         
         // Format time strictly to Mexico City (Puebla) timezone
-        const options = { timeZone: 'America/Mexico_City', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
-        const parts = new Intl.DateTimeFormat('en-US', options).formatToParts(now);
+        const parts = timeFormatter.formatToParts(now);
         
         let hour = 0, minute = 0, second = 0;
         for (const part of parts) {
@@ -180,26 +183,31 @@ function initClock() {
             timeEl.textContent = `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:${String(second).padStart(2, '0')}`;
         }
         
-        // Clean English Date Display: "Monday 19 Oct" (or "Tuesday 20 Oct")
+        // Clean English Date Display: "Monday 19 Oct" (update DOM only when date changes)
         if (dateEl) {
-            const dateOptions = { timeZone: 'America/Mexico_City', weekday: 'long', day: 'numeric', month: 'short' };
-            const dateParts = new Intl.DateTimeFormat('en-US', dateOptions).formatToParts(now);
+            const dateParts = dateFormatter.formatToParts(now);
             let wDay = '', mDay = '', mMonth = '';
             for (const p of dateParts) {
                 if (p.type === 'weekday') wDay = p.value;
                 if (p.type === 'day') mDay = p.value;
                 if (p.type === 'month') mMonth = p.value;
             }
-            dateEl.textContent = `${wDay} ${mDay} ${mMonth}`;
+            const formattedDate = `${wDay} ${mDay} ${mMonth}`;
+            if (formattedDate !== lastDateDisplay) {
+                lastDateDisplay = formattedDate;
+                dateEl.textContent = formattedDate;
+            }
         }
     }
     
     // Drift-free Epoch Rescheduler (Self-aligning to exact millisecond boundary)
     let clockTimeoutId = null;
     function tickClock() {
-        updateClock();
+        if (!document.hidden) {
+            updateClock();
+        }
         const nowMs = Date.now();
-        const nextDelay = Math.max(25, 1000 - (nowMs % 1000));
+        const nextDelay = document.hidden ? 5000 : Math.max(25, 1000 - (nowMs % 1000));
         clockTimeoutId = setTimeout(tickClock, nextDelay);
     }
 
@@ -2381,6 +2389,8 @@ function initChats() {
     const filterContainer = document.getElementById('chats-domain-filters');
     let allChats = [];
     let activeDomain = 'all';
+    let chatsVisibleLimit = 40;
+    let chatsLoaded = false;
 
     const DOMAINS_CONFIG = [
         { id: 'all', label: 'Todos' },
@@ -2396,7 +2406,7 @@ function initChats() {
     ];
 
     function classifyChat(chat) {
-        const text = ((chat.title || '') + ' ' + (chat.user_text || '') + ' ' + (chat.full_text || '')).toLowerCase();
+        const text = ((chat.title || '') + ' ' + (chat.user_text || '') + ' ' + (chat.assistant_text || '')).toLowerCase();
         for (const d of DOMAINS_CONFIG) {
             if (d.regex && d.regex.test(text)) {
                 return { id: d.id, label: d.label };
@@ -2552,6 +2562,7 @@ function initChats() {
             chip.textContent = `${d.label} (${count})`;
             chip.addEventListener('click', () => {
                 activeDomain = d.id;
+                chatsVisibleLimit = 40;
                 renderFilterChips();
                 const q = searchInput ? searchInput.value.trim() : '';
                 filterChats(q);
@@ -2621,7 +2632,10 @@ function initChats() {
             return;
         }
 
-        chatsToRender.forEach(chat => {
+        const visibleList = chatsToRender.slice(0, chatsVisibleLimit);
+        const fragment = document.createDocumentFragment();
+
+        visibleList.forEach(chat => {
             const domainInfo = classifyChat(chat);
             const isArchived = Boolean(chat.archived);
             const isPinned = Boolean(chat.pinned);
@@ -2695,8 +2709,27 @@ function initChats() {
                     });
             });
 
-            container.appendChild(item);
+            fragment.appendChild(item);
         });
+
+        container.appendChild(fragment);
+
+        if (chatsToRender.length > visibleList.length) {
+            const remaining = chatsToRender.length - visibleList.length;
+            const loadMoreWrap = document.createElement('div');
+            loadMoreWrap.style.cssText = 'text-align: center; padding: 14px 0;';
+            const moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.className = 'chat-domain-chip active';
+            moreBtn.style.cssText = 'padding: 8px 18px; font-size: 0.85rem; cursor: pointer;';
+            moreBtn.textContent = `⬇️ Cargar 40 chats más (${remaining} restantes)`;
+            moreBtn.addEventListener('click', () => {
+                chatsVisibleLimit += 40;
+                renderChats(chatsToRender, query);
+            });
+            loadMoreWrap.appendChild(moreBtn);
+            container.appendChild(loadMoreWrap);
+        }
     }
 
     function filterChats(query) {
@@ -2768,7 +2801,8 @@ function initChats() {
     }
 
     function loadChats() {
-        container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 14px;">Cargando historial de los 180+ chats (limpio y optimizado)...</div>';
+        chatsLoaded = true;
+        container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 14px;">Cargando historial de chats (optimizado)...</div>';
 
         fetch('/api/conversations')
             .then(res => res.json())
@@ -2787,6 +2821,7 @@ function initChats() {
                 filterChats(currentQuery);
             })
             .catch(err => {
+                chatsLoaded = false;
                 console.error("Error loading chats:", err);
                 container.innerHTML = `<div style="color: var(--accent-danger); font-size: 0.85rem; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;"><span>Error al conectar con la API de chats (requiere servidor local activo).</span><button type="button" class="btn-xs-toggle active" onclick="document.getElementById('refresh-chats-btn').click()">↻ Reintentar</button></div>`;
             });
@@ -2794,12 +2829,18 @@ function initChats() {
 
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
+            chatsVisibleLimit = 40;
+            if (!chatsLoaded) {
+                loadChats();
+                return;
+            }
             filterChats(e.target.value.trim());
         });
     }
 
     if (scopeSelect) {
         scopeSelect.addEventListener('change', () => {
+            chatsVisibleLimit = 40;
             const currentQuery = searchInput ? searchInput.value.trim() : '';
             filterChats(currentQuery);
         });
@@ -2807,6 +2848,7 @@ function initChats() {
 
     if (sortSelect) {
         sortSelect.addEventListener('change', () => {
+            chatsVisibleLimit = 40;
             const currentQuery = searchInput ? searchInput.value.trim() : '';
             filterChats(currentQuery);
         });
@@ -2816,7 +2858,20 @@ function initChats() {
         refreshBtn.addEventListener('click', loadChats);
     }
 
-    loadChats();
+    // Carga diferida: no bajar ~2 MB de conversaciones al inicio si el usuario no está en Herramientas -> Chats
+    const herramientasView = document.getElementById('view-herramientas');
+    const toolsBtn = document.querySelector('.nav-tab-btn[data-view="view-herramientas"]');
+    const chatsSubBtn = document.getElementById('btn-subview-tools-chats');
+    const ensureChatsLoaded = () => {
+        if (!chatsLoaded) loadChats();
+    };
+    if (toolsBtn) toolsBtn.addEventListener('click', ensureChatsLoaded);
+    if (chatsSubBtn) chatsSubBtn.addEventListener('click', ensureChatsLoaded);
+    if (herramientasView && herramientasView.classList.contains('active')) {
+        loadChats();
+    } else if (container) {
+        container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 14px;">Los chats se cargan automáticamente al abrir esta pestaña para ahorrar RAM.</div>';
+    }
 }
 
 function activateSubtabGroup(config, activeKey, saveState = true) {
@@ -3843,7 +3898,11 @@ function initTiempo() {
 
     const navTabTiempo = document.querySelector('.nav-tab-btn[data-view="view-tiempo"]');
 
+    let _lastFaviconColor = null;
     function updateDynamicFavicon(color) {
+        const targetColor = color || '#374151';
+        if (targetColor === _lastFaviconColor) return;
+        _lastFaviconColor = targetColor;
         try {
             const canvas = document.createElement('canvas');
             canvas.width = 32;
@@ -3852,7 +3911,7 @@ function initTiempo() {
             ctx.clearRect(0, 0, 32, 32);
             ctx.beginPath();
             ctx.arc(16, 16, 14, 0, 2 * Math.PI);
-            ctx.fillStyle = color || '#374151';
+            ctx.fillStyle = targetColor;
             ctx.fill();
             ctx.lineWidth = 2.5;
             ctx.strokeStyle = '#ffffff';
@@ -3867,8 +3926,10 @@ function initTiempo() {
         } catch (e) {}
     }
 
+    let _lastNavGlowPhase = null;
     function setNavTabGlow(phaseKey) {
-        if (!navTabTiempo) return;
+        if (!navTabTiempo || phaseKey === _lastNavGlowPhase) return;
+        _lastNavGlowPhase = phaseKey;
         navTabTiempo.classList.remove(
             'nav-tiempo-trabajo', 'nav-tiempo-pausa', 'nav-tiempo-calle',
             'nav-tiempo-comida', 'nav-tiempo-ocio', 'nav-tiempo-espiritual', 'nav-tiempo-dormir'
@@ -3878,22 +3939,32 @@ function initTiempo() {
         }
     }
 
+    let _lastLiveStateKey = '';
+    let _lastPomodoroAlertMsg = '';
+    let _lastPomodoroFillColor = '';
+    let _lastPomodoroPct = '';
+
     function updateLiveTimerUI() {
         if (!currentServerState || !currentServerState.active_interval) {
-            if (timerDisplay) timerDisplay.textContent = '00:00:00';
-            if (timerSublabel) timerSublabel.textContent = 'Jornada detenida o en espera';
-            if (activeBadge) {
-                activeBadge.textContent = 'Detenido';
-                activeBadge.className = 'phase-badge phase-detenido';
+            if (_lastLiveStateKey !== 'detenido') {
+                _lastLiveStateKey = 'detenido';
+                if (timerDisplay) timerDisplay.textContent = '00:00:00';
+                if (timerSublabel) timerSublabel.textContent = 'Jornada detenida o en espera';
+                if (activeBadge) {
+                    activeBadge.textContent = 'Detenido';
+                    activeBadge.className = 'phase-badge phase-detenido';
+                }
+                if (heroCard) heroCard.className = 'section-card tiempo-hero-card';
+                if (phaseDot) phaseDot.style.background = 'transparent';
+                if (pomodoroFill) pomodoroFill.style.width = '0%';
+                if (pomodoroAlert) pomodoroAlert.style.display = 'none';
+                _lastPomodoroAlertMsg = '';
+                _lastPomodoroPct = '0%';
+                setNavTabGlow('detenido');
+                updateDynamicFavicon('#6b7280');
+                document.title = 'Vromlix • Dashboard';
+                highlightActiveButton('detenido');
             }
-            if (heroCard) heroCard.className = 'section-card tiempo-hero-card';
-            if (phaseDot) phaseDot.style.background = 'transparent';
-            if (pomodoroFill) pomodoroFill.style.width = '0%';
-            if (pomodoroAlert) pomodoroAlert.style.display = 'none';
-            setNavTabGlow('detenido');
-            updateDynamicFavicon('#6b7280');
-            document.title = 'Vromlix • Dashboard';
-            highlightActiveButton('detenido');
             return;
         }
 
@@ -3902,80 +3973,93 @@ function initTiempo() {
         const elapsed = Math.max(0, nowEpoch - active.start_epoch);
         const timeFormatted = formatSecs(elapsed);
 
-        if (timerDisplay) timerDisplay.textContent = timeFormatted;
+        if (timerDisplay && timerDisplay.textContent !== timeFormatted) {
+            timerDisplay.textContent = timeFormatted;
+        }
 
         const phaseKey = (active.phase || '').toLowerCase();
         const cfg = PHASE_CONFIG[phaseKey] || PHASE_CONFIG['foco'];
+        const stateKey = `${phaseKey}|${active.subtag || ''}|${active.start_iso || ''}`;
 
-        const ignoredSubtags = ['deep_work', 'deepwork', '5min', 'general', 'noche'];
-        const displayTitle = (active.subtag && !ignoredSubtags.includes(active.subtag.toLowerCase())) 
-            ? `${cfg.title} (${active.subtag})` 
-            : cfg.title;
-        if (activeBadge) {
-            activeBadge.textContent = displayTitle;
-            activeBadge.className = `phase-badge ${cfg.class}`;
+        if (stateKey !== _lastLiveStateKey) {
+            _lastLiveStateKey = stateKey;
+            const ignoredSubtags = ['deep_work', 'deepwork', '5min', 'general', 'noche'];
+            const displayTitle = (active.subtag && !ignoredSubtags.includes(active.subtag.toLowerCase())) 
+                ? `${cfg.title} (${active.subtag})` 
+                : cfg.title;
+            if (activeBadge) {
+                activeBadge.textContent = displayTitle;
+                activeBadge.className = `phase-badge ${cfg.class}`;
+            }
+            if (timerSublabel) {
+                timerSublabel.textContent = `${cfg.sub} • Desde ${active.start_iso ? active.start_iso.substring(11, 16) : ''}`;
+            }
+            if (phaseDot) phaseDot.style.background = cfg.color;
+            setNavTabGlow(phaseKey);
+            updateDynamicFavicon(cfg.color);
+            highlightActiveButton(phaseKey);
+            if (heroCard) {
+                heroCard.className = `section-card tiempo-hero-card card-glow-${phaseKey}`;
+            }
         }
-        if (timerSublabel) {
-            timerSublabel.textContent = `${cfg.sub} • Desde ${active.start_iso ? active.start_iso.substring(11, 16) : ''}`;
-        }
-        if (phaseDot) phaseDot.style.background = cfg.color;
-        
-        // Pestaña Nav y Pestaña del Navegador Dinámicas
-        setNavTabGlow(phaseKey);
-        updateDynamicFavicon(cfg.color);
-        document.title = `${timeFormatted} | ${cfg.title} • Vromlix`;
 
-        highlightActiveButton(phaseKey);
-
-        // Dynamic Card Glow & Color Transition
-        if (heroCard) {
-            heroCard.className = `section-card tiempo-hero-card card-glow-${phaseKey}`;
+        const nextTitle = `${timeFormatted} | ${cfg.title} • Vromlix`;
+        if (document.title !== nextTitle) {
+            document.title = nextTitle;
         }
 
         // Pomodoro Progress Bar (0 to 45 mins target)
         if (pomodoroFill) {
+            let nextPct = '0%';
+            let nextFillColor = '';
+            let nextAlertHtml = '';
             if (phaseKey === 'trabajo' || phaseKey === 'foco') {
                 const targetSec = 45 * 60; // 45m deep work
                 const pct = Math.min(100, Math.round((elapsed / targetSec) * 100));
-                pomodoroFill.style.width = `${pct}%`;
-
+                nextPct = `${pct}%`;
                 if (elapsed >= 45 * 60) {
-                    pomodoroFill.style.background = 'var(--accent-warning)';
-                    if (pomodoroAlert) {
-                        pomodoroAlert.style.display = 'block';
-                        pomodoroAlert.innerHTML = `<b>Límite de 45m (${formatShortSecs(elapsed)}):</b> Momento ideal para tomar tu pausa corta de 5 min.`;
-                    }
+                    nextFillColor = 'var(--accent-warning)';
+                    nextAlertHtml = `<b>Límite de 45m (${formatShortSecs(elapsed)}):</b> Momento ideal para tomar tu pausa corta de 5 min.`;
                 } else if (elapsed >= 25 * 60) {
-                    pomodoroFill.style.background = 'var(--accent-primary)';
-                    if (pomodoroAlert) {
-                        pomodoroAlert.style.display = 'block';
-                        pomodoroAlert.innerHTML = `<b>25m cumplidos (${formatShortSecs(elapsed)}):</b> Al cerrar tu idea actual, puedes tomar 5 min de descanso.`;
-                    }
+                    nextFillColor = 'var(--accent-primary)';
+                    nextAlertHtml = `<b>25m cumplidos (${formatShortSecs(elapsed)}):</b> Al cerrar tu idea actual, puedes tomar 5 min de descanso.`;
                 } else {
-                    pomodoroFill.style.background = 'var(--accent-success)';
-                    if (pomodoroAlert) pomodoroAlert.style.display = 'none';
+                    nextFillColor = 'var(--accent-success)';
                 }
             } else if (phaseKey === 'pausa') {
                 const pauseTarget = 5 * 60; // 5 min
                 const pct = Math.min(100, Math.round((elapsed / pauseTarget) * 100));
-                pomodoroFill.style.width = `${pct}%`;
-                pomodoroFill.style.background = 'var(--accent-warning)';
+                nextPct = `${pct}%`;
+                nextFillColor = 'var(--accent-warning)';
                 if (elapsed >= 5 * 60) {
-                    if (pomodoroAlert) {
-                        pomodoroAlert.style.display = 'block';
-                        pomodoroAlert.innerHTML = `<b>Pausa completada (5 min):</b> Listo para volver al foco.`;
-                    }
-                } else {
-                    if (pomodoroAlert) pomodoroAlert.style.display = 'none';
+                    nextAlertHtml = `<b>Pausa completada (5 min):</b> Listo para volver al foco.`;
                 }
-            } else {
-                pomodoroFill.style.width = '0%';
-                if (pomodoroAlert) pomodoroAlert.style.display = 'none';
+            }
+
+            if (nextPct !== _lastPomodoroPct) {
+                _lastPomodoroPct = nextPct;
+                pomodoroFill.style.width = nextPct;
+            }
+            if (nextFillColor && nextFillColor !== _lastPomodoroFillColor) {
+                _lastPomodoroFillColor = nextFillColor;
+                pomodoroFill.style.background = nextFillColor;
+            }
+            if (pomodoroAlert && nextAlertHtml !== _lastPomodoroAlertMsg) {
+                _lastPomodoroAlertMsg = nextAlertHtml;
+                if (nextAlertHtml) {
+                    pomodoroAlert.style.display = 'block';
+                    pomodoroAlert.innerHTML = nextAlertHtml;
+                } else {
+                    pomodoroAlert.style.display = 'none';
+                }
             }
         }
     }
 
+    let _lastHighlightPhase = null;
     function highlightActiveButton(phase) {
+        if (phase === _lastHighlightPhase) return;
+        _lastHighlightPhase = phase;
         document.querySelectorAll('.btn-tiempo-hero, .btn-tiempo-subaction, .btn-sleep-action').forEach(btn => btn.classList.remove('active-phase'));
         let targetId = `btn-phase-${phase}`;
         if (phase === 'foco' || phase === 'trabajo') targetId = 'btn-phase-trabajo';
@@ -4461,24 +4545,32 @@ function initTiempo() {
         });
     };
 
-    function loadServerState() {
+    let _lastServerStateSig = '';
+    function loadServerState(forceRender = false) {
         fetch('/api/time/state')
-            .then(res => res.json())
-            .then(data => {
+            .then(res => res.text())
+            .then(rawText => {
+                if (!forceRender && rawText === _lastServerStateSig) {
+                    return;
+                }
+                const data = JSON.parse(rawText);
                 if (data && !data.error) {
+                    _lastServerStateSig = rawText;
                     renderStats(data);
                     updateLiveTimerUI();
-                    localStorage.setItem('vromlix_time_cached_state', JSON.stringify(data));
+                    localStorage.setItem('vromlix_time_cached_state', rawText);
                     updateSyncBadge(true);
                 }
             })
             .catch(err => {
                 console.log("No se pudo conectar a /api/time/state, usando caché offline:", err);
                 updateSyncBadge(false);
-                try {
-                    const cached = JSON.parse(localStorage.getItem('vromlix_time_cached_state') || 'null');
-                    if (cached) renderStats(cached);
-                } catch(e) {}
+                if (!_lastServerStateSig) {
+                    try {
+                        const cached = JSON.parse(localStorage.getItem('vromlix_time_cached_state') || 'null');
+                        if (cached) renderStats(cached);
+                    } catch(e) {}
+                }
             });
     }
 
@@ -4871,20 +4963,25 @@ function initTiempo() {
         }
     };
 
-    // Auto-ticking interval (1s)
+    // Auto-ticking interval (1s, pausado cuando la pestaña está oculta)
     if (localTickInterval) clearInterval(localTickInterval);
-    localTickInterval = setInterval(updateLiveTimerUI, 1000);
+    localTickInterval = setInterval(() => {
+        if (!document.hidden) updateLiveTimerUI();
+    }, 1000);
 
     // Initial load
-    loadServerState();
+    loadServerState(true);
     loadHistory();
 
-    // Polling periódico continuo (cada 3s) para sincronización en tiempo real con widget y móvil
-    setInterval(loadServerState, 3000);
+    // Polling periódico continuo (cada 3s solo cuando la pestaña está visible)
+    setInterval(() => {
+        if (!document.hidden) loadServerState();
+    }, 3000);
 
     // Re-check on visibilitychange and focus
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
+            updateLiveTimerUI();
             loadServerState();
             loadHistory();
         }
