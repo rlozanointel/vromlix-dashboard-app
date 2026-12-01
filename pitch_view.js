@@ -13,46 +13,50 @@ function initPitchView() {
     initPitchQuickCalculator();
 }
 
-// Filtro rápido por chips temáticos (Soporte multi-categoría para Hick-Hyman)
+// Filtro rápido por chips temáticos (aislado por contenedor .pitch-container)
 function initPitchFilterChips() {
-    const chips = document.querySelectorAll('.pitch-filter-chip');
-    const sections = document.querySelectorAll('.pitch-section-block');
+    document.querySelectorAll('.pitch-container').forEach(container => {
+        const chips = container.querySelectorAll('.pitch-filter-chip');
+        const sections = container.querySelectorAll('.pitch-section-block');
 
-    chips.forEach(chip => {
-        chip.addEventListener('click', () => {
-            chips.forEach(c => c.classList.remove('active'));
-            chip.classList.add('active');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
 
-            const filter = chip.getAttribute('data-pitch-filter') || 'all';
-            const filterList = filter === 'all' ? ['all'] : filter.split(',').map(s => s.trim());
-            sections.forEach(sec => {
-                const secType = sec.getAttribute('data-section-type');
-                if (filter === 'all' || filterList.includes(secType)) {
-                    sec.style.display = 'block';
-                } else {
-                    sec.style.display = 'none';
-                }
+                const filter = chip.getAttribute('data-pitch-filter') || 'all';
+                const filterList = filter === 'all' ? ['all'] : filter.split(',').map(s => s.trim());
+                sections.forEach(sec => {
+                    const secType = sec.getAttribute('data-section-type');
+                    if (filter === 'all' || filterList.includes(secType)) {
+                        sec.style.display = 'block';
+                    } else {
+                        sec.style.display = 'none';
+                    }
+                });
             });
         });
     });
 }
 
-// Buscador dinámico de argumentos y datos
+// Buscador dinámico de argumentos y datos (aislado por contenedor .pitch-container)
 function initPitchSearch() {
-    const searchInput = document.getElementById('pitch-search-input');
-    if (!searchInput) return;
+    document.querySelectorAll('.pitch-container').forEach(container => {
+        const searchInput = container.querySelector('.pitch-search-input, #pitch-search-input');
+        if (!searchInput) return;
 
-    searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase().trim();
-        const cards = document.querySelectorAll('.pitch-searchable');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const cards = container.querySelectorAll('.pitch-searchable');
 
-        cards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            if (query === '' || text.includes(query)) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (query === '' || text.includes(query)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
         });
     });
 }

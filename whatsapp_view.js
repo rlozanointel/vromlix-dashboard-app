@@ -478,11 +478,93 @@
     if (viewer) viewer.style.display = 'none';
   };
 
+  /* -------- Dynamic Audio Glossary UI (Zero-Terminal) -------- */
+  window.waLoadGlossary = async function () {
+    const list = document.getElementById('wa-glossary-list');
+    const badge = document.getElementById('wa-glossary-count');
+    if (!list) return;
+    try {
+      const r = await fetch('/api/audio-glossary');
+      const d = await r.json();
+      if (!d.success || !d.glossary) {
+        list.innerHTML = '<div class="wa-loading-msg">No se pudo cargar el glosario.</div>';
+        return;
+      }
+      const aliases = d.glossary.phonetic_aliases || [];
+      const globals = d.glossary.global_terms || [];
+      if (badge) badge.textContent = String(aliases.length);
+
+      const aliasRows = aliases.map(a => {
+        const vars = (a.variants || []).join(', ');
+        const clue = a.context_clue ? ` <span style="opacity:0.75;">(${escHtml(a.context_clue)})</span>` : '';
+        return `<div class="wa-rec-item" style="padding:8px 10px;">
+          <div class="wa-rec-meta">
+            <div class="wa-rec-name">✅ <b>${escHtml(a.canonical)}</b> ← <span style="color:var(--text-muted);">${escHtml(vars)}</span></div>
+            <div class="wa-rec-sub">${clue || 'Desambiguación contextual activa'}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const termsLine = `<div style="font-size:0.78rem; color:var(--text-muted); padding:6px 4px;">
+        <b>Términos globales (${globals.length}):</b> ${escHtml(globals.join(', '))}
+      </div>`;
+
+      list.innerHTML = aliasRows + termsLine;
+    } catch (e) {
+      list.innerHTML = `<div class="wa-loading-msg">Error cargando glosario: ${escHtml(e.message)}</div>`;
+    }
+  };
+
+  window.waSaveGlossaryAlias = async function () {
+    const wrongEl = document.getElementById('wa-glossary-wrong');
+    const rightEl = document.getElementById('wa-glossary-right');
+    const anchorsEl = document.getElementById('wa-glossary-anchors');
+    const wrong = (wrongEl ? wrongEl.value : '').trim();
+    const right = (rightEl ? rightEl.value : '').trim();
+    const anchors = (anchorsEl ? anchorsEl.value : '').trim();
+
+    if (!right || !wrong) {
+      showWaToast('Escribe la palabra mal entendida y la palabra correcta.');
+      return;
+    }
+
+    try {
+      const r = await fetch('/api/audio-glossary', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'add_alias',
+          canonical: right,
+          variants: wrong,
+          anchors: anchors
+        })
+      });
+      const d = await r.json();
+      if (d.success) {
+        if (wrongEl) wrongEl.value = '';
+        if (rightEl) rightEl.value = '';
+        if (anchorsEl) anchorsEl.value = '';
+        showWaToast(`Regla guardada: "${wrong}" → "${right}"`);
+        await window.waLoadGlossary();
+      } else {
+        showWaToast(d.error || 'Error guardando regla');
+      }
+    } catch (e) {
+      showWaToast('Error guardando glosario: ' + e.message);
+    }
+  };
+
   /* -------- Init on DOMContentLoaded -------- */
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', startWaPolling);
+    document.addEventListener('DOMContentLoaded', () => {
+      startWaPolling();
+      window.waLoadGlossary();
+    });
   } else {
     // Small delay to let app.js finish first
-    setTimeout(startWaPolling, 1500);
+    setTimeout(() => {
+      startWaPolling();
+      window.waLoadGlossary();
+    }, 1500);
   }
 })();
