@@ -518,13 +518,11 @@
   window.waSaveGlossaryAlias = async function () {
     const wrongEl = document.getElementById('wa-glossary-wrong');
     const rightEl = document.getElementById('wa-glossary-right');
-    const anchorsEl = document.getElementById('wa-glossary-anchors');
     const wrong = (wrongEl ? wrongEl.value : '').trim();
     const right = (rightEl ? rightEl.value : '').trim();
-    const anchors = (anchorsEl ? anchorsEl.value : '').trim();
 
     if (!right || !wrong) {
-      showWaToast('Escribe la palabra mal entendida y la palabra correcta.');
+      showWaToast('Escribe la confusión y la palabra correcta.');
       return;
     }
 
@@ -535,15 +533,13 @@
         body: JSON.stringify({
           action: 'add_alias',
           canonical: right,
-          variants: wrong,
-          anchors: anchors
+          variants: wrong
         })
       });
       const d = await r.json();
       if (d.success) {
         if (wrongEl) wrongEl.value = '';
         if (rightEl) rightEl.value = '';
-        if (anchorsEl) anchorsEl.value = '';
         showWaToast(`Regla guardada: "${wrong}" → "${right}"`);
         await window.waLoadGlossary();
       } else {
@@ -551,6 +547,34 @@
       }
     } catch (e) {
       showWaToast('Error guardando glosario: ' + e.message);
+    }
+  };
+
+  window.waAuditTranscripts = async function () {
+    const box = document.getElementById('wa-glossary-audit');
+    if (!box) return;
+    box.style.display = '';
+    box.innerHTML = '<div class="wa-loading-msg">Buscando posibles fallos en transcripciones guardadas...</div>';
+    try {
+      const r = await fetch('/api/audio-glossary?audit=1');
+      const d = await r.json();
+      const items = d.audit_issues || [];
+      if (items.length === 0) {
+        box.innerHTML = '<div class="wa-loading-msg">✅ No se detectaron errores pendientes ni confusiones fonéticas conocidas.</div>';
+        return;
+      }
+      box.innerHTML = items.map(it => {
+        const issuesStr = (it.issues || []).join(' • ');
+        return `<div class="wa-rec-item" style="padding:8px 10px; border-left:3px solid #f59e0b;">
+          <div class="wa-rec-meta">
+            <div class="wa-rec-name">⚠️ <b>${escHtml(it.contact)}</b> — ${escHtml(it.filename)}</div>
+            <div class="wa-rec-sub">${escHtml(issuesStr)} ${it.date ? '· ' + escHtml(it.date) : ''}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">"${escHtml(it.snippet)}"</div>
+          </div>
+        </div>`;
+      }).join('');
+    } catch (e) {
+      box.innerHTML = `<div class="wa-loading-msg">Error auditando chats: ${escHtml(e.message)}</div>`;
     }
   };
 
