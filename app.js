@@ -1761,17 +1761,85 @@ function initPrayers() {
 }
 
 // ==========================================
-// MEDIA (MOVIES & SERIES ASC SCORE, NO AL DÍA, FILTROS Y OCULTADOS)
+// MEDIA (MOVIES & SERIES, QUICK IMDb & HISTORY)
 // ==========================================
+function showMediaToast(message, actions = [], duration = 5500) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+    const toast = document.createElement('div');
+    toast.className = `toast success ${actions.length ? 'has-actions' : ''}`;
+
+    const icon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = message;
+
+    toast.innerHTML = icon;
+    toast.appendChild(msgSpan);
+
+    let timerId = null;
+    const closeToast = () => {
+        if (timerId) clearTimeout(timerId);
+        toast.style.animation = 'slideIn 0.3s reverse ease-in forwards';
+        setTimeout(() => toast.remove(), 300);
+    };
+
+    if (actions.length) {
+        const group = document.createElement('span');
+        group.className = 'toast-action-group';
+        actions.forEach(act => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'toast-action-btn';
+            btn.textContent = act.label;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (typeof act.onClick === 'function') {
+                    act.onClick(closeToast);
+                }
+            });
+            group.appendChild(btn);
+        });
+        toast.appendChild(group);
+    }
+
+    container.appendChild(toast);
+    timerId = setTimeout(closeToast, duration);
+}
+
 function initMedia() {
     const moviesContainer = document.getElementById('movies-container');
     const seriesContainer = document.getElementById('series-container');
-    const tabButtons = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    
+    const historyContainer = document.getElementById('history-container');
+    const tabButtons = document.querySelectorAll('#view-multimedia .tab-btn');
+    const tabPanels = document.querySelectorAll('#view-multimedia .tab-panel');
+
     const showRecentCheckbox = document.getElementById('show-recent-checkbox');
     const toggleHiddenBtn = document.getElementById('toggle-hidden-media-btn');
     const moviesFilterContainer = document.getElementById('movies-filter-container');
+    const scoreFilterSelect = document.getElementById('media-score-filter');
+
+    const smartInput = document.getElementById('media-smart-input');
+    const smartClear = document.getElementById('media-smart-clear');
+    const smartPanel = document.getElementById('media-smart-panel');
+    const historyFilterChips = document.querySelectorAll('.media-history-chip');
+
+    const editModal = document.getElementById('media-edit-modal');
+    const closeEditModalBtn = document.getElementById('close-media-modal-btn');
+    const cancelEditModalBtn = document.getElementById('cancel-media-modal-btn');
+    const saveEditModalBtn = document.getElementById('save-media-modal-btn');
+    const modalBadge = document.getElementById('media-modal-badge');
+    const modalTitle = document.getElementById('media-modal-title');
+    const modalStatus = document.getElementById('media-modal-status');
+    const modalSeriesRow = document.getElementById('media-modal-series-row');
+    const modalSeason = document.getElementById('media-modal-season');
+    const modalEpisode = document.getElementById('media-modal-episode');
+    const modalDate = document.getElementById('media-modal-date');
+    const modalDatePills = document.querySelectorAll('#media-edit-modal .media-date-pill');
+    const modalNotes = document.getElementById('media-modal-notes');
+    const modalFuture = document.getElementById('media-modal-future');
+    const modalShowStatusWrap = document.getElementById('media-modal-showstatus-wrap');
+    const modalShowStatus = document.getElementById('media-modal-showstatus');
+    const modalAdvanced = document.getElementById('media-modal-advanced');
 
     const pendingHiddenTitles = [
         'The Odyssey',
@@ -1799,9 +1867,52 @@ function initMedia() {
             localStorage.setItem('hiddenMediaTitles', JSON.stringify(hiddenTitles));
         }
     }
+
     let showHidden = false;
     let showRecent = localStorage.getItem('showRecent') !== 'false';
-    let mediaData = { movies: [], series: [] };
+    let historyFilter = 'all';
+    let searchQuery = '';
+    let canWriteMedia = false;
+    let mediaData = { movies: [], series: [], history: [] };
+    let currentEditItem = null;
+    let datePresetNull = false;
+    let smartCheckSeq = 0;
+
+    function getLocalISODate(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+    }
+
+    function extractAllImdbIds(text) {
+        const matches = String(text || '').match(/tt\d{5,12}/g) || [];
+        return [...new Set(matches)];
+    }
+
+    function getDisplayTitleHTML(item) {
+        const title = item['Official Title'] || 'Título Desconocido';
+        const rawSpanish = (item['Spanish Title'] || '').trim();
+        return (rawSpanish && rawSpanish !== title)
+            ? `${escapeHTML(title)} <span style="font-size: 0.78rem; font-weight: normal; opacity: 0.85; color: var(--accent-secondary);">(${escapeHTML(rawSpanish)})</span>`
+            : escapeHTML(title);
+    }
+
+    function matchesSearch(item, q) {
+        if (!q) return true;
+        const low = q.toLowerCase();
+        const hay = [
+            item['Official Title'],
+            item['Spanish Title'],
+            item['Genres'],
+            item['IMDb Link'],
+            item['imdb_id'],
+            item['Release Year']
+        ].map(v => String(v || '').toLowerCase()).join(' ');
+        return hay.includes(low);
+    }
 
     if (showRecentCheckbox) {
         showRecentCheckbox.checked = showRecent;
@@ -1812,53 +1923,79 @@ function initMedia() {
         });
     }
 
-    const scoreFilterSelect = document.getElementById('media-score-filter');
     if (scoreFilterSelect) {
-        scoreFilterSelect.addEventListener('change', () => {
+        scoreFilterSelect.addEventListener('change', () => renderMedia());
+    }
+
+    if (toggleHiddenBtn) {
+        toggleHiddenBtn.addEventListener('click', () => {
+            showHidden = !showHidden;
+            toggleHiddenBtn.classList.toggle('active', showHidden);
+            toggleHiddenBtn.textContent = showHidden ? 'Ocultar Ocultos' : 'Mostrar Ocultos';
             renderMedia();
         });
     }
-
-    toggleHiddenBtn.addEventListener('click', () => {
-        showHidden = !showHidden;
-        toggleHiddenBtn.classList.toggle('active', showHidden);
-        toggleHiddenBtn.textContent = showHidden ? 'Ocultar Ocultos' : 'Mostrar Ocultos';
-        renderMedia();
-    });
 
     tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             tabButtons.forEach(b => b.classList.remove('active'));
             tabPanels.forEach(p => p.classList.remove('active'));
-            
+
             btn.classList.add('active');
             const targetId = btn.getAttribute('data-tab');
-            document.getElementById(targetId).classList.add('active');
-            
-            moviesFilterContainer.style.display = (targetId === 'tab-movies') ? 'flex' : 'none';
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) targetEl.classList.add('active');
+
+            if (moviesFilterContainer) {
+                moviesFilterContainer.style.display = (targetId === 'tab-movies') ? 'flex' : 'none';
+            }
+            if (toggleHiddenBtn) {
+                toggleHiddenBtn.style.display = (targetId === 'tab-history') ? 'none' : '';
+            }
+            if (!extractAllImdbIds(smartInput ? smartInput.value : '').length && searchQuery) {
+                renderSearchMatchesPanel(searchQuery);
+            }
         });
     });
 
-    moviesFilterContainer.style.display = 'flex';
+    historyFilterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            historyFilterChips.forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            historyFilter = chip.getAttribute('data-history-filter') || 'all';
+            renderHistory(mediaData.history);
+        });
+    });
+
+    if (moviesFilterContainer) {
+        moviesFilterContainer.style.display = 'flex';
+    }
 
     function fetchMedia() {
-        fetch('/api/movies')
+        return fetch('/api/movies')
             .then(res => res.json())
             .then(data => {
                 if (data.error) {
-                    moviesContainer.innerHTML = `<div style="color: var(--accent-warning); font-size: 0.85rem; grid-column: 1/-1;">${data.error}</div>`;
-                    seriesContainer.innerHTML = `<div style="color: var(--accent-warning); font-size: 0.85rem; grid-column: 1/-1;">${data.error}</div>`;
+                    moviesContainer.innerHTML = `<div style="color: var(--accent-warning); font-size: 0.85rem; grid-column: 1/-1;">${escapeHTML(data.error)}</div>`;
+                    seriesContainer.innerHTML = `<div style="color: var(--accent-warning); font-size: 0.85rem; grid-column: 1/-1;">${escapeHTML(data.error)}</div>`;
                     return;
                 }
-                mediaData = data;
+                canWriteMedia = true;
+                mediaData = {
+                    movies: data.movies || [],
+                    series: data.series || [],
+                    history: data.history || []
+                };
                 renderMedia();
             })
             .catch(err => {
                 console.warn("API de multimedia no disponible, usando respaldo PWA:", err);
+                canWriteMedia = false;
                 if (window.INITIAL_DASHBOARD_DATA && (window.INITIAL_DASHBOARD_DATA.movies || window.INITIAL_DASHBOARD_DATA.series)) {
                     mediaData = {
                         movies: window.INITIAL_DASHBOARD_DATA.movies || [],
-                        series: window.INITIAL_DASHBOARD_DATA.series || []
+                        series: window.INITIAL_DASHBOARD_DATA.series || [],
+                        history: window.INITIAL_DASHBOARD_DATA.history || []
                     };
                     renderMedia();
                 } else {
@@ -1892,14 +2029,10 @@ function initMedia() {
             try {
                 const ok = document.execCommand('copy');
                 document.body.removeChild(ta);
-                if (ok) {
-                    showToast(`Título copiado: "${text}"`);
-                } else {
-                    showToast('Error al copiar título', 'error');
-                }
+                if (ok) showToast(`Título copiado: "${text}"`);
+                else showToast('Error al copiar título', 'error');
             } catch (e) {
                 document.body.removeChild(ta);
-                console.error('Error al copiar título (fallback):', e);
                 showToast('Error al copiar título', 'error');
             }
         };
@@ -1913,9 +2046,638 @@ function initMedia() {
         }
     }
 
+    function postMediaUpdate(payload) {
+        return fetch('/api/movies/update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }).then(r => r.json());
+    }
+
+    function postMediaAdd(payload) {
+        return fetch('/api/movies/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        }).then(r => r.json());
+    }
+
+    function handleQuickWatched(item) {
+        if (!canWriteMedia) {
+            showToast('Disponible solo con el servidor local encendido.', 'error');
+            return;
+        }
+        const title = item['Official Title'] || 'Título';
+        const link = item['IMDb Link'] || '';
+        postMediaUpdate({
+            imdb_link: link,
+            imdb_id: item.imdb_id,
+            action: 'mark_watched',
+            completion_date: 'today'
+        }).then(res => {
+            if (!res.success) {
+                showToast(res.error || 'No se pudo actualizar', 'error');
+                return;
+            }
+            const prevState = res.previous_state;
+            const updatedItem = res.item || item;
+            fetchMedia();
+            showMediaToast(`Vista hoy: "${title}"`, [
+                {
+                    label: '¿Fue ayer?',
+                    onClick: (closeToast) => {
+                        postMediaUpdate({
+                            imdb_link: link,
+                            imdb_id: item.imdb_id,
+                            action: 'mark_watched',
+                            completion_date: 'yesterday'
+                        }).then(r2 => {
+                            if (r2.success) {
+                                fetchMedia();
+                                closeToast();
+                                showToast(`Guardado con fecha de ayer: "${title}"`);
+                            }
+                        });
+                    }
+                },
+                {
+                    label: 'Fecha',
+                    onClick: (closeToast) => {
+                        closeToast();
+                        openEditModal(updatedItem);
+                    }
+                },
+                {
+                    label: 'Deshacer',
+                    onClick: (closeToast) => {
+                        postMediaUpdate({
+                            imdb_link: link,
+                            imdb_id: item.imdb_id,
+                            action: 'restore',
+                            previous_state: prevState
+                        }).then(r2 => {
+                            if (r2.success) {
+                                fetchMedia();
+                                closeToast();
+                                showToast(`Restaurado: "${title}"`);
+                            }
+                        });
+                    }
+                }
+            ]);
+        }).catch(() => showToast('Error de conexión al guardar.', 'error'));
+    }
+
+    function handleQuickNextEpisode(show) {
+        if (!canWriteMedia) {
+            showToast('Disponible solo con el servidor local encendido.', 'error');
+            return;
+        }
+        const title = show['Official Title'] || 'Serie';
+        const link = show['IMDb Link'] || '';
+        postMediaUpdate({
+            imdb_link: link,
+            imdb_id: show.imdb_id,
+            action: 'next_episode',
+            completion_date: 'today'
+        }).then(res => {
+            if (!res.success) {
+                showToast(res.error || 'No se pudo actualizar', 'error');
+                return;
+            }
+            const prevState = res.previous_state;
+            const updated = res.item || show;
+            const s = updated['Current Season'];
+            const e = updated['Current Episode'];
+            fetchMedia();
+            showMediaToast(`${title}: T${s} E${e} (hoy)`, [
+                {
+                    label: '¿Fue ayer?',
+                    onClick: (closeToast) => {
+                        postMediaUpdate({
+                            imdb_link: link,
+                            imdb_id: show.imdb_id,
+                            completion_date: 'yesterday'
+                        }).then(r2 => {
+                            if (r2.success) {
+                                fetchMedia();
+                                closeToast();
+                                showToast(`${title} T${s} E${e} guardado con fecha de ayer.`);
+                            }
+                        });
+                    }
+                },
+                {
+                    label: 'Editar',
+                    onClick: (closeToast) => {
+                        closeToast();
+                        openEditModal(updated);
+                    }
+                },
+                {
+                    label: 'Deshacer',
+                    onClick: (closeToast) => {
+                        postMediaUpdate({
+                            imdb_link: link,
+                            imdb_id: show.imdb_id,
+                            action: 'restore',
+                            previous_state: prevState
+                        }).then(r2 => {
+                            if (r2.success) {
+                                fetchMedia();
+                                closeToast();
+                                showToast(`Restaurado: "${title}"`);
+                            }
+                        });
+                    }
+                }
+            ]);
+        }).catch(() => showToast('Error de conexión al guardar.', 'error'));
+    }
+
+    // ==========================================
+    // MODAL COMPACTO DE EDICIÓN
+    // ==========================================
+    function syncDatePills() {
+        const val = modalDate ? modalDate.value : '';
+        const today = getLocalISODate(0);
+        const yesterday = getLocalISODate(-1);
+        modalDatePills.forEach(pill => {
+            const p = pill.getAttribute('data-date-preset');
+            const isActive = (p === 'today' && !datePresetNull && val === today)
+                || (p === 'yesterday' && !datePresetNull && val === yesterday)
+                || (p === 'null' && datePresetNull);
+            pill.classList.toggle('active', isActive);
+        });
+    }
+
+    function openEditModal(item) {
+        if (!editModal) return;
+        currentEditItem = item;
+        const isSeries = (item['Media Category'] === 'Series');
+        modalBadge.textContent = isSeries ? 'Serie' : 'Película';
+        modalTitle.textContent = item['Official Title'] || 'Título';
+        modalStatus.value = item['Watch Status'] || 'Unstarted';
+
+        modalSeriesRow.style.display = isSeries ? 'grid' : 'none';
+        modalShowStatusWrap.style.display = isSeries ? 'block' : 'none';
+        if (isSeries) {
+            modalSeason.value = item['Current Season'] ?? 0;
+            modalEpisode.value = item['Current Episode'] ?? 0;
+            modalShowStatus.value = item['Show Status'] || 'Returning Series';
+        }
+
+        const cDate = (item['Completion Date'] || '').trim();
+        if (cDate) {
+            datePresetNull = false;
+            modalDate.value = cDate;
+        } else {
+            datePresetNull = true;
+            modalDate.value = '';
+        }
+        syncDatePills();
+
+        modalNotes.value = item['Notas De Seguimiento'] || '';
+        modalFuture.value = item['Future Release Info'] || '';
+        if (modalAdvanced) modalAdvanced.open = false;
+
+        editModal.classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+        if (editModal) editModal.classList.add('hidden');
+        currentEditItem = null;
+    }
+
+    if (closeEditModalBtn) closeEditModalBtn.addEventListener('click', closeEditModal);
+    if (cancelEditModalBtn) cancelEditModalBtn.addEventListener('click', closeEditModal);
+    if (editModal) {
+        editModal.addEventListener('click', (e) => {
+            if (e.target === editModal) closeEditModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && editModal && !editModal.classList.contains('hidden')) {
+            closeEditModal();
+        }
+    });
+
+    modalDatePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            const p = pill.getAttribute('data-date-preset');
+            if (p === 'today') {
+                datePresetNull = false;
+                modalDate.value = getLocalISODate(0);
+            } else if (p === 'yesterday') {
+                datePresetNull = false;
+                modalDate.value = getLocalISODate(-1);
+            } else if (p === 'null') {
+                datePresetNull = true;
+                modalDate.value = '';
+            }
+            syncDatePills();
+        });
+    });
+
+    if (modalDate) {
+        modalDate.addEventListener('input', () => {
+            datePresetNull = !modalDate.value;
+            syncDatePills();
+        });
+    }
+
+    if (saveEditModalBtn) {
+        saveEditModalBtn.addEventListener('click', () => {
+            if (!currentEditItem || !canWriteMedia) return;
+            const isSeries = (currentEditItem['Media Category'] === 'Series');
+            const payload = {
+                imdb_link: currentEditItem['IMDb Link'],
+                imdb_id: currentEditItem.imdb_id,
+                watch_status: modalStatus.value,
+                completion_date: datePresetNull ? 'NULL' : (modalDate.value || 'NULL'),
+                notes: modalNotes.value,
+                future_release_info: modalFuture.value
+            };
+            if (isSeries) {
+                payload.season = parseInt(modalSeason.value || '0', 10);
+                payload.episode = parseInt(modalEpisode.value || '0', 10);
+                payload.show_status = modalShowStatus.value;
+            }
+            saveEditModalBtn.disabled = true;
+            saveEditModalBtn.textContent = 'Guardando...';
+            postMediaUpdate(payload).then(res => {
+                saveEditModalBtn.disabled = false;
+                saveEditModalBtn.textContent = 'Guardar';
+                if (!res.success) {
+                    showToast(res.error || 'Error al guardar', 'error');
+                    return;
+                }
+                closeEditModal();
+                fetchMedia().then(() => {
+                    if (smartInput && smartInput.value.trim()) {
+                        handleSmartInput();
+                    }
+                });
+                showToast(`Actualizado: "${currentEditItem['Official Title']}"`);
+            }).catch(() => {
+                saveEditModalBtn.disabled = false;
+                saveEditModalBtn.textContent = 'Guardar';
+                showToast('Error de conexión', 'error');
+            });
+        });
+    }
+
+    // ==========================================
+    // BARRA ÚNICA INTELIGENTE (IMDb + BÚSQUEDA)
+    // ==========================================
+    function clearSmartPanel() {
+        if (!smartPanel) return;
+        smartPanel.innerHTML = '';
+        smartPanel.classList.add('hidden');
+    }
+
+    function findLocalByImdbId(tid) {
+        const all = [...mediaData.movies, ...mediaData.series, ...mediaData.history];
+        return all.find(item => (item.imdb_id || '') === tid || String(item['IMDb Link'] || '').includes(`/${tid}`));
+    }
+
+    function renderExistingImdbBanner(item) {
+        if (!smartPanel) return;
+        const title = item['Official Title'] || 'Título';
+        const isSeries = item['Media Category'] === 'Series';
+        const status = item['Watch Status'] || 'Unstarted';
+        const cDate = item['Completion Date'] ? ` · ${item['Completion Date']}` : '';
+        const prog = isSeries ? ` · T${item['Current Season'] ?? 0} E${item['Current Episode'] ?? 0}` : '';
+
+        smartPanel.classList.remove('hidden');
+        smartPanel.innerHTML = `
+            <div class="media-smart-row">
+                <div class="media-smart-info">
+                    <span class="media-tag" style="background: rgba(56, 189, 248, 0.14); color: var(--accent-primary); border-color: rgba(56, 189, 248, 0.35);">Ya en catálogo</span>
+                    <span class="media-smart-title">${getDisplayTitleHTML(item)}</span>
+                    <span class="media-tag">${escapeHTML(status)}${escapeHTML(prog)}${escapeHTML(cDate)}</span>
+                </div>
+                <div class="media-smart-actions" id="smart-existing-actions"></div>
+            </div>
+        `;
+        const actWrap = document.getElementById('smart-existing-actions');
+        if (!actWrap || !canWriteMedia) return;
+
+        if (!isSeries && status === 'Unstarted') {
+            const bToday = document.createElement('button');
+            bToday.className = 'media-pill-btn success';
+            bToday.textContent = '✓ Vista hoy';
+            bToday.addEventListener('click', () => handleQuickWatched(item));
+            actWrap.appendChild(bToday);
+        } else if (isSeries && status !== 'Completed') {
+            const bNext = document.createElement('button');
+            bNext.className = 'media-pill-btn success';
+            bNext.textContent = '+1 Ep hoy';
+            bNext.addEventListener('click', () => handleQuickNextEpisode(item));
+            actWrap.appendChild(bNext);
+        }
+
+        const bEdit = document.createElement('button');
+        bEdit.className = 'media-pill-btn';
+        bEdit.textContent = 'Editar';
+        bEdit.addEventListener('click', () => openEditModal(item));
+        actWrap.appendChild(bEdit);
+    }
+
+    function renderNewImdbPreview(tid, preview) {
+        if (!smartPanel) return;
+        const isSeries = preview['Media Category'] === 'Series';
+        const score = preview['Vromlix Score'] != null ? ` · VS: ${preview['Vromlix Score']}` : '';
+        const year = preview['Release Year'] ? ` (${escapeHTML(preview['Release Year'])})` : '';
+        let selectedDateMode = 'today';
+
+        smartPanel.classList.remove('hidden');
+        smartPanel.innerHTML = `
+            <div class="media-smart-row">
+                <div class="media-smart-info">
+                    <span class="media-tag">${isSeries ? 'Serie' : 'Película'}</span>
+                    <span class="media-smart-title">${getDisplayTitleHTML(preview)}${year}</span>
+                    <span class="media-tag">${escapeHTML((preview['Genres'] || '').split(',')[0] || 'Sin género')}${escapeHTML(score)}</span>
+                </div>
+                <div class="media-smart-actions">
+                    <button type="button" class="media-pill-btn primary" id="smart-add-unstarted">+ Para ver</button>
+                    <button type="button" class="media-pill-btn success" id="smart-add-watched">✓ Ya la vi</button>
+                </div>
+            </div>
+            <div class="media-smart-row" style="font-size: 0.78rem; color: var(--text-muted);">
+                <div class="media-smart-actions">
+                    <span>Si ya la viste:</span>
+                    <button type="button" class="media-pill-btn active" data-smart-date="today">Hoy</button>
+                    <button type="button" class="media-pill-btn" data-smart-date="yesterday">Ayer</button>
+                    <button type="button" class="media-pill-btn" data-smart-date="null">Sin fecha</button>
+                    <input type="date" id="smart-custom-date" class="media-inline-date">
+                </div>
+                ${isSeries ? `
+                <div class="media-smart-actions">
+                    <label>T <input type="number" min="1" id="smart-series-s" class="media-inline-num" value="1"></label>
+                    <label>E <input type="number" min="1" id="smart-series-e" class="media-inline-num" value="1"></label>
+                </div>` : ''}
+            </div>
+        `;
+
+        const customDateEl = document.getElementById('smart-custom-date');
+        const dateBtns = smartPanel.querySelectorAll('[data-smart-date]');
+        dateBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedDateMode = btn.getAttribute('data-smart-date');
+                if (customDateEl) customDateEl.value = '';
+                dateBtns.forEach(b => b.classList.toggle('active', b === btn));
+            });
+        });
+        if (customDateEl) {
+            customDateEl.addEventListener('input', () => {
+                if (customDateEl.value) {
+                    selectedDateMode = customDateEl.value;
+                    dateBtns.forEach(b => b.classList.remove('active'));
+                }
+            });
+        }
+
+        const btnUnstarted = document.getElementById('smart-add-unstarted');
+        const btnWatched = document.getElementById('smart-add-watched');
+
+        function submitNew(asWatched) {
+            if (!canWriteMedia) return;
+            btnUnstarted.disabled = true;
+            btnWatched.disabled = true;
+            const payload = {
+                imdb_ids: [tid],
+                category: preview['Media Category'],
+                watch_status: asWatched ? (isSeries ? 'Watching' : 'Completed') : 'Unstarted'
+            };
+            if (asWatched) {
+                payload.completion_date = selectedDateMode;
+                if (isSeries) {
+                    const sEl = document.getElementById('smart-series-s');
+                    const eEl = document.getElementById('smart-series-e');
+                    payload.season = parseInt((sEl && sEl.value) || '1', 10);
+                    payload.episode = parseInt((eEl && eEl.value) || '1', 10);
+                }
+            }
+            postMediaAdd(payload).then(res => {
+                if (!res.success) {
+                    showToast(res.error || 'No se pudo agregar', 'error');
+                    btnUnstarted.disabled = false;
+                    btnWatched.disabled = false;
+                    return;
+                }
+                if (smartInput) smartInput.value = '';
+                if (smartClear) smartClear.classList.add('hidden');
+                clearSmartPanel();
+                searchQuery = '';
+                fetchMedia();
+                showToast(asWatched ? `Registrada como vista: "${preview['Official Title']}"` : `Agregada para ver: "${preview['Official Title']}"`);
+            }).catch(() => {
+                showToast('Error de conexión', 'error');
+                btnUnstarted.disabled = false;
+                btnWatched.disabled = false;
+            });
+        }
+
+        btnUnstarted.addEventListener('click', () => submitNew(false));
+        btnWatched.addEventListener('click', () => submitNew(true));
+    }
+
+    function renderBatchImdbBanner(checkRes) {
+        if (!smartPanel) return;
+        const missing = checkRes.missing || [];
+        const existing = checkRes.existing || [];
+        smartPanel.classList.remove('hidden');
+
+        const existingNames = existing.map(e => `${e['Official Title']} (${e['Watch Status']})`).join(', ');
+        smartPanel.innerHTML = `
+            <div class="media-smart-row">
+                <div class="media-smart-info">
+                    <span class="media-smart-title">Detectados ${checkRes.ids.length} enlaces IMDb</span>
+                    <span class="media-tag">${missing.length} nuevos · ${existing.length} ya estaban</span>
+                </div>
+                <div class="media-smart-actions">
+                    ${missing.length && canWriteMedia ? `<button type="button" class="media-pill-btn primary" id="smart-add-batch">+ Agregar ${missing.length} para ver</button>` : ''}
+                </div>
+            </div>
+            ${existingNames ? `<div style="font-size: 0.78rem; color: var(--text-muted);">Ya en catálogo: ${escapeHTML(existingNames)}</div>` : ''}
+        `;
+
+        const batchBtn = document.getElementById('smart-add-batch');
+        if (batchBtn) {
+            batchBtn.addEventListener('click', () => {
+                batchBtn.disabled = true;
+                batchBtn.textContent = 'Agregando...';
+                postMediaAdd({ imdb_ids: missing, watch_status: 'Unstarted' }).then(res => {
+                    if (!res.success) {
+                        showToast(res.error || 'Error en lote', 'error');
+                        batchBtn.disabled = false;
+                        return;
+                    }
+                    if (smartInput) smartInput.value = '';
+                    if (smartClear) smartClear.classList.add('hidden');
+                    clearSmartPanel();
+                    searchQuery = '';
+                    fetchMedia();
+                    showToast(`Agregadas ${(res.added || []).length} nuevas al catálogo.`);
+                }).catch(() => {
+                    batchBtn.disabled = false;
+                    showToast('Error de conexión', 'error');
+                });
+            });
+        }
+    }
+
+    function renderSearchMatchesPanel(q) {
+        if (!smartPanel) return;
+        const activeTab = document.querySelector('#view-multimedia .tab-btn.active')?.getAttribute('data-tab') || 'tab-movies';
+        const otherItems = [];
+        if (activeTab !== 'tab-movies') {
+            mediaData.movies.filter(m => matchesSearch(m, q)).forEach(m => otherItems.push({ where: 'Películas', item: m }));
+        }
+        if (activeTab !== 'tab-series') {
+            mediaData.series.filter(s => matchesSearch(s, q)).forEach(s => otherItems.push({ where: 'Series', item: s }));
+        }
+        if (activeTab !== 'tab-history') {
+            mediaData.history.filter(h => matchesSearch(h, q)).forEach(h => otherItems.push({ where: 'Historial', item: h }));
+        }
+
+        if (!otherItems.length) {
+            clearSmartPanel();
+            return;
+        }
+
+        smartPanel.classList.remove('hidden');
+        smartPanel.innerHTML = '';
+        otherItems.slice(0, 4).forEach(({ where, item }) => {
+            const row = document.createElement('div');
+            row.className = 'media-smart-row';
+            const status = item['Watch Status'] || '';
+            const cDate = item['Completion Date'] ? ` · ${item['Completion Date']}` : '';
+            const prog = item['Media Category'] === 'Series' ? ` · T${item['Current Season'] ?? 0} E${item['Current Episode'] ?? 0}` : '';
+            row.innerHTML = `
+                <div class="media-smart-info">
+                    <span class="media-tag">${escapeHTML(where)}</span>
+                    <span class="media-smart-title">${getDisplayTitleHTML(item)}</span>
+                    <span class="media-tag">${escapeHTML(status)}${escapeHTML(prog)}${escapeHTML(cDate)}</span>
+                </div>
+            `;
+            if (canWriteMedia) {
+                const act = document.createElement('div');
+                act.className = 'media-smart-actions';
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'media-pill-btn';
+                editBtn.textContent = 'Editar';
+                editBtn.addEventListener('click', () => openEditModal(item));
+                act.appendChild(editBtn);
+                row.appendChild(act);
+            }
+            smartPanel.appendChild(row);
+        });
+    }
+
+    function handleSmartInput() {
+        const raw = (smartInput ? smartInput.value : '').trim();
+        if (smartClear) smartClear.classList.toggle('hidden', !raw);
+
+        if (!raw) {
+            searchQuery = '';
+            clearSmartPanel();
+            renderMedia();
+            return;
+        }
+
+        const ids = extractAllImdbIds(raw);
+        if (!ids.length) {
+            searchQuery = raw;
+            renderMedia();
+            renderSearchMatchesPanel(raw);
+            return;
+        }
+
+        searchQuery = '';
+        renderMedia();
+
+        if (!canWriteMedia) {
+            const found = findLocalByImdbId(ids[0]);
+            if (found) renderExistingImdbBanner(found);
+            else {
+                smartPanel.classList.remove('hidden');
+                smartPanel.innerHTML = `<div style="color: var(--text-muted);">No aparece en el respaldo offline (${escapeHTML(ids[0])}). Para agregar títulos abre localhost:8080 en tu laptop.</div>`;
+            }
+            return;
+        }
+
+        const seq = ++smartCheckSeq;
+        if (ids.length === 1) {
+            const localFound = findLocalByImdbId(ids[0]);
+            if (localFound) {
+                renderExistingImdbBanner(localFound);
+                return;
+            }
+            smartPanel.classList.remove('hidden');
+            smartPanel.innerHTML = `<div style="color: var(--text-muted);">Consultando ${escapeHTML(ids[0])} en IMDb/TMDB...</div>`;
+            fetch('/api/movies/check', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: raw, preview: true })
+            })
+                .then(r => r.json())
+                .then(res => {
+                    if (seq !== smartCheckSeq) return;
+                    if (res.existing && res.existing.length) {
+                        renderExistingImdbBanner(res.existing[0]);
+                    } else if (res.preview) {
+                        renderNewImdbPreview(ids[0], res.preview);
+                    } else {
+                        smartPanel.innerHTML = `<div style="color: var(--accent-warning);">No se encontró información para ${escapeHTML(ids[0])}.</div>`;
+                    }
+                })
+                .catch(() => {
+                    if (seq === smartCheckSeq) {
+                        smartPanel.innerHTML = `<div style="color: var(--accent-danger);">Error consultando ${escapeHTML(ids[0])}.</div>`;
+                    }
+                });
+        } else {
+            smartPanel.classList.remove('hidden');
+            smartPanel.innerHTML = `<div style="color: var(--text-muted);">Verificando ${ids.length} enlaces IMDb...</div>`;
+            fetch('/api/movies/check', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: raw, preview: false })
+            })
+                .then(r => r.json())
+                .then(res => {
+                    if (seq !== smartCheckSeq) return;
+                    renderBatchImdbBanner(res);
+                })
+                .catch(() => {
+                    if (seq === smartCheckSeq) {
+                        smartPanel.innerHTML = `<div style="color: var(--accent-danger);">Error verificando enlaces.</div>`;
+                    }
+                });
+        }
+    }
+
+    if (smartInput) {
+        smartInput.addEventListener('input', debounce(handleSmartInput, 220));
+        smartInput.addEventListener('paste', () => setTimeout(handleSmartInput, 20));
+    }
+    if (smartClear) {
+        smartClear.addEventListener('click', () => {
+            if (smartInput) smartInput.value = '';
+            smartClear.classList.add('hidden');
+            searchQuery = '';
+            clearSmartPanel();
+            renderMedia();
+        });
+    }
+
     function renderMedia() {
         renderMovies(mediaData.movies);
         renderSeries(mediaData.series);
+        renderHistory(mediaData.history);
     }
 
     function parseReleaseDate(dateStr) {
@@ -1924,20 +2686,12 @@ function initMedia() {
         if (dateStr === '' || dateStr.toLowerCase() === 'none' || dateStr.toLowerCase() === 'n/a') {
             return null;
         }
-        
-        // Try YYYY-MM-DD
         if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
             const parts = dateStr.split('-');
             return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
         }
-        
-        // Try parsing with new Date() for formats like "06 Feb 2027"
         const parsed = new Date(dateStr);
-        if (!isNaN(parsed.getTime())) {
-            return parsed;
-        }
-        
-        return null;
+        return !isNaN(parsed.getTime()) ? parsed : null;
     }
 
     function parseReleaseYear(yearStr) {
@@ -1950,9 +2704,7 @@ function initMedia() {
         const parsedDate = parseReleaseDate(releaseDate);
         if (parsedDate) {
             const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-            const monthStr = months[parsedDate.getMonth()];
-            const yearShort = String(parsedDate.getFullYear()).substring(2);
-            return `${monthStr}-${yearShort}`;
+            return `${months[parsedDate.getMonth()]}-${String(parsedDate.getFullYear()).substring(2)}`;
         }
         return releaseYear || 'N/A';
     }
@@ -1961,7 +2713,6 @@ function initMedia() {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
-        // 1. Prioridad: Future Release Info (VOD / Digital target date o Pausa de estudio)
         if (futureReleaseInfo && typeof futureReleaseInfo === 'string') {
             const friLower = futureReleaseInfo.toLowerCase();
             if (friLower.includes('pausada') || friLower.includes('cancelad') || friLower.includes('enlatada')) {
@@ -1971,56 +2722,101 @@ function initMedia() {
             if (dateMatch) {
                 const vodParts = dateMatch[1].split('-');
                 const vodDate = new Date(parseInt(vodParts[0], 10), parseInt(vodParts[1], 10) - 1, parseInt(vodParts[2], 10));
-                // +5 días de colchón para ripeo y subtítulos en español (Regla Rogelio)
                 vodDate.setDate(vodDate.getDate() + 5);
                 vodDate.setHours(0, 0, 0, 0);
-                if (today < vodDate) {
-                    return 'futuro';
-                }
+                if (today < vodDate) return 'futuro';
             }
         }
 
-        // 2. Determinar ventana de días según el tipo de película (Calibración Rogelio)
         const tLower = (officialTitle || '').toLowerCase();
-        let thresholdDays = 125; // Estrenos comerciales estándar (120 + 5 días)
-
-        // Películas de autor de festivales (Cannes, Berlín, Venecia, MUBI, Neon)
+        let thresholdDays = 125;
         const festivalTitles = ['fjord', 'fatherland', 'patria', 'yellow letters', 'gelbe briefe', 'salvation', 'kurtuluş', 'kurtulus'];
-        if (festivalTitles.some(f => tLower.includes(f))) {
-            thresholdDays = 185; // Festivales internacionales: 180 + 5 días
-        } else if (tLower.includes('odyssey') || tLower.includes('odisea')) {
-            thresholdDays = 135; // Blockbuster con ventana extendida Nolan: 130 + 5 días
-        }
+        if (festivalTitles.some(f => tLower.includes(f))) thresholdDays = 185;
+        else if (tLower.includes('odyssey') || tLower.includes('odisea')) thresholdDays = 135;
 
-        // 3. Evaluar Release Date exacta
         const parsedDate = parseReleaseDate(releaseDate);
         if (parsedDate) {
             parsedDate.setHours(0, 0, 0, 0);
-            if (parsedDate > today) {
-                return 'futuro';
-            }
-            const diffTime = today - parsedDate;
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-            if (diffDays < thresholdDays) {
-                return 'reciente';
-            } else {
-                return 'disponible';
-            }
+            if (parsedDate > today) return 'futuro';
+            const diffDays = Math.ceil((today - parsedDate) / (1000 * 60 * 60 * 24));
+            return diffDays < thresholdDays ? 'reciente' : 'disponible';
         }
 
-        // 4. Fallback por año (Solución definitiva para proyectos futuros sin fecha exacta)
         const parsedYear = parseReleaseYear(releaseYear);
         if (parsedYear !== null) {
-            // Películas modernas (2020 en adelante) sin fecha exacta NO están estrenadas (ej. Horizon 3, Otro día sin mexicanos)
-            if (parsedYear >= 2020) {
-                return 'futuro';
-            }
-            // Películas clásicas históricas anteriores a 2020 (ej. 1954, 1960, 1969)
-            return 'disponible';
+            return parsedYear >= 2020 ? 'futuro' : 'disponible';
+        }
+        return 'futuro';
+    }
+
+    function buildTopActions(item, { showWatchBtn = false, showEditBtn = false, showHideBtn = true, isHidden = false } = {}) {
+        const title = item['Official Title'] || 'Título Desconocido';
+        const imdbLink = item['IMDb Link'] || '';
+        const topActions = document.createElement('div');
+        topActions.className = 'media-top-actions';
+
+        if (showWatchBtn && canWriteMedia) {
+            const watchBtn = document.createElement('button');
+            watchBtn.type = 'button';
+            watchBtn.className = 'media-action-btn watch-btn';
+            watchBtn.title = 'Marcar como vista hoy';
+            watchBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>`;
+            watchBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleQuickWatched(item);
+            });
+            topActions.appendChild(watchBtn);
         }
 
-        // Por defecto: si no hay datos de estreno, es futuro
-        return 'futuro';
+        if (showEditBtn && canWriteMedia) {
+            const editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'media-action-btn edit-btn';
+            editBtn.title = 'Editar estado, fecha o notas';
+            editBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`;
+            editBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openEditModal(item);
+            });
+            topActions.appendChild(editBtn);
+        }
+
+        if (imdbLink) {
+            const imdbBtn = document.createElement('a');
+            imdbBtn.href = imdbLink;
+            imdbBtn.target = '_blank';
+            imdbBtn.rel = 'noopener';
+            imdbBtn.className = 'media-imdb-icon-btn';
+            imdbBtn.title = 'Abrir en IMDb (póster y detalles)';
+            imdbBtn.innerHTML = '🌐';
+            imdbBtn.addEventListener('click', (e) => e.stopPropagation());
+            topActions.appendChild(imdbBtn);
+        }
+
+        if (showHideBtn) {
+            const hideBtn = document.createElement('button');
+            hideBtn.type = 'button';
+            hideBtn.className = `hide-media-btn ${isHidden ? 'unhide-mode' : ''}`;
+            hideBtn.title = isHidden ? 'Volver a mostrar en el listado' : 'Esconder de mi tablero';
+            hideBtn.innerHTML = isHidden
+                ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
+                : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+            hideBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleHideTitle(title);
+            });
+            topActions.appendChild(hideBtn);
+        }
+
+        return topActions;
+    }
+
+    function passesScoreFilter(item) {
+        const numScore = (typeof item['Vromlix Score'] === 'number') ? item['Vromlix Score'] : parseFloat(item['Vromlix Score']);
+        const selectedScore = scoreFilterSelect ? scoreFilterSelect.value : 'all';
+        if (selectedScore === 'top80' && (isNaN(numScore) || numScore < 80)) return false;
+        if (selectedScore === 'top70' && (isNaN(numScore) || numScore < 70)) return false;
+        return true;
     }
 
     function renderMovies(movies) {
@@ -2038,71 +2834,40 @@ function initMedia() {
             const futureInfo = movie['Future Release Info'] || '';
             const isHidden = hiddenTitles.includes(title);
 
+            if (!matchesSearch(movie, searchQuery)) return;
             const status = getAvailabilityStatus(releaseDate, year, futureInfo, title);
-
-            // Futuro: nunca se muestran
-            if (status === 'futuro') {
-                return;
+            if (!searchQuery) {
+                if (status === 'futuro') return;
+                if (status === 'reciente' && !showRecent) return;
             }
-
-            // Reciente: se muestran solo si showRecent está activo (marcado)
-            if (status === 'reciente' && !showRecent) {
-                return;
-            }
-
-            if (isHidden && !showHidden) {
-                return;
-            }
-
-            const numScore = (typeof movie['Vromlix Score'] === 'number') ? movie['Vromlix Score'] : parseFloat(movie['Vromlix Score']);
-            const selectedScore = scoreFilterSelect ? scoreFilterSelect.value : 'all';
-            if (selectedScore === 'top80' && (isNaN(numScore) || numScore < 80)) {
-                return;
-            }
-            if (selectedScore === 'top70' && (isNaN(numScore) || numScore < 70)) {
-                return;
-            }
+            if (isHidden && !showHidden && !searchQuery) return;
+            if (!passesScoreFilter(movie)) return;
 
             renderedCount++;
             const card = document.createElement('div');
             card.className = `media-item ${isHidden ? 'hidden-state' : ''}`;
-            
+
             const genre = movie['Genres'] || 'Sin género';
-            const rating = movie['IMDb Rating'] || '0.0';
             const score = movie['Vromlix Score'] !== null ? movie['Vromlix Score'] : 'N/A';
             const plot = movie['Plot Summary'] || '';
-
-            const hideBtn = document.createElement('button');
-            hideBtn.className = `hide-media-btn ${isHidden ? 'unhide-mode' : ''}`;
-            hideBtn.title = isHidden ? 'Volver a mostrar en el listado' : 'Esconder de mi tablero';
-            hideBtn.innerHTML = isHidden 
-                ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
-                : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
-            
-            hideBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleHideTitle(title);
-            });
-
             const estreno = getCompactReleaseDate(releaseDate, year);
+
             let statusBadge = '';
-            if (status === 'reciente') {
+            if (status === 'futuro') {
+                statusBadge = `<span class="media-tag" style="background: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3);">🔴 Futuro</span>`;
+            } else if (status === 'reciente') {
                 statusBadge = `<span class="media-tag status-reciente" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">🟡 Reciente</span>`;
-            } else if (status === 'disponible') {
+            } else {
                 statusBadge = `<span class="media-tag status-disponible" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">🟢 Disponible</span>`;
             }
 
-            const imdbLink = movie['IMDb Link'] || '';
             const rawSpanish = (movie['Spanish Title'] || '').trim();
             const spanishTitle = rawSpanish || title;
-            const displayTitleHTML = (rawSpanish && rawSpanish !== title)
-                ? `${escapeHTML(title)} <span style="font-size: 0.78rem; font-weight: normal; opacity: 0.85; color: var(--accent-secondary);">(${escapeHTML(rawSpanish)})</span>`
-                : escapeHTML(title);
 
             card.innerHTML = `
-                <div class="media-title" title="Haz clic para copiar en español: ${escapeHTML(spanishTitle)}">${displayTitleHTML}</div>
+                <div class="media-title" title="Haz clic para copiar en español: ${escapeHTML(spanishTitle)}">${getDisplayTitleHTML(movie)}</div>
                 <div class="media-meta" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px;">
-                    <span class="media-tag" title="Fecha de estreno">${estreno}</span>
+                    <span class="media-tag" title="Fecha de estreno">${escapeHTML(estreno)}</span>
                     ${statusBadge}
                     <span class="media-tag" style="max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="Género">${escapeHTML(genre.split(',')[0])}</span>
                 </div>
@@ -2111,7 +2876,7 @@ function initMedia() {
                 </div>
                 ${plot ? `<div class="media-plot-overlay"><p>${escapeHTML(plot)}</p></div>` : ''}
             `;
-            
+
             const movieTitleEl = card.querySelector('.media-title');
             if (movieTitleEl) {
                 movieTitleEl.addEventListener('click', (e) => {
@@ -2120,24 +2885,7 @@ function initMedia() {
                 });
             }
 
-            const topActions = document.createElement('div');
-            topActions.className = 'media-top-actions';
-            topActions.style.cssText = 'position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; align-items: center; z-index: 30;';
-
-            if (imdbLink) {
-                const imdbBtn = document.createElement('a');
-                imdbBtn.href = imdbLink;
-                imdbBtn.target = '_blank';
-                imdbBtn.rel = 'noopener';
-                imdbBtn.className = 'media-imdb-icon-btn';
-                imdbBtn.title = 'Abrir en IMDb (póster y detalles)';
-                imdbBtn.innerHTML = '🌐';
-                imdbBtn.addEventListener('click', (e) => e.stopPropagation());
-                topActions.appendChild(imdbBtn);
-            }
-
-            topActions.appendChild(hideBtn);
-            card.appendChild(topActions);
+            card.appendChild(buildTopActions(movie, { showWatchBtn: true, showHideBtn: true, isHidden }));
             moviesContainer.appendChild(card);
         });
 
@@ -2158,18 +2906,9 @@ function initMedia() {
             const title = show['Official Title'] || 'Título Desconocido';
             const isHidden = hiddenTitles.includes(title);
 
-            if (isHidden && !showHidden) {
-                return;
-            }
-
-            const numScore = (typeof show['Vromlix Score'] === 'number') ? show['Vromlix Score'] : parseFloat(show['Vromlix Score']);
-            const selectedScore = scoreFilterSelect ? scoreFilterSelect.value : 'all';
-            if (selectedScore === 'top80' && (isNaN(numScore) || numScore < 80)) {
-                return;
-            }
-            if (selectedScore === 'top70' && (isNaN(numScore) || numScore < 70)) {
-                return;
-            }
+            if (!matchesSearch(show, searchQuery)) return;
+            if (isHidden && !showHidden && !searchQuery) return;
+            if (!passesScoreFilter(show)) return;
 
             renderedCount++;
             const card = document.createElement('div');
@@ -2181,30 +2920,14 @@ function initMedia() {
             const watchStatus = show['Watch Status'] || 'N/A';
             const score = show['Vromlix Score'] !== null ? show['Vromlix Score'] : 'N/A';
             const plot = show['Plot Summary'] || '';
-            const imdbLink = show['IMDb Link'] || '';
-
-            const hideBtn = document.createElement('button');
-            hideBtn.className = `hide-media-btn ${isHidden ? 'unhide-mode' : ''}`;
-            hideBtn.title = isHidden ? 'Volver a mostrar en el listado' : 'Esconder de mi tablero';
-            hideBtn.innerHTML = isHidden 
-                ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`
-                : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
-            
-            hideBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleHideTitle(title);
-            });
-
             const rawSpanish = (show['Spanish Title'] || '').trim();
             const spanishTitle = rawSpanish || title;
-            const displayTitleHTML = (rawSpanish && rawSpanish !== title)
-                ? `${escapeHTML(title)} <span style="font-size: 0.78rem; font-weight: normal; opacity: 0.85; color: var(--accent-secondary);">(${escapeHTML(rawSpanish)})</span>`
-                : escapeHTML(title);
 
             card.innerHTML = `
-                <div class="media-title" title="Haz clic para copiar en español: ${escapeHTML(spanishTitle)}">${displayTitleHTML}</div>
+                <div class="media-title" title="Haz clic para copiar en español: ${escapeHTML(spanishTitle)}">${getDisplayTitleHTML(show)}</div>
                 <div class="media-meta" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px;">
-                    <span class="media-tag" style="color: var(--accent-primary);">Progreso: T${season} E${episode}</span>
+                    <button type="button" class="media-progress-btn" title="Editar temporada, capítulo, fecha o nota">Progreso: T${season} E${episode}</button>
+                    ${canWriteMedia ? `<button type="button" class="media-ep-plus-btn" title="Marcar siguiente capítulo visto hoy">+1</button>` : ''}
                     <span class="media-tag">${escapeHTML(watchStatus)}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
@@ -2213,7 +2936,7 @@ function initMedia() {
                 </div>
                 ${plot ? `<div class="media-plot-overlay"><p>${escapeHTML(plot)}</p></div>` : ''}
             `;
-            
+
             const seriesTitleEl = card.querySelector('.media-title');
             if (seriesTitleEl) {
                 seriesTitleEl.addEventListener('click', (e) => {
@@ -2222,29 +2945,90 @@ function initMedia() {
                 });
             }
 
-            const topActions = document.createElement('div');
-            topActions.className = 'media-top-actions';
-            topActions.style.cssText = 'position: absolute; top: 8px; right: 8px; display: flex; gap: 6px; align-items: center; z-index: 30;';
-
-            if (imdbLink) {
-                const imdbBtn = document.createElement('a');
-                imdbBtn.href = imdbLink;
-                imdbBtn.target = '_blank';
-                imdbBtn.rel = 'noopener';
-                imdbBtn.className = 'media-imdb-icon-btn';
-                imdbBtn.title = 'Abrir en IMDb (póster y detalles)';
-                imdbBtn.innerHTML = '🌐';
-                imdbBtn.addEventListener('click', (e) => e.stopPropagation());
-                topActions.appendChild(imdbBtn);
+            const progBtn = card.querySelector('.media-progress-btn');
+            if (progBtn && canWriteMedia) {
+                progBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openEditModal(show);
+                });
             }
 
-            topActions.appendChild(hideBtn);
-            card.appendChild(topActions);
+            const plusBtn = card.querySelector('.media-ep-plus-btn');
+            if (plusBtn) {
+                plusBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    handleQuickNextEpisode(show);
+                });
+            }
+
+            card.appendChild(buildTopActions(show, { showWatchBtn: true, showHideBtn: true, isHidden }));
             seriesContainer.appendChild(card);
         });
 
         if (renderedCount === 0) {
             seriesContainer.innerHTML = '<div style="color: hsl(220, 15%, 55%); font-size: 0.85rem; grid-column: 1/-1;">No hay series que coincidan con los filtros seleccionados.</div>';
+        }
+    }
+
+    function renderHistory(history) {
+        if (!historyContainer) return;
+        historyContainer.innerHTML = '';
+        if (!history || history.length === 0) {
+            historyContainer.innerHTML = '<div style="color: hsl(220, 15%, 55%); font-size: 0.85rem; grid-column: 1/-1;">Aún no hay registros en el historial.</div>';
+            return;
+        }
+
+        let renderedCount = 0;
+        const limit = searchQuery ? 100 : 60;
+        for (const item of history) {
+            if (renderedCount >= limit) break;
+            if (!matchesSearch(item, searchQuery)) continue;
+            if (!passesScoreFilter(item)) continue;
+            const isSeries = item['Media Category'] === 'Series';
+            if (historyFilter === 'movies' && isSeries) continue;
+            if (historyFilter === 'series' && !isSeries) continue;
+
+            renderedCount++;
+            const card = document.createElement('div');
+            card.className = 'media-item';
+
+            const title = item['Official Title'] || 'Título Desconocido';
+            const rawSpanish = (item['Spanish Title'] || '').trim();
+            const spanishTitle = rawSpanish || title;
+            const cDate = item['Completion Date'] || 'Sin fecha';
+            const watchStatus = item['Watch Status'] || 'Completed';
+            const score = item['Vromlix Score'] !== null ? item['Vromlix Score'] : 'N/A';
+            const plot = item['Plot Summary'] || '';
+            const prog = isSeries ? `<span class="media-tag" style="color: var(--accent-primary);">T${item['Current Season'] ?? 0} E${item['Current Episode'] ?? 0}</span>` : '';
+
+            card.innerHTML = `
+                <div class="media-title" title="Haz clic para copiar en español: ${escapeHTML(spanishTitle)}">${getDisplayTitleHTML(item)}</div>
+                <div class="media-meta" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px;">
+                    <span class="media-tag">${escapeHTML(cDate)}</span>
+                    ${prog}
+                    <span class="media-tag">${escapeHTML(watchStatus)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+                    <div style="font-size: 0.7rem; color: hsl(220, 15%, 60%);">${isSeries ? 'Serie' : 'Película'}</div>
+                    <div class="media-score">VS: <span>${score}</span></div>
+                </div>
+                ${plot ? `<div class="media-plot-overlay"><p>${escapeHTML(plot)}</p></div>` : ''}
+            `;
+
+            const titleEl = card.querySelector('.media-title');
+            if (titleEl) {
+                titleEl.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyMediaTitle(spanishTitle);
+                });
+            }
+
+            card.appendChild(buildTopActions(item, { showEditBtn: true, showHideBtn: false }));
+            historyContainer.appendChild(card);
+        }
+
+        if (renderedCount === 0) {
+            historyContainer.innerHTML = '<div style="color: hsl(220, 15%, 55%); font-size: 0.85rem; grid-column: 1/-1;">Sin coincidencias en el historial.</div>';
         }
     }
 

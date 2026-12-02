@@ -550,26 +550,54 @@
     }
   };
 
+  window.waQuickAddAlias = async function (wrongEncoded, rightEncoded) {
+    const wrong = decodeURIComponent(wrongEncoded);
+    const right = decodeURIComponent(rightEncoded);
+    try {
+      const r = await fetch('/api/audio-glossary', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add_alias', canonical: right, variants: wrong })
+      });
+      const d = await r.json();
+      if (d.success) {
+        showWaToast(`Regla agregada: "${wrong}" → "${right}"`);
+        await window.waLoadGlossary();
+        await window.waAuditTranscripts();
+      } else {
+        showWaToast(d.error || 'Error guardando regla');
+      }
+    } catch (e) {
+      showWaToast('Error guardando regla: ' + e.message);
+    }
+  };
+
   window.waAuditTranscripts = async function () {
     const box = document.getElementById('wa-glossary-audit');
     if (!box) return;
     box.style.display = '';
-    box.innerHTML = '<div class="wa-loading-msg">Buscando posibles fallos en transcripciones guardadas...</div>';
+    box.innerHTML = '<div class="wa-loading-msg">Analizando coherencia de transcripciones con Gemini Flash-Lite...</div>';
     try {
       const r = await fetch('/api/audio-glossary?audit=1');
       const d = await r.json();
       const items = d.audit_issues || [];
       if (items.length === 0) {
-        box.innerHTML = '<div class="wa-loading-msg">✅ No se detectaron errores pendientes ni confusiones fonéticas conocidas.</div>';
+        box.innerHTML = '<div class="wa-loading-msg">✅ No se detectaron incoherencias ni confusiones fonéticas en las transcripciones auditadas.</div>';
         return;
       }
       box.innerHTML = items.map(it => {
         const issuesStr = (it.issues || []).join(' • ');
+        const sugBtns = (it.suggestions || []).map(s => {
+          const wEnc = encodeURIComponent(s.wrong || '');
+          const rEnc = encodeURIComponent(s.right || '');
+          return `<button type="button" class="wa-rec-action-btn" style="margin-top:4px;" onclick="window.waQuickAddAlias('${wEnc}', '${rEnc}')">➕ "${escHtml(s.wrong)}" → "${escHtml(s.right)}"</button>`;
+        }).join(' ');
         return `<div class="wa-rec-item" style="padding:8px 10px; border-left:3px solid #f59e0b;">
           <div class="wa-rec-meta">
             <div class="wa-rec-name">⚠️ <b>${escHtml(it.contact)}</b> — ${escHtml(it.filename)}</div>
             <div class="wa-rec-sub">${escHtml(issuesStr)} ${it.date ? '· ' + escHtml(it.date) : ''}</div>
             <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">"${escHtml(it.snippet)}"</div>
+            ${sugBtns ? `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">${sugBtns}</div>` : ''}
           </div>
         </div>`;
       }).join('');

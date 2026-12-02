@@ -2169,18 +2169,30 @@
                                 <input type="checkbox" id="show-recent-checkbox"> Mostrar Recientes
                             </label>
                             <select id="media-score-filter" class="translator-select" style="padding: 4px 8px; font-size: 0.8rem; height: 32px; background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 6px;">
-                                <option value="all">🎬 Todos los Scores</option>
-                                <option value="top80">⭐ Vromlix Score ≥ 80</option>
-                                <option value="top70">✨ Vromlix Score ≥ 70</option>
+                                <option value="all">Todos los Scores</option>
+                                <option value="top80">Vromlix Score ≥ 80</option>
+                                <option value="top70">Vromlix Score ≥ 70</option>
                             </select>
                             <button id="toggle-hidden-media-btn" class="btn-text-action" title="Mostrar/Ocultar títulos que has escondido">Mostrar Ocultos</button>
                             
                             <div class="tab-selectors">
                                 <button class="tab-btn active" data-tab="tab-movies">Películas</button>
                                 <button class="tab-btn" data-tab="tab-series">Series</button>
+                                <button class="tab-btn" data-tab="tab-history">Historial</button>
                             </div>
                         </div>
                     </div>
+
+                    <!-- BARRA ÚNICA INTELIGENTE (IMDb + BÚSQUEDA GLOBAL) -->
+                    <div class="media-smart-bar-wrap">
+                        <div class="media-smart-input-box">
+                            <svg class="media-smart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="media-smart-input" class="media-smart-input" placeholder="Pega enlace(s) de IMDb o busca un título..." autocomplete="off">
+                            <button type="button" id="media-smart-clear" class="media-smart-clear hidden" title="Limpiar">×</button>
+                        </div>
+                        <div id="media-smart-panel" class="media-smart-panel hidden"></div>
+                    </div>
+
                     <div class="card-content scrollable-content" style="max-height: 550px;">
                         <div id="tab-movies" class="tab-panel active">
                             <div class="media-grid" id="movies-container">
@@ -2189,6 +2201,16 @@
                         </div>
                         <div id="tab-series" class="tab-panel">
                             <div class="media-grid" id="series-container">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                        <div id="tab-history" class="tab-panel">
+                            <div class="media-history-filters" id="media-history-filters">
+                                <button type="button" class="media-history-chip active" data-history-filter="all">Todas</button>
+                                <button type="button" class="media-history-chip" data-history-filter="movies">Películas vistas</button>
+                                <button type="button" class="media-history-chip" data-history-filter="series">Series al día / vistas</button>
+                            </div>
+                            <div class="media-grid" id="history-container">
                                 <!-- Loaded dynamically -->
                             </div>
                         </div>
@@ -2922,6 +2944,81 @@
             <div class="modal-footer">
                 <button id="delete-modal-task-btn" class="btn-danger-light">Eliminar Tarea</button>
                 <button id="save-modal-task-btn" class="btn-primary">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMPACTO DE EDICIÓN DE PELÍCULA / SERIE -->
+    <div id="media-edit-modal" class="modal-overlay hidden">
+        <div class="modal-card media-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-container">
+                    <span class="modal-category-badge" id="media-modal-badge">Película</span>
+                    <h3 id="media-modal-title">Título</h3>
+                </div>
+                <button type="button" id="close-media-modal-btn" class="modal-close-btn" title="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="modal-label">Estado</label>
+                    <select id="media-modal-status" class="modal-input">
+                        <option value="Unstarted">Para ver (Unstarted)</option>
+                        <option value="Watching">Viendo ahora (Watching)</option>
+                        <option value="On Hold">Pausada (On Hold)</option>
+                        <option value="Up to Date">Al día en emisión (Up to Date)</option>
+                        <option value="Awaiting Season">Esperando temporada (Awaiting Season)</option>
+                        <option value="Completed">Vista / Completada (Completed)</option>
+                    </select>
+                </div>
+
+                <div id="media-modal-series-row" class="modal-grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group">
+                        <label class="modal-label">Temporada</label>
+                        <input type="number" min="0" id="media-modal-season" class="modal-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Capítulo</label>
+                        <input type="number" min="0" id="media-modal-episode" class="modal-input">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="modal-label">Fecha en que la viste</label>
+                    <div class="media-date-presets">
+                        <button type="button" class="media-date-pill" data-date-preset="today">Hoy</button>
+                        <button type="button" class="media-date-pill" data-date-preset="yesterday">Ayer</button>
+                        <button type="button" class="media-date-pill" data-date-preset="null">Sin fecha</button>
+                        <input type="date" id="media-modal-date" class="modal-input media-date-picker">
+                    </div>
+                </div>
+
+                <details class="executive-accordion media-advanced-details" id="media-modal-advanced">
+                    <summary class="executive-accordion-summary">
+                        <span class="summary-title">Notas y opciones avanzadas</span>
+                    </summary>
+                    <div class="executive-accordion-content" style="display: flex; flex-direction: column; gap: 10px; padding-top: 10px;">
+                        <div class="form-group">
+                            <label class="modal-label">Notas de seguimiento</label>
+                            <textarea id="media-modal-notes" class="modal-textarea" rows="2" placeholder="Opcional: comentario breve o recordatorio..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="modal-label">Estreno digital / Pausa (opcional)</label>
+                            <input type="text" id="media-modal-future" class="modal-input" placeholder="Ej: 2026-12-20 o Pausada">
+                        </div>
+                        <div class="form-group" id="media-modal-showstatus-wrap">
+                            <label class="modal-label">Estado de emisión (IMDb / Manual)</label>
+                            <select id="media-modal-showstatus" class="modal-input">
+                                <option value="Returning Series">En emisión (Returning Series)</option>
+                                <option value="Ended">Finalizada (Ended)</option>
+                                <option value="Canceled">Cancelada (Canceled)</option>
+                            </select>
+                        </div>
+                    </div>
+                </details>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="cancel-media-modal-btn" class="btn-text-action" style="padding: 8px 14px;">Cancelar</button>
+                <button type="button" id="save-media-modal-btn" class="btn-primary">Guardar</button>
             </div>
         </div>
     </div>
