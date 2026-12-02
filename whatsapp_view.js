@@ -581,11 +581,15 @@
       const r = await fetch('/api/audio-glossary?audit=1');
       const d = await r.json();
       const items = d.audit_issues || [];
+      const st = d.audit_stats || {};
+      const statsBanner = st.eligible_total
+        ? `<div style="font-size:0.78rem; color:var(--text-muted); padding:2px 4px 6px 4px;">🧠 Cobertura IA: <b>${st.audited || 0} / ${st.eligible_total}</b> transcripciones analizadas</div>`
+        : '';
       if (items.length === 0) {
-        box.innerHTML = '<div class="wa-loading-msg">✅ No se detectaron incoherencias ni confusiones fonéticas en las transcripciones auditadas.</div>';
+        box.innerHTML = `${statsBanner}<div class="wa-loading-msg">✅ No se detectaron incoherencias ni confusiones fonéticas en las transcripciones auditadas.</div>`;
         return;
       }
-      box.innerHTML = items.map(it => {
+      box.innerHTML = statsBanner + items.map(it => {
         const issuesStr = (it.issues || []).join(' • ');
         const sugBtns = (it.suggestions || []).map(s => {
           const wEnc = encodeURIComponent(s.wrong || '');
