@@ -295,6 +295,27 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt21285562"
     },
     {
+      "Official Title": "Not Without Hope",
+      "Spanish Title": "Rescate en el Golfo",
+      "Genres": "Thriller, Drama",
+      "Release Year": "2025",
+      "Release Date": "2025-12-04",
+      "IMDb Rating": 5.4,
+      "Vromlix Score": 54,
+      "Plot Summary": "A group of friends' fishing boat capsizes off the coast of Mexico and they're left alone stranded at sea and struggling for survival.",
+      "IMDb Link": "https://www.imdb.com/title/tt3331548/",
+      "Future Release Info": null,
+      "Notas De Seguimiento": null,
+      "Media Category": "Movie",
+      "Watch Status": "Unstarted",
+      "Completion Date": null,
+      "Country": "US",
+      "Directors": "Joe Carnahan",
+      "Actors": "Zachary Levi, Josh Duhamel, Quentin Plair, Terrence Terrell, Marshall Cook",
+      "Original Language": "en",
+      "imdb_id": "tt3331548"
+    },
+    {
       "Official Title": "Horizon: An American Saga - Chapter 2",
       "Spanish Title": "Horizonte: Una saga americana - Capítulo 2",
       "Genres": "Western, Drama",
@@ -12323,5 +12344,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-02 11:19:44"
+  "last_updated": "2026-12-02 14:06:09"
 };
