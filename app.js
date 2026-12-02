@@ -1900,17 +1900,26 @@ function initMedia() {
             : escapeHTML(title);
     }
 
+    function normalizeSearchStr(str) {
+        return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
     function matchesSearch(item, q) {
         if (!q) return true;
-        const low = q.toLowerCase();
+        const low = normalizeSearchStr(q);
         const hay = [
             item['Official Title'],
             item['Spanish Title'],
             item['Genres'],
+            item['Country'],
+            item['Directors'],
+            item['Actors'],
+            item['Original Language'],
+            item['Plot Summary'],
             item['IMDb Link'],
             item['imdb_id'],
             item['Release Year']
-        ].map(v => String(v || '').toLowerCase()).join(' ');
+        ].map(normalizeSearchStr).join(' ');
         return hay.includes(low);
     }
 

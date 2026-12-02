@@ -246,6 +246,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Luca Guadagnino",
+      "Actors": "Andrew Garfield, Yura Borisov, Jason Schwartzman, Cooper Koch, Cooper Hoffman",
+      "Original Language": "en",
       "imdb_id": "tt37171180"
     },
     {
@@ -263,6 +267,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Salvador Espinosa",
+      "Actors": "Mauricio Ochmann, Loreto Peralta, José Antonio Toledano, Ana Layevska, Roberto Duarte",
+      "Original Language": "en",
       "imdb_id": "tt39251676"
     },
     {
@@ -280,6 +288,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Ridley Scott",
+      "Actors": "Jacob Elordi, Josh Brolin, Margaret Qualley, Guy Pearce, Benedict Wong",
+      "Original Language": "en",
       "imdb_id": "tt21285562"
     },
     {
@@ -297,6 +309,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Kevin Costner",
+      "Actors": "Kevin Costner, Sienna Miller, Sam Worthington, Giovanni Ribisi, Abbey Lee",
+      "Original Language": "en",
       "imdb_id": "tt27665778"
     },
     {
@@ -314,6 +330,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "MX",
+      "Directors": "Victoria Franco",
+      "Actors": "Ana de la Reguera, Enrique Arreola, Zamia Fandiño, Sebastian Silveti, Javier Sepulveda",
+      "Original Language": "es",
       "imdb_id": "tt36590015"
     },
     {
@@ -331,6 +351,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US, GB",
+      "Directors": "Taika Waititi",
+      "Actors": "Jenna Ortega, Amy Adams, Mia Tharia, Aran Murphy, Steve Buscemi",
+      "Original Language": "en",
       "imdb_id": "tt14371256"
     },
     {
@@ -348,6 +372,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "ES",
+      "Directors": "Carles Torrens",
+      "Actors": "Carlos Alcaide, Julia Martínez, José María Yázpik, Mónica López, Tamara Casellas",
+      "Original Language": "es",
       "imdb_id": "tt37522541"
     },
     {
@@ -365,6 +393,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "DE, US",
+      "Directors": "Paul Greengrass",
+      "Actors": "Andrew Garfield, Jamie Bell, Stephen Dillane, Woody Norman, Tom Hollander",
+      "Original Language": "en",
       "imdb_id": "tt36983905"
     },
     {
@@ -382,6 +414,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "MX",
+      "Directors": "Gael García Bernal",
+      "Actors": "Gael García Bernal, Esmeralda Pimentel, Débora Nascimento, Jorge Salinas, Natalia Oreiro",
+      "Original Language": "es",
       "imdb_id": "tt39019415"
     },
     {
@@ -399,6 +435,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Alejandro G. Iñárritu",
+      "Actors": "Tom Cruise, Riz Ahmed, John Goodman, Sandra Hüller, Michael Stuhlbarg",
+      "Original Language": "en",
       "imdb_id": "tt31450459"
     },
     {
@@ -416,6 +456,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Oliver Stone",
+      "Actors": "Joseph Gordon-Levitt, Shailene Woodley, Melissa Leo, Zachary Quinto, Tom Wilkinson",
+      "Original Language": "en",
       "imdb_id": "tt3774114"
     },
     {
@@ -433,6 +477,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Francis Lawrence",
+      "Actors": "Joseph Zada, Jesse Plemons, Mckenna Grace, Ralph Fiennes, Glenn Close",
+      "Original Language": "en",
       "imdb_id": "tt32558705"
     },
     {
@@ -450,6 +498,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "MX",
+      "Directors": "Max Del Río",
+      "Actors": "Hugo 'El Cojo Feliz', Ricardo Pérez, Lourdes Echevarría, Jaro Hernandez, Bombón Rodman",
+      "Original Language": "es",
       "imdb_id": "tt40630780"
     },
     {
@@ -467,6 +519,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Ben Affleck",
+      "Actors": "Ben Affleck, Kerry Washington, Gillian Anderson, Steven Yeun, Adriana Paz",
+      "Original Language": "en",
       "imdb_id": "tt31049299"
     },
     {
@@ -484,6 +540,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "DE",
+      "Directors": "İlker Çatak",
+      "Actors": "Özgü Namal, Tansu Biçer, İpek Bilgin, Leyla Smyrna Cabas, Kerem Can",
+      "Original Language": "tr",
       "imdb_id": "tt32888226"
     },
     {
@@ -501,6 +561,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "John Hamburg",
+      "Actors": "Ben Stiller, Robert De Niro, Ariana Grande, Skyler Gisondo, Teri Polo",
+      "Original Language": "en",
       "imdb_id": "tt34966140"
     },
     {
@@ -518,6 +582,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "David Robert Mitchell",
+      "Actors": "Anne Hathaway, Ewan McGregor, Maisy Stella, Christian Convery, Jordan Alexa Davis",
+      "Original Language": "en",
       "imdb_id": "tt27165187"
     },
     {
@@ -535,6 +603,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "David Ayer",
+      "Actors": "Brad Pitt, J.K. Simmons, Anna Lambe, Justin Melnick, Shaun DeZern",
+      "Original Language": "en",
       "imdb_id": "tt7526136"
     },
     {
@@ -552,6 +624,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Ridley Scott",
+      "Actors": "Matt Damon, Adam Driver, Jodie Comer, Ben Affleck, Harriet Walter",
+      "Original Language": "en",
       "imdb_id": "tt4244994"
     },
     {
@@ -569,6 +645,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "DE, PS",
+      "Directors": "Laila Abbas",
+      "Actors": "Clara Khoury, Yasmine Al Massri, Kamel El Basha, Ashraf Barhom, Adam Khattar",
+      "Original Language": "ar",
       "imdb_id": "tt28254159"
     },
     {
@@ -586,6 +666,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "MX",
+      "Directors": "Jorge Fons",
+      "Actors": "María Rojo, Héctor Bonilla, Jorge Fegán, Bruno Bichir, Demián Bichir",
+      "Original Language": "es",
       "imdb_id": "tt0098214"
     },
     {
@@ -603,6 +687,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Terry Gilliam",
+      "Actors": "Bruce Willis, Madeleine Stowe, Brad Pitt, Christopher Plummer, David Morse",
+      "Original Language": "en",
       "imdb_id": "tt0114746"
     },
     {
@@ -620,6 +708,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "ES",
+      "Directors": "Guillermo del Toro",
+      "Actors": "Marisa Paredes, Eduardo Noriega, Federico Luppi, Fernando Tielve, Íñigo Garcés",
+      "Original Language": "es",
       "imdb_id": "tt0256009"
     },
     {
@@ -637,6 +729,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "RO",
+      "Directors": "Cristian Mungiu",
+      "Actors": "Sebastian Stan, Renate Reinsve, Lisa Carlehed, Ellen Dorrit Petersen, Lisa Loven Kongsli",
+      "Original Language": "ro",
       "imdb_id": "tt35410859"
     },
     {
@@ -654,6 +750,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Dave Green",
+      "Actors": "Will Forte, Lana Condor, John Cena, Tone Bell, Martha Kelly",
+      "Original Language": "en",
       "imdb_id": "tt1756855"
     },
     {
@@ -671,6 +771,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "ES",
+      "Directors": "Javier Ambrossi, Javier Calvo",
+      "Actors": "Guitarricadelafuente, Miguel Bernardeau, Carlos González, Milo Quifes, Lola Dueñas",
+      "Original Language": "es",
       "imdb_id": "tt35511966"
     },
     {
@@ -688,6 +792,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Peter Farrelly",
+      "Actors": "Anthony Ippolito, AnnaSophia Robb, P.J. Byrne, Toby Kebbell, Jay Duplass",
+      "Original Language": "en",
       "imdb_id": "tt11995650"
     },
     {
@@ -705,6 +813,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Mike Cheslik",
+      "Actors": "Ryland Brickson Cole Tews, Olivia Graves, Doug Mancheski, Wes Tank, Luis Rico",
+      "Original Language": "en",
       "imdb_id": "tt12818328"
     },
     {
@@ -722,6 +834,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "TN",
+      "Directors": "Kaouther Ben Hania",
+      "Actors": "Hind Rajab, Motaz Malhees, Saja Kilani, Amer Hlehel, Clara Khoury",
+      "Original Language": "ar",
       "imdb_id": "tt36943034"
     },
     {
@@ -739,6 +855,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "PL",
+      "Directors": "Paweł Pawlikowski",
+      "Actors": "Sandra Hüller, Hanns Zischler, August Diehl, Anna Madeley, Devid Striesow",
+      "Original Language": "pl",
       "imdb_id": "tt37304295"
     },
     {
@@ -756,6 +876,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "JP",
+      "Directors": "Takashi Yamazaki",
+      "Actors": "Ryunosuke Kamiki, Minami Hamabe, Hidetaka Yoshioka, Min Tanaka, Masami Nagasawa",
+      "Original Language": "ja",
       "imdb_id": "tt34384661"
     },
     {
@@ -773,6 +897,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "SE",
+      "Directors": "Ingmar Bergman",
+      "Actors": "Gunnar Björnstrand, Bengt Ekerot, Nils Poppe, Max von Sydow, Bibi Andersson",
+      "Original Language": "sv",
       "imdb_id": "tt0050976"
     },
     {
@@ -790,6 +918,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Travis Knight",
+      "Actors": "Peyton Elizabeth Lee, Jacob Tremblay, Carey Mulligan, Mahershala Ali, Richard E. Grant",
+      "Original Language": "en",
       "imdb_id": "tt2056785"
     },
     {
@@ -807,6 +939,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "FR",
+      "Directors": "Andrei Zvyagintsev",
+      "Actors": "Dmitriy Mazurov, Iris Lebedeva, Varvara Shmykova, Juris Žagars, Anatoliy Belyy",
+      "Original Language": "fr",
       "imdb_id": "tt37118301"
     },
     {
@@ -824,6 +960,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Charlie Chaplin",
+      "Actors": "Charlie Chaplin, Paulette Goddard, Jack Oakie, Reginald Gardiner, Henry Daniell",
+      "Original Language": "en",
       "imdb_id": "tt0032553"
     },
     {
@@ -841,6 +981,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Nathan Fielder, Lance Oppenheim",
+      "Actors": "Elizabeth Holmes, Nathan Fielder, Billy Evans, Amanda Seyfried, Christopher Abbott",
+      "Original Language": "en",
       "imdb_id": "tt45368240"
     },
     {
@@ -858,6 +1002,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "GB, US",
+      "Directors": "Christopher Nolan",
+      "Actors": "Matt Damon, Tom Holland, Anne Hathaway, Robert Pattinson, Himesh Patel",
+      "Original Language": "en",
       "imdb_id": "tt33764258"
     },
     {
@@ -875,6 +1023,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Mark Waters",
+      "Actors": "Finn Wittrock, Alexandra Daddario, Alan Ruck, Richard Kind, David Costabile",
+      "Original Language": "en",
       "imdb_id": "tt17055444"
     },
     {
@@ -892,6 +1044,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "IT",
+      "Directors": "Federico Fellini",
+      "Actors": "Marcello Mastroianni, Claudia Cardinale, Anouk Aimée, Sandra Milo, Rossella Falk",
+      "Original Language": "it",
       "imdb_id": "tt0056801"
     },
     {
@@ -909,6 +1065,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "IT",
+      "Directors": "Federico Fellini",
+      "Actors": "Marcello Mastroianni, Anita Ekberg, Anouk Aimée, Yvonne Furneaux, Magali Noël",
+      "Original Language": "it",
       "imdb_id": "tt0053779"
     },
     {
@@ -926,6 +1086,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Elia Kazan",
+      "Actors": "Marlon Brando, Eva Marie Saint, Karl Malden, Lee J. Cobb, Rod Steiger",
+      "Original Language": "en",
       "imdb_id": "tt0047296"
     },
     {
@@ -943,6 +1107,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US, GB",
+      "Directors": "Yuval Abraham, Rachel Szor",
+      "Actors": "Yuval Abraham, Benjamin Netanyahu",
+      "Original Language": "en",
       "imdb_id": "tt44766123"
     },
     {
@@ -960,6 +1128,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "CN",
+      "Directors": "Wen Muye",
+      "Actors": "Shen Teng, Jiang Qiming, Omar Sherif, Sherif Sobhy, Wei Qing",
+      "Original Language": "zh",
       "imdb_id": "tt34386754"
     },
     {
@@ -977,6 +1149,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "MX, ES",
+      "Directors": "Guillermo del Toro",
+      "Actors": "Ivana Baquero, Sergi López, Maribel Verdú, Doug Jones, Ariadna Gil",
+      "Original Language": "es",
       "imdb_id": "tt0457430"
     },
     {
@@ -994,6 +1170,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "IT",
+      "Directors": "Gillo Pontecorvo",
+      "Actors": "Brahim Hadjadj, Jean Martin, Yacef Saâdi, Samia Kerbash, Ugo Paletti",
+      "Original Language": "it",
       "imdb_id": "tt0058946"
     },
     {
@@ -1011,6 +1191,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "SU",
+      "Directors": "Sergei Eisenstein",
+      "Actors": "Aleksandr Antonov, Vladimir Barsky, Grigori Aleksandrov, Ivan Bobrov, Mikhail Gomorov",
+      "Original Language": "ru",
       "imdb_id": "tt0015648"
     },
     {
@@ -1028,6 +1212,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": null,
+      "Directors": null,
+      "Actors": null,
+      "Original Language": null,
       "imdb_id": null
     },
     {
@@ -1045,6 +1233,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": null,
+      "Directors": null,
+      "Actors": null,
+      "Original Language": null,
       "imdb_id": null
     },
     {
@@ -1062,6 +1254,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": null,
+      "Directors": null,
+      "Actors": null,
+      "Original Language": null,
       "imdb_id": null
     },
     {
@@ -1079,6 +1275,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": null,
+      "Directors": null,
+      "Actors": null,
+      "Original Language": null,
       "imdb_id": null
     },
     {
@@ -1096,6 +1296,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": null,
+      "Directors": null,
+      "Actors": null,
+      "Original Language": null,
       "imdb_id": null
     },
     {
@@ -1113,6 +1317,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Denis Villeneuve",
+      "Actors": "Timothée Chalamet, Zendaya, Jason Momoa, Florence Pugh, Rebecca Ferguson",
+      "Original Language": "en",
       "imdb_id": "tt31378509"
     },
     {
@@ -1130,6 +1338,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Michael B. Jordan",
+      "Actors": "Michael B. Jordan",
+      "Original Language": "en",
       "imdb_id": "tt30060782"
     },
     {
@@ -1147,6 +1359,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Kevin Costner",
+      "Actors": "Kevin Costner, Isabelle Fuhrman, Aimee-Lynn Chadwick, Austin Archer",
+      "Original Language": "en",
       "imdb_id": "tt28255296"
     },
     {
@@ -1164,6 +1380,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Kevin Costner",
+      "Actors": "Kevin Costner",
+      "Original Language": "en",
       "imdb_id": "tt28255303"
     },
     {
@@ -1181,6 +1401,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "CN",
+      "Directors": "Frant Gwo",
+      "Actors": "Wu Jing, Shen Teng, Andy Lau Tak-wah, Li Xuejian, Qu Chuxiao",
+      "Original Language": "zh",
       "imdb_id": "tt32174149"
     },
     {
@@ -1198,6 +1422,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": null,
+      "Directors": null,
+      "Actors": null,
+      "Original Language": null,
       "imdb_id": "tt10868842"
     },
     {
@@ -1215,6 +1443,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "Joe Russo, Anthony Russo",
+      "Actors": "Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal, Paul Rudd",
+      "Original Language": "en",
       "imdb_id": "tt21357150"
     },
     {
@@ -1232,6 +1464,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Movie",
       "Watch Status": "Unstarted",
       "Completion Date": null,
+      "Country": "US",
+      "Directors": "",
+      "Actors": "Macaulay Culkin",
+      "Original Language": "en",
       "imdb_id": "tt51629892"
     }
   ],
@@ -1254,6 +1490,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Documentary",
       "Release Year": "2019-",
+      "Country": "MX, US",
+      "Directors": null,
+      "Actors": "Eugenio Derbez, Aislinn Derbez, Vadhir Derbez, José Eduardo Derbez, Alessandra Rosaldo",
+      "Original Language": "es",
       "imdb_id": "tt11090314"
     },
     {
@@ -1274,6 +1514,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy",
       "Release Year": "2024-",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Montana Jordan, Emily Osment, Rachel Bay Jones, Will Sasso, Dougie Baldwin",
+      "Original Language": "en",
       "imdb_id": "tt31589662"
     },
     {
@@ -1294,6 +1538,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy, Drama",
       "Release Year": "2025-",
+      "Country": "US",
+      "Directors": "N/A",
+      "Actors": "Owen Wilson, Peter Dager, Lilli Kay, Mariana Treviño, Timothy Olyphant",
+      "Original Language": "en",
       "imdb_id": "tt31710249"
     },
     {
@@ -1314,6 +1562,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Crime, Drama, Mystery",
       "Release Year": "2021-",
+      "Country": "FR",
+      "Directors": null,
+      "Actors": "Omar Sy, Ludivine Sagnier, Antoine Gouy, Soufiane Guerrab, Shirine Boutella",
+      "Original Language": "fr",
       "imdb_id": "tt2531336"
     },
     {
@@ -1334,6 +1586,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy",
       "Release Year": "2007-",
+      "Country": "ES",
+      "Directors": null,
+      "Actors": "María Adánez, Carlos Areces, Ana Arias, Pablo Chiapella, Mamen García",
+      "Original Language": "es",
       "imdb_id": "tt0922037"
     },
     {
@@ -1354,6 +1610,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Documentary",
       "Release Year": "2019-",
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Gustavo Arellano, Mauricio Pimentel, Reyna Mendizábal",
+      "Original Language": "es",
       "imdb_id": "tt10242848"
     },
     {
@@ -1374,6 +1634,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy, Drama",
       "Release Year": "2020-2021",
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Carol Rovira, Paula Usero, Lucía Martín Abello, Jonás Berami, Alba Gutiérrez",
+      "Original Language": "es",
       "imdb_id": "tt11396318"
     },
     {
@@ -1394,6 +1658,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy",
       "Release Year": "2000-2006",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Frankie Muniz, Jane Kaczmarek, Bryan Cranston, Justin Berfield, Erik Per Sullivan",
+      "Original Language": "en",
       "imdb_id": "tt0212671"
     },
     {
@@ -1414,6 +1682,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Action & Adventure, Sci-Fi & Fantasy, Comedy",
       "Release Year": "2022-2025",
+      "Country": "US",
+      "Directors": "James Gunn",
+      "Actors": "John Cena, Danielle Brooks, Freddie Stroma, Jennifer Holland, Steve Agee",
+      "Original Language": "en",
       "imdb_id": "tt13146488"
     },
     {
@@ -1434,6 +1706,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Sci-Fi & Fantasy, Comedy",
       "Release Year": "2016-2020",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Kristen Bell, Ted Danson, William Jackson Harper, Jameela Jamil, Manny Jacinto",
+      "Original Language": "en",
       "imdb_id": "tt4955642"
     },
     {
@@ -1454,6 +1730,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Sci-Fi & Fantasy, Drama, Action & Adventure",
       "Release Year": "2022-",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Matt Smith, Emma D'Arcy, Olivia Cooke, James Norton, Steve Toussaint",
+      "Original Language": "en",
       "imdb_id": "tt11198330"
     },
     {
@@ -1474,6 +1754,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy, Drama",
       "Release Year": "2021-2026",
+      "Country": "US",
+      "Directors": "N/A",
+      "Actors": "Jean Smart, Hannah Einbinder, Carl Clemons-Hopkins, Paul W. Downs, Megan Stalter",
+      "Original Language": "en",
       "imdb_id": "tt11815682"
     },
     {
@@ -1494,6 +1778,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama",
       "Release Year": "2026-",
+      "Country": "BR",
+      "Directors": "Pedro Morelli, Paulo Morelli",
+      "Actors": "Lucas Agrícola, Rodrigo Santoro, Bruno Mazzeo, Marcelo Adnet, Ravel Andrade",
+      "Original Language": "pt",
       "imdb_id": "tt37041010"
     },
     {
@@ -1514,6 +1802,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, Sci-Fi & Fantasy, Action & Adventure",
       "Release Year": "2017-2025",
+      "Country": "US",
+      "Directors": "",
+      "Actors": "Elisabeth Moss, Yvonne Strahovski, Samira Wiley",
+      "Original Language": "en",
       "imdb_id": "tt5834204"
     },
     {
@@ -1534,6 +1826,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Documentary",
       "Release Year": "2019-",
+      "Country": "GB",
+      "Directors": null,
+      "Actors": "Max Verstappen, Lewis Hamilton, Charles Leclerc, George Russell, Carlos Sainz Jr.",
+      "Original Language": "en",
       "imdb_id": "tt8289930"
     },
     {
@@ -1554,6 +1850,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Animation, Comedy, Sci-Fi & Fantasy",
       "Release Year": "1999-",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Billy West, Katey Sagal, John DiMaggio, Tress MacNeille, Maurice LaMarche",
+      "Original Language": "en",
       "imdb_id": "tt0149460"
     },
     {
@@ -1574,6 +1874,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, Comedy",
       "Release Year": "2022-2026",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jeremy Allen White, Ebon Moss-Bachrach, Ayo Edebiri, Lionel Boyce, Abby Elliott",
+      "Original Language": "en",
       "imdb_id": "tt14452776"
     },
     {
@@ -1594,6 +1898,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, Mystery, Sci-Fi & Fantasy",
       "Release Year": "2015-2022",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Steven Strait, Dominique Tipper, Wes Chatham, Shohreh Aghdashloo, Frankie Adams",
+      "Original Language": "en",
       "imdb_id": "tt3230854"
     },
     {
@@ -1614,6 +1922,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy, Documentary",
       "Release Year": "2022-",
+      "Country": "US",
+      "Directors": "Nathan Fielder",
+      "Actors": "Nathan Fielder",
+      "Original Language": "en",
       "imdb_id": "tt10802170"
     },
     {
@@ -1634,6 +1946,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, Mystery, Sci-Fi & Fantasy",
       "Release Year": "2022-",
+      "Country": "US",
+      "Directors": "Ben Stiller, Kogonada, Uta Briesewitz, Aoife McArdle, Sam Donovan, Jessica Lee Gagné",
+      "Actors": "Adam Scott, Britt Lower, Tramell Tillman, Zach Cherry, Patricia Arquette",
+      "Original Language": "en",
       "imdb_id": "tt11280740"
     },
     {
@@ -1654,6 +1970,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, War & Politics",
       "Release Year": "2024-2026",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Hiroyuki Sanada, Cosmo Jarvis, Anna Sawai, Tadanobu Asano, Takehiro Hira",
+      "Original Language": "en",
       "imdb_id": "tt2788316"
     },
     {
@@ -1674,6 +1994,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Western, Drama",
       "Release Year": "2018-2024",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Luke Grimes, Kelly Reilly, Wes Bentley, Cole Hauser, Kelsey Asbille",
+      "Original Language": "en",
       "imdb_id": "tt4236770"
     },
     {
@@ -1694,6 +2018,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, Sci-Fi & Fantasy, Action & Adventure",
       "Release Year": "2026-",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Peter Claffey, Dexter Sol Ansell",
+      "Original Language": "en",
       "imdb_id": "tt27497448"
     },
     {
@@ -1714,6 +2042,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, Crime",
       "Release Year": "2013-2022",
+      "Country": "GB",
+      "Directors": "Otto Bathurst, Tom Harper, Colm McCarthy, Tim Mielants",
+      "Actors": "Cillian Murphy, Paul Anderson, Sophie Rundle, Natasha O'Keeffe",
+      "Original Language": "en",
       "imdb_id": "tt2442560"
     },
     {
@@ -1734,6 +2066,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Action & Adventure, Drama",
       "Release Year": "2005-2007",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Kevin McKidd, Ray Stevenson, Ciarán Hinds, James Purefoy, Polly Walker",
+      "Original Language": "en",
       "imdb_id": "tt0384766"
     },
     {
@@ -1754,6 +2090,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama",
       "Release Year": "2016-2022",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Milo Ventimiglia, Mandy Moore, Sterling K. Brown, Chrissy Metz, Justin Hartley",
+      "Original Language": "en",
       "imdb_id": "tt5555260"
     },
     {
@@ -1774,6 +2114,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama",
       "Release Year": "2025-",
+      "Country": "CA",
+      "Directors": "Jacob Tierney",
+      "Actors": "Hudson Williams, Connor Storrie, François Arnaud",
+      "Original Language": "en",
       "imdb_id": "tt35495073"
     },
     {
@@ -1794,6 +2138,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Crime, Drama",
       "Release Year": "2014-2024",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Juno Temple, Jennifer Jason Leigh, David Rysdahl, Joe Keery, Lamorne Morris",
+      "Original Language": "en",
       "imdb_id": "tt2802850"
     },
     {
@@ -1814,6 +2162,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Drama, Comedy",
       "Release Year": "2018-2023",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jeremy Strong, Kieran Culkin, Sarah Snook, Brian Cox, Matthew Macfadyen",
+      "Original Language": "en",
       "imdb_id": "tt7660850"
     },
     {
@@ -1834,6 +2186,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy",
       "Release Year": "1989-1998",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jerry Seinfeld, Jason Alexander, Michael Richards, Julia Louis-Dreyfus",
+      "Original Language": "en",
       "imdb_id": "tt0098904"
     },
     {
@@ -1854,6 +2210,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Animation, Comedy, Sci-Fi & Fantasy, Action & Adventure",
       "Release Year": "2013-",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Chris Parnell, Spencer Grammer, Sarah Chalke, Ian Cardoni, Harry Belden",
+      "Original Language": "en",
       "imdb_id": "tt2861424"
     },
     {
@@ -1874,6 +2234,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Comedy",
       "Release Year": "2005-2013",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Rainn Wilson, John Krasinski, Jenna Fischer, Ed Helms",
+      "Original Language": "en",
       "imdb_id": "tt0386676"
     },
     {
@@ -1894,76 +2258,14 @@ window.INITIAL_DASHBOARD_DATA = {
       "Media Category": "Series",
       "Genres": "Crime, Drama",
       "Release Year": "1999-2007",
+      "Country": "US",
+      "Directors": "medo lshl",
+      "Actors": "James Gandolfini, Edie Falco, Jamie-Lynn Sigler, Robert Iler, Lorraine Bracco",
+      "Original Language": "en",
       "imdb_id": "tt0141842"
     }
   ],
   "history": [
-    {
-      "Official Title": "Backrooms",
-      "Spanish Title": "Backrooms: Sin salida",
-      "Media Category": "Movie",
-      "Watch Status": "Completed",
-      "Current Season": null,
-      "Current Episode": null,
-      "Total Seasons": "",
-      "Show Status": "Ended",
-      "Completion Date": "viernes, 28 de agosto de 2026",
-      "Release Year": "2026",
-      "Release Date": "2026-05-27",
-      "Genres": "Horror, Mystery, Science Fiction",
-      "Vromlix Score": 76.3,
-      "IMDb Rating": 6.7,
-      "IMDb Link": "https://www.imdb.com/title/tt26657236/",
-      "Plot Summary": "A strange doorway appears in the basement of a furniture showroom.",
-      "Future Release Info": null,
-      "Notas De Seguimiento": null,
-      "Next Episode Date": null,
-      "imdb_id": "tt26657236"
-    },
-    {
-      "Official Title": "Good Bye, Lenin!",
-      "Spanish Title": "¡Adiós Lenin!",
-      "Media Category": "Movie",
-      "Watch Status": "Completed",
-      "Current Season": 0,
-      "Current Episode": 0,
-      "Total Seasons": "",
-      "Show Status": "Ended",
-      "Completion Date": "sábado, 29 de agosto de 2026",
-      "Release Year": "2003",
-      "Release Date": "2003-02-13",
-      "Genres": "Comedy, Drama",
-      "Vromlix Score": 78.7,
-      "IMDb Rating": 7.7,
-      "IMDb Link": "https://www.imdb.com/title/tt0301357/",
-      "Plot Summary": "Alex Kerner's mother was in a coma while the Berlin wall fell. When she wakes up he must try to keep her from learning what happened (as she was an avid communist supporter) to avoid shocking her which could lead to another heart attack.",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Vista el sábado 29 de agosto de 2026",
-      "Next Episode Date": null,
-      "imdb_id": "tt0301357"
-    },
-    {
-      "Official Title": "Amrum",
-      "Spanish Title": "La isla de Amrum",
-      "Media Category": "Movie",
-      "Watch Status": "Completed",
-      "Current Season": 0,
-      "Current Episode": 0,
-      "Total Seasons": "",
-      "Show Status": "Ended",
-      "Completion Date": "domingo, 30 de agosto de 2026",
-      "Release Year": "2025",
-      "Release Date": "2025-10-09",
-      "Genres": "Drama, War",
-      "Vromlix Score": 82,
-      "IMDb Rating": 7.2,
-      "IMDb Link": "https://www.imdb.com/title/tt22507216/",
-      "Plot Summary": "On Amrum Island in spring 1945, twelve-year-old Nanning hunts seals, fishes at night, and works the fields to help feed his family. When the war ends, his mother sinks into depression, and he must navigate new conflicts while struggling to find his own path.",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Vista el domingo 30 de agosto de 2026",
-      "Next Episode Date": null,
-      "imdb_id": "tt22507216"
-    },
     {
       "Official Title": "Burn!",
       "Spanish Title": "Queimada!",
@@ -1984,6 +2286,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "IT",
+      "Directors": "Gillo Pontecorvo",
+      "Actors": "Marlon Brando, Evaristo Márquez, Renato Salvatori, Dana Ghia, Valeria Ferran Wanani",
+      "Original Language": "it",
       "imdb_id": "tt0064866"
     },
     {
@@ -2006,6 +2312,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "James McTeigue",
+      "Actors": "Natalie Portman, Hugo Weaving, Stephen Rea, Stephen Fry, John Hurt",
+      "Original Language": "en",
       "imdb_id": "tt0434409"
     },
     {
@@ -2028,6 +2338,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Pierre Saint Martin Castellanos",
+      "Actors": "Luisa Huertas, José Alberto Patiño, Rebeca Manríquez, Pedro Hernández, Agustina Quinci",
+      "Original Language": "es",
       "imdb_id": "tt31113406"
     },
     {
@@ -2050,6 +2364,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Luis Estrada",
+      "Actors": "Damián Alcázar, Pedro Armendáriz Jr., Salvador Sánchez, Isela Vega, Juan Carlos Colombo",
+      "Original Language": "es",
       "imdb_id": "tt0221344"
     },
     {
@@ -2072,6 +2390,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": "Pendiente versión con subtítulos en español (solo existe rip EngSub).",
       "Notas De Seguimiento": "Descargada al 100% en Descargas/ (1080p). Subtítulos en español generados en .es.srt y .ass con fondo opaco para cubrir hardsubs en inglés.",
       "Next Episode Date": null,
+      "Country": "TR",
+      "Directors": "Emin Alper",
+      "Actors": "Caner Cindoruk, Berkay Ateş, Feyyaz Duman, Naz Göktan, Özlem Taş",
+      "Original Language": "tr",
       "imdb_id": "tt36472181"
     },
     {
@@ -2094,6 +2416,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "N/A",
+      "Actors": "Heather Gay",
+      "Original Language": "en",
       "imdb_id": "tt38748836"
     },
     {
@@ -2116,6 +2442,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "DK, SE",
+      "Directors": "Hugo Lilja, Pella Kågerman",
+      "Actors": "Emelie Garbers, Arvin Kananian, Bianca Cruzeiro, Anneli Martini, Jennie Silfverhjelm",
+      "Original Language": "sv",
       "imdb_id": "tt7589524"
     },
     {
@@ -2138,6 +2468,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ben Affleck",
+      "Actors": "Ben Affleck, Bryan Cranston, Alan Arkin, John Goodman, Victor Garber",
+      "Original Language": "en",
       "imdb_id": "tt1024648"
     },
     {
@@ -2160,6 +2494,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Todd Haynes",
+      "Actors": "Cate Blanchett, Rooney Mara, Kyle Chandler, Jake Lacy, Sarah Paulson",
+      "Original Language": "en",
       "imdb_id": "tt2402927"
     },
     {
@@ -2182,6 +2520,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Christopher Nolan",
+      "Actors": "Guy Pearce, Carrie-Anne Moss, Joe Pantoliano, Mark Boone Junior, Russ Fega",
+      "Original Language": "en",
       "imdb_id": "tt0209144"
     },
     {
@@ -2204,6 +2546,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "CN",
+      "Directors": "Zhang Yimou",
+      "Actors": "Jackson Yee, Zhu Yilong, Song Jia, Lei Jiayin, Yang Mi",
+      "Original Language": "zh",
       "imdb_id": "tt36535318"
     },
     {
@@ -2226,6 +2572,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Destin Daniel Cretton",
+      "Actors": "Tom Holland, Sadie Sink, Tramell Tillman, Zendaya, Jacob Batalon",
+      "Original Language": "en",
       "imdb_id": "tt22084616"
     },
     {
@@ -2248,6 +2598,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Carlos Santos",
+      "Actors": "Silverio Palacios, Daniel Sosa, Fernando Cuautle, Sofía Carrera, Rocío Guzmán",
+      "Original Language": "es",
       "imdb_id": "tt43063916"
     },
     {
@@ -2270,6 +2624,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Emiliano Castro Vizcarra",
+      "Actors": "Mauricio Ochmann, Aislinn Derbez, Daniel Pérez Prada, Melina Figueroa, Miguel Ángel Jiménez",
+      "Original Language": "es",
       "imdb_id": "tt30332656"
     },
     {
@@ -2292,6 +2650,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US, CA",
+      "Directors": "Allen Coulter",
+      "Actors": "Adrien Brody, Diane Lane, Ben Affleck, Bob Hoskins, Robin Tunney",
+      "Original Language": "en",
       "imdb_id": "tt0427969"
     },
     {
@@ -2314,6 +2676,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probable nueva temporada.",
       "Next Episode Date": "2027-07-08",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Rebecca Ferguson, Common, Chinaza Uche, Ashley Zukerman, Shane McRae",
+      "Original Language": "en",
       "imdb_id": "tt14688458"
     },
     {
@@ -2336,6 +2702,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Por ver.",
       "Next Episode Date": null,
+      "Country": "GB, US",
+      "Directors": null,
+      "Actors": "Stephen Graham, Owen Cooper, Ashley Walters",
+      "Original Language": "en",
       "imdb_id": "tt31806037"
     },
     {
@@ -2358,6 +2728,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Andrew Stanton",
+      "Actors": "Joan Cusack, Tom Hanks, Tim Allen, Conan O'Brien, Scarlett Spears",
+      "Original Language": "en",
       "imdb_id": "tt29355505"
     },
     {
@@ -2380,6 +2754,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Spike Jonze",
+      "Actors": "Joaquin Phoenix, Scarlett Johansson, Lynn Adrianna, Lisa Renee Pitts, Gabe Gomez",
+      "Original Language": "en",
       "imdb_id": "tt1798709"
     },
     {
@@ -2402,6 +2780,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Josh Cooley",
+      "Actors": "Tom Hanks, Tim Allen, Annie Potts, Tony Hale, Keegan-Michael Key",
+      "Original Language": "en",
       "imdb_id": "tt1979376"
     },
     {
@@ -2424,6 +2806,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Philip Barantini",
+      "Actors": "Millie Bobby Brown, Henry Cavill, Helena Bonham Carter, Louis Partridge, Himesh Patel",
+      "Original Language": "en",
       "imdb_id": "tt32278481"
     },
     {
@@ -2446,6 +2832,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Visto S01E02 el sábado 12 de septiembre de 2026",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "N/A",
+      "Actors": "Nicolas Cage, Lamorne Morris, Li Jun Li, Karen Rodriguez, Abraham Popoola",
+      "Original Language": "en",
       "imdb_id": "tt30460310"
     },
     {
@@ -2468,6 +2858,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": "2026-10-02",
+      "Country": "MX, US",
+      "Directors": "Sebastián Sariñana",
+      "Actors": "Fernanda Castillo, Luis Fernando Peña, Armando Hernández, Tiaré Scanda, Farah Justiniani",
+      "Original Language": "es",
       "imdb_id": "tt31841438"
     },
     {
@@ -2490,6 +2884,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Pierre Coffin",
+      "Actors": "Pierre Coffin, Trey Parker, Christoph Waltz, Allison Janney, Jesse Eisenberg",
+      "Original Language": "en",
       "imdb_id": "tt32890033"
     },
     {
@@ -2512,6 +2910,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Craig Gillespie",
+      "Actors": "Milly Alcock, Eve Ridley, Matthias Schoenaerts, Jason Momoa, David Krumholtz",
+      "Original Language": "en",
       "imdb_id": "tt8814476"
     },
     {
@@ -2534,6 +2936,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Michael Sarnoski",
+      "Actors": "Hugh Jackman, Jodie Comer, Bill Skarsgård, Murray Bartlett, Noah Jupe",
+      "Original Language": "en",
       "imdb_id": "tt32273171"
     },
     {
@@ -2556,6 +2962,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Película real de Gillo Pontecorvo (1979) corregida con IMDb tt0079655",
       "Next Episode Date": null,
+      "Country": "IT, ES",
+      "Directors": "Gillo Pontecorvo",
+      "Actors": "Gian Maria Volonté, José Sacristán, Ángela Molina, Eusebio Poncela, Saverio Marconi",
+      "Original Language": "es",
       "imdb_id": "tt0079655"
     },
     {
@@ -2578,6 +2988,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Steven Spielberg",
+      "Actors": "Emily Blunt, Josh O'Connor, Colin Firth, Eve Hewson, Colman Domingo",
+      "Original Language": "en",
       "imdb_id": "tt15047880"
     },
     {
@@ -2600,6 +3014,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Visto el jueves 10 de septiembre de 2026",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Travis Knight",
+      "Actors": "Nicholas Galitzine, Camila Mendes, Idris Elba, Jared Leto, Alison Brie",
+      "Original Language": "en",
       "imdb_id": "tt0427340"
     },
     {
@@ -2622,6 +3040,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Visto el 7 de septiembre de 2026",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Michael Tiddes",
+      "Actors": "Anna Faris, Regina Hall, Marlon Wayans, Shawn Wayans, Olivia Rose Keegan",
+      "Original Language": "en",
       "imdb_id": "tt32093575"
     },
     {
@@ -2644,6 +3066,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Carlos Cuevas, Miki Esparbé, Pepón Nieto, Meritxell Calvo, Cedrick Mugisha",
+      "Original Language": "es",
       "imdb_id": "tt18072556"
     },
     {
@@ -2666,6 +3092,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "JP",
+      "Directors": "Wim Wenders",
+      "Actors": "Koji Yakusho, Tokio Emoto, Arisa Nakano, Aoi Yamada, Yumi Aso",
+      "Original Language": "ja",
       "imdb_id": "tt27503384"
     },
     {
@@ -2688,6 +3118,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Chava Cartas",
+      "Actors": "Lucero, Benny Ibarra, Renata Vaca, Ofelia Medina, Alejandro Ávila",
+      "Original Language": "es",
       "imdb_id": "tt35630700"
     },
     {
@@ -2710,7 +3144,89 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Curry Barker",
+      "Actors": "Michael Johnston, Inde Navarrette, Cooper Tomlinson, Megan Lawless, Andy Richter",
+      "Original Language": "en",
       "imdb_id": "tt37287335"
+    },
+    {
+      "Official Title": "Amrum",
+      "Spanish Title": "La isla de Amrum",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": 0,
+      "Current Episode": 0,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2026-08-30",
+      "Release Year": "2025",
+      "Release Date": "2025-10-09",
+      "Genres": "Drama, War",
+      "Vromlix Score": 82,
+      "IMDb Rating": 7.2,
+      "IMDb Link": "https://www.imdb.com/title/tt22507216/",
+      "Plot Summary": "On Amrum Island in spring 1945, twelve-year-old Nanning hunts seals, fishes at night, and works the fields to help feed his family. When the war ends, his mother sinks into depression, and he must navigate new conflicts while struggling to find his own path.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Vista el domingo 30 de agosto de 2026",
+      "Next Episode Date": null,
+      "Country": "DE",
+      "Directors": "Fatih Akin",
+      "Actors": "Jasper Billerbeck, Laura Tonke, Lisa Hagmeister, Kian Köppke, Lars Jessen",
+      "Original Language": "de",
+      "imdb_id": "tt22507216"
+    },
+    {
+      "Official Title": "Good Bye, Lenin!",
+      "Spanish Title": "¡Adiós Lenin!",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": 0,
+      "Current Episode": 0,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2026-08-29",
+      "Release Year": "2003",
+      "Release Date": "2003-02-13",
+      "Genres": "Comedy, Drama",
+      "Vromlix Score": 78.7,
+      "IMDb Rating": 7.7,
+      "IMDb Link": "https://www.imdb.com/title/tt0301357/",
+      "Plot Summary": "Alex Kerner's mother was in a coma while the Berlin wall fell. When she wakes up he must try to keep her from learning what happened (as she was an avid communist supporter) to avoid shocking her which could lead to another heart attack.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Vista el sábado 29 de agosto de 2026",
+      "Next Episode Date": null,
+      "Country": "DE",
+      "Directors": "Wolfgang Becker",
+      "Actors": "Daniel Brühl, Katrin Sass, Chulpan Khamatova, Maria Simon, Florian Lukas",
+      "Original Language": "de",
+      "imdb_id": "tt0301357"
+    },
+    {
+      "Official Title": "Backrooms",
+      "Spanish Title": "Backrooms: Sin salida",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2026-08-28",
+      "Release Year": "2026",
+      "Release Date": "2026-05-27",
+      "Genres": "Horror, Mystery, Science Fiction",
+      "Vromlix Score": 76.3,
+      "IMDb Rating": 6.7,
+      "IMDb Link": "https://www.imdb.com/title/tt26657236/",
+      "Plot Summary": "A strange doorway appears in the basement of a furniture showroom.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": null,
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Kane Parsons",
+      "Actors": "Chiwetel Ejiofor, Renate Reinsve, Finn Bennett, Lukita Maxwell, Mark Duplass",
+      "Original Language": "en",
+      "imdb_id": "tt26657236"
     },
     {
       "Official Title": "Pressure",
@@ -2732,6 +3248,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": "Anthony Maras",
+      "Actors": "Andrew Scott, Brendan Fraser, Kerry Condon, Chris Messina, Damian Lewis",
+      "Original Language": "en",
       "imdb_id": "tt32547691"
     },
     {
@@ -2754,6 +3274,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Greta Gerwig",
+      "Actors": "Margot Robbie, Ryan Gosling, America Ferrera, Ariana Greenblatt, Issa Rae",
+      "Original Language": "en",
       "imdb_id": "tt1517268"
     },
     {
@@ -2776,6 +3300,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Carlos Santos",
+      "Actors": "Silverio Palacios, Liliana Arriaga, Luis Felipe Tovar, Pierre Louis, Carlos Corona",
+      "Original Language": "es",
       "imdb_id": "tt14878876"
     },
     {
@@ -2798,6 +3326,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Mike R. Ortiz",
+      "Actors": "Danilo Guardiola Escobar, Diego Sebastian Chantres, Gustavo Bárcena Gutiérrez, Ana Isabel Martínez, Isabela Juarez Mendez",
+      "Original Language": "es",
       "imdb_id": "tt41282383"
     },
     {
@@ -2820,6 +3352,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "AU, US",
+      "Directors": "Renny Harlin",
+      "Actors": "Aaron Eckhart, Ben Kingsley, Molly Belle Wright, Angus Sampson, Elijah Tamati",
+      "Original Language": "en",
       "imdb_id": "tt29516222"
     },
     {
@@ -2842,6 +3378,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "BR, GB",
+      "Directors": "David Tryhorn, Ben Nicholas",
+      "Actors": "Pelé, Zagallo, Gilberto Gil, Benedita da Silva, Fernando Henrique Cardoso",
+      "Original Language": "pt",
       "imdb_id": "tt13842562"
     },
     {
@@ -2864,6 +3404,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": null,
+      "Directors": null,
+      "Actors": null,
+      "Original Language": null,
       "imdb_id": null
     },
     {
@@ -2886,6 +3430,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB, US",
+      "Directors": "Ken Russell",
+      "Actors": "Rudolf Nureyev, Leslie Caron, Michelle Phillips, Carol Kane, Felicity Kendal",
+      "Original Language": "en",
       "imdb_id": "tt0076868"
     },
     {
@@ -2908,6 +3456,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "George Fitzmaurice",
+      "Actors": "Rudolph Valentino, Vilma Banky, George Fawcett, Montagu Love, Agnes Ayres",
+      "Original Language": "en",
       "imdb_id": "tt0017416"
     },
     {
@@ -2930,6 +3482,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Baltasar Kormákur",
+      "Actors": "Charlize Theron, Taron Egerton, Eric Bana, Caitlin Stasey, Bessie Holland",
+      "Original Language": "en",
       "imdb_id": "tt16431404"
     },
     {
@@ -2952,6 +3508,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "N/A",
+      "Actors": "Nicolás Haza, Virgilio Delgado, Camila Calónico, Macarena Oz, Axel Madrazo",
+      "Original Language": "es",
       "imdb_id": "tt32896333"
     },
     {
@@ -2974,6 +3534,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Por verse.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Tyler Hoechlin, Elizabeth Tulloch, Alex Garfin, Michael Bishop",
+      "Original Language": "en",
       "imdb_id": "tt11192306"
     },
     {
@@ -2996,6 +3560,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "James Gunn",
+      "Actors": "David Corenswet, Rachel Brosnahan, Nicholas Hoult, Edi Gathegi, Nathan Fillion",
+      "Original Language": "en",
       "imdb_id": "tt5950044"
     },
     {
@@ -3018,6 +3586,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Christopher Nolan",
+      "Actors": "Matthew McConaughey, Anne Hathaway, Michael Caine, Jessica Chastain, Casey Affleck",
+      "Original Language": "en",
       "imdb_id": "tt0816692"
     },
     {
@@ -3040,6 +3612,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Nos vemos en mi 19.ª vida. Por verse.",
       "Next Episode Date": null,
+      "Country": "KR",
+      "Directors": null,
+      "Actors": "Shin Hae-sun, Ahn Bo-hyun, Ha Yoon-kyung, Ahn Dong-gu, Ryu Hae-jun",
+      "Original Language": "ko",
       "imdb_id": "tt27838483"
     },
     {
@@ -3062,6 +3638,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "PA",
+      "Directors": "Gurnir Singh",
+      "Actors": "Elmis Castillo, Juliette Roy, Dayan Rodriguez, Masha Armuelles Voinova, Nicole Soleno",
+      "Original Language": "es",
       "imdb_id": "tt13762624"
     },
     {
@@ -3084,6 +3664,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Alejandro Galindo",
+      "Actors": "Cantinflas, Susana Guízar, Elvia Salcedo, Pedro Armendáriz, Alfredo del Diestro",
+      "Original Language": "es",
       "imdb_id": "tt0033948"
     },
     {
@@ -3106,6 +3690,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Acabada la temporada 3 (capítulo 10) el domingo 31 de mayo de 2026, en espera de nueva temporada.",
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Gorka Otxoa, Fele Martínez, Fernando Gil, Raúl Tejón, Paula Gallego",
+      "Original Language": "es",
       "imdb_id": "tt18482892"
     },
     {
@@ -3128,6 +3716,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Fred Niblo",
+      "Actors": "Rudolph Valentino, Nita Naldi, Walter Long, Lila Lee, Rosa Rosanova",
+      "Original Language": "en",
       "imdb_id": "tt0012952"
     },
     {
@@ -3150,6 +3742,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "José Benavides hijo",
+      "Actors": "Carlos Orellana, Joaquín Pardavé, Sara García, Carlos López Moctezuma, Pedro Infante",
+      "Original Language": "es",
       "imdb_id": "tt0179794"
     },
     {
@@ -3172,6 +3768,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Adam McKay",
+      "Actors": "Will Ferrell, Steve Carell, Paul Rudd, David Koechner, Christina Applegate",
+      "Original Language": "en",
       "imdb_id": "tt1229340"
     },
     {
@@ -3194,6 +3794,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Adam McKay",
+      "Actors": "Will Ferrell, Christina Applegate, Paul Rudd, Steve Carell, David Koechner",
+      "Original Language": "en",
       "imdb_id": "tt0357413"
     },
     {
@@ -3216,6 +3820,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": "2026-07-01",
+      "Country": "CA, US",
+      "Directors": "N/A",
+      "Actors": "Lexi Minetree, June Diane Raphael, Tom Everett Scott, Gabrielle Policano, Jacob Moskovitz",
+      "Original Language": "en",
       "imdb_id": "tt32020831"
     },
     {
@@ -3238,6 +3846,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "El lado oscuro de la fama infantil. Serie por empezar a ver.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Drake Bell, Giovonnie Samuels, Amanda Bynes",
+      "Original Language": "en",
       "imdb_id": "tt31193442"
     },
     {
@@ -3260,6 +3872,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Jorge Saavedra",
+      "Actors": "María Pujalte, Oriol Tarrasón, Laura Pamplona, César Camino, Beatriz Carvajal",
+      "Original Language": "es",
       "imdb_id": "tt30333366"
     },
     {
@@ -3282,6 +3898,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Pablo Guerrero",
+      "Actors": "María Pujalte, Oriol Tarrasón, Raúl Mérida, Laura Pamplona, César Camino",
+      "Original Language": "es",
       "imdb_id": "tt15378928"
     },
     {
@@ -3304,6 +3924,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "Spain",
+      "Directors": "Jorge Saavedra",
+      "Actors": "María Pujalte, Oriol Tarrasón, Laura Pamplona, Beatriz Carvajal, César Camino",
+      "Original Language": "es",
       "imdb_id": "tt29462589"
     },
     {
@@ -3326,6 +3950,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "María Pujalte, Fernando Guillén Cuervo, Beatriz Carvajal, César Camino, Laura Pamplona",
+      "Original Language": "es",
       "imdb_id": "tt1442434"
     },
     {
@@ -3348,6 +3976,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": "Alex Garland",
+      "Actors": "Domhnall Gleeson, Alicia Vikander, Oscar Isaac, Sonoya Mizuno, Corey Johnson",
+      "Original Language": "en",
       "imdb_id": "tt0470752"
     },
     {
@@ -3370,6 +4002,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US, GB",
+      "Directors": "Alfonso Cuarón",
+      "Actors": "Sandra Bullock, George Clooney, Ed Harris, Orto Ignatiussen, Phaldut Sharma",
+      "Original Language": "en",
       "imdb_id": "tt1454468"
     },
     {
@@ -3392,6 +4028,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Derrick Borte",
+      "Actors": "Russell Crowe, Luke Evans, Teresa Palmer, Daniel Zovatto, Josh McConville",
+      "Original Language": "en",
       "imdb_id": "tt32321803"
     },
     {
@@ -3414,6 +4054,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Thom Zimny",
+      "Actors": "Bruce Springsteen, Larry Campbell, Charles Giordano",
+      "Original Language": "en",
       "imdb_id": "tt38572804"
     },
     {
@@ -3436,6 +4080,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB, US",
+      "Directors": "Noah Baumbach",
+      "Actors": "George Clooney, Adam Sandler, Laura Dern, Stacy Keach, Billy Crudup",
+      "Original Language": "en",
       "imdb_id": "tt30446847"
     },
     {
@@ -3458,6 +4106,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ruben Fleischer",
+      "Actors": "Jesse Eisenberg, Dominic Sessa, Ariana Greenblatt, Justice Smith, Rosamund Pike",
+      "Original Language": "en",
       "imdb_id": "tt4712810"
     },
     {
@@ -3480,6 +4132,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Scott Cooper",
+      "Actors": "Jeremy Allen White, Jeremy Strong, Paul Walter Hauser, Stephen Graham, Odessa Young",
+      "Original Language": "en",
       "imdb_id": "tt31923069"
     },
     {
@@ -3502,6 +4158,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "N/A",
+      "Actors": "Zendaya, Hunter Schafer, Sydney Sweeney, Jacob Elordi, Alexa Demie",
+      "Original Language": "en",
       "imdb_id": "tt8772296"
     },
     {
@@ -3524,6 +4184,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jonathan Sobol",
+      "Actors": "Isabelle Fuhrman, Josh Hutcherson, David Thewlis, Dennis Quaid, Vanessa Smythe",
+      "Original Language": "en",
       "imdb_id": "tt21109170"
     },
     {
@@ -3546,6 +4210,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES, PH, FR, PT, TW",
+      "Directors": "Lav Diaz",
+      "Actors": "Gael García Bernal, Amado Arjay Babon, Ronnie Lazaro, Ângela Ramos, Dario Yazbek Bernal",
+      "Original Language": "pt",
       "imdb_id": "tt36456563"
     },
     {
@@ -3568,6 +4236,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Lana Wachowski, Lilly Wachowski",
+      "Actors": "Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss, Hugo Weaving, Jada Pinkett Smith",
+      "Original Language": "en",
       "imdb_id": "tt0234215"
     },
     {
@@ -3590,6 +4262,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Lilly Wachowski, Lana Wachowski",
+      "Actors": "Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss, Hugo Weaving, Jada Pinkett Smith",
+      "Original Language": "en",
       "imdb_id": "tt0242653"
     },
     {
@@ -3612,6 +4288,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ridley Scott",
+      "Actors": "Susan Sarandon, Geena Davis, Harvey Keitel, Michael Madsen, Christopher McDonald",
+      "Original Language": "en",
       "imdb_id": "tt0103074"
     },
     {
@@ -3634,6 +4314,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "En estreno, esperando llegada a streaming.",
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Alauda Ruiz de Azúa",
+      "Actors": "Blanca Soroa, Patricia López Arnaiz, Miguel Garcés, Juan Minujín, Mabel Rivera",
+      "Original Language": "es",
       "imdb_id": "tt35513027"
     },
     {
@@ -3656,6 +4340,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "No localizada.",
       "Next Episode Date": null,
+      "Country": "AR, ES",
+      "Directors": "Mariano Cohn, Gastón Duprat",
+      "Actors": "Oscar Martínez, Dady Brieva, Andrea Frigerio, Belén Chavanne, Nora Navas",
+      "Original Language": "es",
       "imdb_id": "tt4562518"
     },
     {
@@ -3678,6 +4366,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Lana Wachowski, Lilly Wachowski",
+      "Actors": "Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss, Hugo Weaving, Gloria Foster",
+      "Original Language": "en",
       "imdb_id": "tt0133093"
     },
     {
@@ -3700,6 +4392,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ryan Murphy",
+      "Actors": "Julia Roberts, Javier Bardem, James Franco, Billy Crudup, Richard Jenkins",
+      "Original Language": "en",
       "imdb_id": "tt0879870"
     },
     {
@@ -3722,6 +4418,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "BE, FR, MX",
+      "Directors": "César Díaz",
+      "Actors": "Bérénice Bejo, Matheo Labbe, Leonardo Ortizgris, Julieta Egurrola, Guie Cuyun",
+      "Original Language": "es",
       "imdb_id": "tt31229255"
     },
     {
@@ -3744,6 +4444,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Gabriel Ripstein",
+      "Actors": "Diego Luna, Karla Souza, Daniel Giménez Cacho, Álvaro Guerrero, Memo Villegas",
+      "Original Language": "es",
       "imdb_id": "tt37961742"
     },
     {
@@ -3766,6 +4470,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Carlos Areces, Silvia Casanova, Ruth Díaz, Empar Ferrer, Vicente Gil",
+      "Original Language": "es",
       "imdb_id": "tt8038148"
     },
     {
@@ -3788,6 +4496,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Marc Vigil",
+      "Actors": "Leonor Watling, Hugo Silva, Luis Bermejo, Anton Yakovlev, Michael John Treanor",
+      "Original Language": "es",
       "imdb_id": "tt10464754"
     },
     {
@@ -3810,6 +4522,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Borja Cobeaga",
+      "Actors": "Juan Diego Botto, Lucía Caraballo, David Lorente, Carlos Areces, Leonor Watling",
+      "Original Language": "es",
       "imdb_id": "tt20198626"
     },
     {
@@ -3832,6 +4548,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Raúl Cimas, Esperanza Pedreño, Chani Martín, Julia de Castro, María Jesús Hoyos",
+      "Original Language": "es",
       "imdb_id": "tt23728826"
     },
     {
@@ -3854,6 +4574,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Malena Alterio, Vito Sanz, Javier Gutiérrez, Lola Casamayor, Miguel Rellán",
+      "Original Language": "es",
       "imdb_id": "tt5868802"
     },
     {
@@ -3876,6 +4600,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Brays Efe, Belén Cuesta, Lidia San José, Yolanda Ramos, Anna Castillo",
+      "Original Language": "es",
       "imdb_id": "tt5866074"
     },
     {
@@ -3898,6 +4626,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Acabada la temporada 3 (capítulo 6) el lunes 1 de junio de 2026.",
       "Next Episode Date": "2026-08-07",
+      "Country": "ES",
+      "Directors": "N/A",
+      "Actors": "Carlos Areces, Gerald B. Fillmore, Aitziber Garmendia, Ascen López, Diego Martín",
+      "Original Language": "es",
       "imdb_id": "tt29614148"
     },
     {
@@ -3920,6 +4652,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "esta ponla como fecha el 26 de mayo",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Peter Weir",
+      "Actors": "Jim Carrey, Ed Harris, Laura Linney, Noah Emmerich, Natascha McElhone",
+      "Original Language": "en",
       "imdb_id": "tt0120382"
     },
     {
@@ -3942,6 +4678,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "vi el capitulo 10 de la primer temporada el 24 de mayo",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Steve Carell, Charly Clive, Danielle Deadwyler, Phil Dunster, John C. McGinley",
+      "Original Language": "en",
       "imdb_id": "tt32420734"
     },
     {
@@ -3964,6 +4704,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "la he visto el 23 de mayo",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Hikari",
+      "Actors": "Brendan Fraser, Takehiro Hira, Mari Yamamoto, Shannon Mahina Gorman, Akira Emoto",
+      "Original Language": "en",
       "imdb_id": "tt14142060"
     },
     {
@@ -3986,6 +4730,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "esta la acabo de ver el 22 de mayo",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Martin Scorsese",
+      "Actors": "Leonardo DiCaprio, Robert De Niro, Lily Gladstone, Jesse Plemons, Tantoo Cardinal",
+      "Original Language": "en",
       "imdb_id": "tt5537002"
     },
     {
@@ -4008,6 +4756,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "ya la habia visto, pero al parecer nunca la registre, asi que como la revise el 21 de mayo, esa fecha puede quedar",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ihtzi Hurtado",
+      "Actors": "Ludwika Paleta, Juanpa Zurita, Hernán Mendoza, Harold Azuara, Agustín Arana",
+      "Original Language": "en",
       "imdb_id": "tt27391124"
     },
     {
@@ -4030,6 +4782,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Ihtzi Hurtado",
+      "Actors": "Ludwika Paleta, Juanpa Zurita, Harold Azuara, Yuriria del Valle, Moisés Arizmendi",
+      "Original Language": "es",
       "imdb_id": "tt35979013"
     },
     {
@@ -4052,6 +4808,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Robert Zemeckis",
+      "Actors": "Michael J. Fox, Christopher Lloyd, Lea Thompson, Thomas F. Wilson, Elisabeth Shue",
+      "Original Language": "en",
       "imdb_id": "tt0096874"
     },
     {
@@ -4074,6 +4834,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Francis Ford Coppola",
+      "Actors": "Marlon Brando, Al Pacino, James Caan, Robert Duvall, Richard S. Castellano",
+      "Original Language": "en",
       "imdb_id": "tt0068646"
     },
     {
@@ -4096,6 +4860,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Finalizada T1. Revisar si el guion en fecha (2022–) implica continuación.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Miles Teller, Matthew Goode, Dan Fogler, Burn Gorman, Colin Hanks",
+      "Original Language": "en",
       "imdb_id": "tt13111040"
     },
     {
@@ -4118,6 +4886,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB, US",
+      "Directors": "Stanley Kubrick",
+      "Actors": "Tom Cruise, Nicole Kidman, Sydney Pollack, Marie Richardson, Rade Šerbedžija",
+      "Original Language": "en",
       "imdb_id": "tt0120663"
     },
     {
@@ -4140,6 +4912,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US, GB",
+      "Directors": "Christopher Nolan",
+      "Actors": "Leonardo DiCaprio, Joseph Gordon-Levitt, Ken Watanabe, Tom Hardy, Elliot Page",
+      "Original Language": "en",
       "imdb_id": "tt1375666"
     },
     {
@@ -4162,6 +4938,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "John Boorman",
+      "Actors": "Nigel Terry, Nicol Williamson, Helen Mirren, Nicholas Clay, Paul Geoffrey",
+      "Original Language": "en",
       "imdb_id": "tt0082348"
     },
     {
@@ -4184,6 +4964,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "David Lowery",
+      "Actors": "Anne Hathaway, Michaela Coel, Hunter Schafer, FKA twigs, Sian Clifford",
+      "Original Language": "en",
       "imdb_id": "tt27200708"
     },
     {
@@ -4206,6 +4990,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Josef Rusnak",
+      "Actors": "Craig Bierko, Armin Mueller-Stahl, Gretchen Mol, Vincent D'Onofrio, Dennis Haysbert",
+      "Original Language": "en",
       "imdb_id": "tt0139809"
     },
     {
@@ -4228,6 +5016,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Alfonso Pineda Ulloa",
+      "Actors": "Mauricio Ochmann, Memo Villegas, Irán Castillo, Farah Justiniani, Ana Gonzalez Bello",
+      "Original Language": "es",
       "imdb_id": "tt38046984"
     },
     {
@@ -4250,6 +5042,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "FR",
+      "Directors": "Luc Besson",
+      "Actors": "Scarlett Johansson, Morgan Freeman, Choi Min-sik, Amr Waked, Julian Rhind-Tutt",
+      "Original Language": "en",
       "imdb_id": "tt2872732"
     },
     {
@@ -4272,6 +5068,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "David Frankel",
+      "Actors": "Anne Hathaway, Meryl Streep, Emily Blunt, Stanley Tucci, Kenneth Branagh",
+      "Original Language": "en",
       "imdb_id": "tt33612209"
     },
     {
@@ -4294,6 +5094,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "FR",
+      "Directors": "Mohammad Rasoulof",
+      "Actors": "Soheila Golestani, Misagh Zare, Mahsa Rostami, Setareh Maleki, Niousha Akhshi",
+      "Original Language": "fr",
       "imdb_id": "tt32178949"
     },
     {
@@ -4316,6 +5120,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Ya vista anteriormente.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Paul Thomas Anderson",
+      "Actors": "Leonardo DiCaprio, Sean Penn, Chase Infiniti, Benicio del Toro, Regina Hall",
+      "Original Language": "en",
       "imdb_id": "tt30144839"
     },
     {
@@ -4338,6 +5146,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Miloš Forman",
+      "Actors": "Jack Nicholson, Brad Dourif, Louise Fletcher, Danny DeVito, William Redfield",
+      "Original Language": "en",
       "imdb_id": "tt0073486"
     },
     {
@@ -4360,6 +5172,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Alfred Hitchcock",
+      "Actors": "Laurence Olivier, Joan Fontaine, George Sanders, Judith Anderson, Gladys Cooper",
+      "Original Language": "en",
       "imdb_id": "tt0032976"
     },
     {
@@ -4382,6 +5198,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Marco Polo Constandse, Ana de la Reguera",
+      "Actors": "Ana de la Reguera, Roberto Quijano, Carlos 'Capi' Pérez, Fernando Álvarez Rebeil, Patricia Garza",
+      "Original Language": "es",
       "imdb_id": "tt37538207"
     },
     {
@@ -4404,6 +5224,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jared Hess",
+      "Actors": "Jack Black, Ana de la Reguera, Héctor Jiménez, Darius Rose, Moisés Arias",
+      "Original Language": "en",
       "imdb_id": "tt0457510"
     },
     {
@@ -4426,6 +5250,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Documental episódico semanal. Revisar si acabó.",
       "Next Episode Date": "2026-05-27",
+      "Country": "ES",
+      "Directors": "Carles Tamayo",
+      "Actors": "Carles Tamayo, Fernando Cervera, Marc Brugat, Laia Rosinés",
+      "Original Language": "es",
       "imdb_id": "tt42147837"
     },
     {
@@ -4448,6 +5276,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Bryan Cranston, Justin Berfield, Christopher Masterson, Keeley Karsten, Vaughan Murrae",
+      "Original Language": "en",
       "imdb_id": "tt35466672"
     },
     {
@@ -4470,6 +5302,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Nick Hurran",
+      "Actors": "Brittany Murphy, Holly Hunter, Kathy Bates, Ron Livingston, Julianne Nicholson",
+      "Original Language": "en",
       "imdb_id": "tt0361841"
     },
     {
@@ -4492,6 +5328,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Damien Chazelle",
+      "Actors": "Diego Calva, Margot Robbie, Brad Pitt, Jovan Adepo, Jean Smart",
+      "Original Language": "en",
       "imdb_id": "tt10640346"
     },
     {
@@ -4514,6 +5354,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Antoine Fuqua",
+      "Actors": "Jaafar Jackson, Colman Domingo, Nia Long, Juliano Krue Valdi, KeiLyn Durrel Jones",
+      "Original Language": "en",
       "imdb_id": "tt11378946"
     },
     {
@@ -4536,6 +5380,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Luis Buñuel",
+      "Actors": "Silvia Pinal, Francisco Rabal, Fernando Rey, José Calvo, Margarita Lozano",
+      "Original Language": "es",
       "imdb_id": "tt0055601"
     },
     {
@@ -4558,6 +5406,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Rogelio A. González",
+      "Actors": "Jesús Salinas, Héctor Lechuga, Rojo Grau, Elizabeth Aguilar, Miguel Gurza",
+      "Original Language": "es",
       "imdb_id": "tt0082788"
     },
     {
@@ -4580,6 +5432,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Versión mexicana. Divertida T1, probable nueva temporada.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Fernando Bonilla, Elena del Río, Fabrizio Santini, Edgar Villa, Armando Espitia",
+      "Original Language": "es",
       "imdb_id": "tt34231110"
     },
     {
@@ -4602,6 +5458,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Francis Lawrence",
+      "Actors": "Tom Blyth, Rachel Zegler, Peter Dinklage, Jason Schwartzman, Hunter Schafer",
+      "Original Language": "en",
       "imdb_id": "tt10545296"
     },
     {
@@ -4624,6 +5484,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Esperando nueva temporada.",
       "Next Episode Date": "2027-01-07",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Noah Wyle, Patrick Ball, Katherine LaNasa, Fiona Dourif, Taylor Dearden",
+      "Original Language": "en",
       "imdb_id": "tt31938062"
     },
     {
@@ -4646,6 +5510,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jonah Hill",
+      "Actors": "Keanu Reeves, Jonah Hill, Cameron Diaz, Matt Bomer, Susan Lucci",
+      "Original Language": "en",
       "imdb_id": "tt23724682"
     },
     {
@@ -4668,6 +5536,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Gore Verbinski",
+      "Actors": "Sam Rockwell, Juno Temple, Haley Lu Richardson, Michael Peña, Zazie Beetz",
+      "Original Language": "en",
       "imdb_id": "tt1341338"
     },
     {
@@ -4690,6 +5562,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "James Cameron",
+      "Actors": "Sam Worthington, Zoe Saldaña, Sigourney Weaver, Stephen Lang, Oona Chaplin",
+      "Original Language": "en",
       "imdb_id": "tt1757678"
     },
     {
@@ -4712,6 +5588,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Max Barbakow",
+      "Actors": "Andy Samberg, Cristin Milioti, J.K. Simmons, Peter Gallagher, Meredith Hagner",
+      "Original Language": "en",
       "imdb_id": "tt9484998"
     },
     {
@@ -4734,6 +5614,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "AR, MX",
+      "Directors": "Natalia Beristáin",
+      "Actors": "Julieta Egurrola, Teresa Ruiz, Kenya Cuevas, Jimena González, Adrián Vázquez",
+      "Original Language": "es",
       "imdb_id": "tt11306932"
     },
     {
@@ -4756,6 +5640,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Phil Lord, Christopher Miller",
+      "Actors": "Ryan Gosling, Sandra Hüller, James Ortiz, Lionel Boyce, Milana Vayntrub",
+      "Original Language": "en",
       "imdb_id": "tt12042730"
     },
     {
@@ -4778,6 +5666,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "IT",
+      "Directors": "Federico Fellini",
+      "Actors": "Giulietta Masina, Anthony Quinn, Richard Basehart, Aldo Silvani, Marcella Rovere",
+      "Original Language": "it",
       "imdb_id": "tt0047528"
     },
     {
@@ -4800,6 +5692,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Luis Buñuel",
+      "Actors": "Silvia Pinal, Jacqueline Andere, Claudio Brook, Enrique Rambal, José Baviera",
+      "Original Language": "es",
       "imdb_id": "tt0056732"
     },
     {
@@ -4822,6 +5718,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Ismael Rodríguez",
+      "Actors": "Toshirō Mifune, Columba Domínguez, Flor Silvestre, Pepe Romay, Titina Romay",
+      "Original Language": "es",
       "imdb_id": "tt0055646"
     },
     {
@@ -4844,6 +5744,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Luis Buñuel",
+      "Actors": "Estela Inda, Miguel Inclán, Alfonso Mejía, Roberto Cobo, Alma Delia Fuentes",
+      "Original Language": "es",
       "imdb_id": "tt0042804"
     },
     {
@@ -4866,6 +5770,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "IE",
+      "Directors": "Jim Sheridan",
+      "Actors": "Daniel Day-Lewis, Brenda Fricker, Alison Whelan, Kirsten Sheridan, Declan Croghan",
+      "Original Language": "en",
       "imdb_id": "tt0097937"
     },
     {
@@ -4888,6 +5796,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "DE",
+      "Directors": "Fatih Akin",
+      "Actors": "Diane Kruger, Denis Moschitto, Numan Acar, Johannes Krisch, Ulrich Brandhoff",
+      "Original Language": "de",
       "imdb_id": "tt5723272"
     },
     {
@@ -4910,6 +5822,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "CA",
+      "Directors": "Denis Villeneuve",
+      "Actors": "Lubna Azabal, Mélissa Désormeaux-Poulin, Maxim Gaudette, Rémy Girard, Allen Altman",
+      "Original Language": "fr",
       "imdb_id": "tt1255953"
     },
     {
@@ -4932,6 +5848,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Chloé Zhao",
+      "Actors": "Jessie Buckley, Paul Mescal, Emily Watson, Joe Alwyn, Jacobi Jupe",
+      "Original Language": "en",
       "imdb_id": "tt14905854"
     },
     {
@@ -4954,6 +5874,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Rose Leslie, Theo James, Natasha Lopez, Desmin Borges, Caitlin Shorey",
+      "Original Language": "en",
       "imdb_id": "tt8783930"
     },
     {
@@ -4976,6 +5900,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Martin Scorsese",
+      "Actors": "Robert De Niro, Jerry Lewis, Diahnne Abbott, Sandra Bernhard, Shelley Hack",
+      "Original Language": "en",
       "imdb_id": "tt0085794"
     },
     {
@@ -4998,6 +5926,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Craig Brewer",
+      "Actors": "Hugh Jackman, Kate Hudson, Michael Imperioli, Fisher Stevens, Jim Belushi",
+      "Original Language": "en",
       "imdb_id": "tt30343021"
     },
     {
@@ -5020,6 +5952,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "David Freyne",
+      "Actors": "Elizabeth Olsen, Miles Teller, Callum Turner, Da'Vine Joy Randolph, John Early",
+      "Original Language": "en",
       "imdb_id": "tt24950660"
     },
     {
@@ -5042,6 +5978,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jon M. Chu",
+      "Actors": "Cynthia Erivo, Ariana Grande, Jeff Goldblum, Michelle Yeoh, Jonathan Bailey",
+      "Original Language": "en",
       "imdb_id": "tt19847976"
     },
     {
@@ -5064,6 +6004,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Sam Mendes",
+      "Actors": "Tom Hanks, Paul Newman, Jude Law, Tyler Hoechlin, Daniel Craig",
+      "Original Language": "en",
       "imdb_id": "tt0257044"
     },
     {
@@ -5086,6 +6030,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "David Fincher",
+      "Actors": "Brad Pitt, Cate Blanchett, Taraji P. Henson, Julia Ormond, Jason Flemyng",
+      "Original Language": "en",
       "imdb_id": "tt0421715"
     },
     {
@@ -5108,6 +6056,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Muy probable nueva temporada.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Rhea Seehorn, Karolina Wydra, Carlos-Manuel Vesga",
+      "Original Language": "en",
       "imdb_id": "tt22202452"
     },
     {
@@ -5130,6 +6082,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ryan Coogler",
+      "Actors": "Michael B. Jordan, Hailee Steinfeld, Miles Caton, Jack O'Connell, Wunmi Mosaku",
+      "Original Language": "en",
       "imdb_id": "tt31193180"
     },
     {
@@ -5152,6 +6108,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Mike Flanagan",
+      "Actors": "Tom Hiddleston, Benjamin Pajak, Nick Offerman, Chiwetel Ejiofor, Karen Gillan",
+      "Original Language": "en",
       "imdb_id": "tt12908150"
     },
     {
@@ -5174,6 +6134,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "NO",
+      "Directors": "Emilie Blichfeldt",
+      "Actors": "Lea Myren, Ane Dahl Torp, Thea Sofie Loch Næss, Flo Fagerli, Isac Calmroth",
+      "Original Language": "no",
       "imdb_id": "tt29344903"
     },
     {
@@ -5196,6 +6160,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "William Friedkin",
+      "Actors": "Ellen Burstyn, Linda Blair, Jason Miller, Max von Sydow, Lee J. Cobb",
+      "Original Language": "en",
       "imdb_id": "tt0070047"
     },
     {
@@ -5218,6 +6186,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "María José Cuevas",
+      "Actors": "Juan Gabriel, Olga Breeskin, Pati Chapoy, María Luisa Arcaraz Genesta, Daniela Romo",
+      "Original Language": "es",
       "imdb_id": "tt28235034"
     },
     {
@@ -5240,6 +6212,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Esperando estreno de nueva temporada (posiblemente última).",
       "Next Episode Date": "2026-09-13",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Lauren Cohan, Jeffrey Dean Morgan, Raúl Castillo, Logan Kim, Aimee Garcia",
+      "Original Language": "en",
       "imdb_id": "tt18546730"
     },
     {
@@ -5262,6 +6238,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Mihalis Kakogiannis",
+      "Actors": "Anthony Quinn, Alan Bates, Irene Papas, Lila Kedrova, Sotiris Moustakas",
+      "Original Language": "el",
       "imdb_id": "tt0057831"
     },
     {
@@ -5284,6 +6264,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Al día, esperando nueva temporada.",
       "Next Episode Date": "2026-12-24",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Lily Collins, Philippine Leroy-Beaulieu, Ashley Park, Lucas Bravo, Samuel Arnold",
+      "Original Language": "en",
       "imdb_id": "tt8962124"
     },
     {
@@ -5306,6 +6290,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ari Aster",
+      "Actors": "Joaquin Phoenix, Deirdre O'Connell, Emma Stone, Micheal Ward, Pedro Pascal",
+      "Original Language": "en",
       "imdb_id": "tt31176520"
     },
     {
@@ -5328,6 +6316,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Kathryn Bigelow",
+      "Actors": "Idris Elba, Rebecca Ferguson, Gabriel Basso, Jared Harris, Tracy Letts",
+      "Original Language": "en",
       "imdb_id": "tt32376165"
     },
     {
@@ -5350,6 +6342,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Akiva Schaffer",
+      "Actors": "Liam Neeson, Pamela Anderson, Paul Walter Hauser, Danny Huston, CCH Pounder",
+      "Original Language": "en",
       "imdb_id": "tt3402138"
     },
     {
@@ -5372,6 +6368,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Iain Armitage, Zoe Perry, Lance Barber, Montana Jordan, Raegan Revord",
+      "Original Language": "en",
       "imdb_id": "tt6226232"
     },
     {
@@ -5394,6 +6394,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "JP",
+      "Directors": "Takashi Yamazaki",
+      "Actors": "Ryunosuke Kamiki, Minami Hamabe, Yuki Yamada, Munetaka Aoki, Hidetaka Yoshioka",
+      "Original Language": "ja",
       "imdb_id": "tt23289160"
     },
     {
@@ -5416,6 +6420,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Yorgos Lanthimos",
+      "Actors": "Emma Stone, Jesse Plemons, Aidan Delbis, Stavros Halkias, Alicia Silverstone",
+      "Original Language": "en",
       "imdb_id": "tt12300742"
     },
     {
@@ -5438,6 +6446,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Acabada. Duda que haya más temporadas.",
       "Next Episode Date": null,
+      "Country": "MX, US",
+      "Directors": "Eugenio Derbez, Alejandro Damiani, Jorge Ulloa, Luis Felipe Ybarra Rivera",
+      "Actors": "Eugenio Derbez, Sofía Niño de Rivera, AJ Vaage, Yare Santana, Federico Espejo",
+      "Original Language": "es",
       "imdb_id": "tt22169050"
     },
     {
@@ -5460,6 +6472,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Gareth Edwards",
+      "Actors": "Scarlett Johansson, Mahershala Ali, Jonathan Bailey, Rupert Friend, Manuel Garcia-Rulfo",
+      "Original Language": "en",
       "imdb_id": "tt31036941"
     },
     {
@@ -5482,6 +6498,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Colin Trevorrow",
+      "Actors": "Chris Pratt, Bryce Dallas Howard, Laura Dern, Sam Neill, Jeff Goldblum",
+      "Original Language": "en",
       "imdb_id": "tt8041270"
     },
     {
@@ -5504,6 +6524,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Clint Eastwood",
+      "Actors": "Nicholas Hoult, Toni Collette, J.K. Simmons, Chris Messina, Gabriel Basso",
+      "Original Language": "en",
       "imdb_id": "tt27403986"
     },
     {
@@ -5526,6 +6550,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probable continuación si hay presupuesto.",
       "Next Episode Date": null,
+      "Country": "AR",
+      "Directors": "Bruno Stagnaro",
+      "Actors": "Ricardo Darín, Carla Peterson, César Troncoso, Andrea Pietra, Ariel Staltari",
+      "Original Language": "es",
       "imdb_id": "tt27740241"
     },
     {
@@ -5548,6 +6576,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Steven Soderbergh",
+      "Actors": "Michael Douglas, Benicio del Toro, Catherine Zeta-Jones, Erika Christensen, Don Cheadle",
+      "Original Language": "en",
       "imdb_id": "tt0181865"
     },
     {
@@ -5570,6 +6602,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Duda si continúe aunque IMDB marque sin cerrar. Con actriz favorita.",
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": null,
+      "Actors": "Diane Kruger, Jo Joyner, Shelley Conn, Emily Taaffe, Jax James",
+      "Original Language": "en",
       "imdb_id": "tt32591211"
     },
     {
@@ -5592,6 +6628,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Es probable nueva temporada.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Fred Tatasciore, Scott Whyte, Emily O'Brien",
+      "Original Language": "en",
       "imdb_id": "tt9561862"
     },
     {
@@ -5614,6 +6654,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probable nueva temporada.",
       "Next Episode Date": "2027-03-26",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Seth Rogen, Catherine O'Hara, Ike Barinholtz, Chase Sui Wonders, Kathryn Hahn",
+      "Original Language": "en",
       "imdb_id": "tt23649128"
     },
     {
@@ -5636,6 +6680,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "JP",
+      "Directors": "Akira Kurosawa",
+      "Actors": "Toshirō Mifune, Tatsuya Nakadai, Yōko Tsukasa, Isuzu Yamada, Daisuke Katō",
+      "Original Language": "ja",
       "imdb_id": "tt0055630"
     },
     {
@@ -5658,6 +6706,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probable nueva temporada.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jennifer Aniston, Reese Witherspoon, Billy Crudup, Mark Duplass, Karen Pittman",
+      "Original Language": "en",
       "imdb_id": "tt7203552"
     },
     {
@@ -5680,6 +6732,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Stanley Kubrick",
+      "Actors": "Jack Nicholson, Shelley Duvall, Danny Lloyd, Scatman Crothers, Barry Nelson",
+      "Original Language": "en",
       "imdb_id": "tt0081505"
     },
     {
@@ -5702,6 +6758,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Sidney Lumet",
+      "Actors": "Al Pacino, John Cazale, Charles Durning, Chris Sarandon, James Broderick",
+      "Original Language": "en",
       "imdb_id": "tt0072890"
     },
     {
@@ -5724,6 +6784,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Guillermo del Toro",
+      "Actors": "Oscar Isaac, Jacob Elordi, Christoph Waltz, Mia Goth, Felix Kammerer",
+      "Original Language": "en",
       "imdb_id": "tt1312221"
     },
     {
@@ -5746,6 +6810,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Francis Ford Coppola",
+      "Actors": "Al Pacino, Robert Duvall, Diane Keaton, Robert De Niro, John Cazale",
+      "Original Language": "en",
       "imdb_id": "tt0071562"
     },
     {
@@ -5768,6 +6836,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "KR",
+      "Directors": null,
+      "Actors": "Lee Jung-jae, Yim Si-wan, Wi Ha-jun, Jo Yuri, Lee Byung-hun",
+      "Original Language": "ko",
       "imdb_id": "tt10919420"
     },
     {
@@ -5790,6 +6862,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probables nuevas temporadas.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Tomek Baginski",
+      "Actors": "Liam Hemsworth, Anya Chalotra, Freya Allan, Joey Batey, Eamon Farren",
+      "Original Language": "en",
       "imdb_id": "tt5180504"
     },
     {
@@ -5812,6 +6888,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Eugenio Derbez, Enrique Arrizon, Raphael Alejandro, Camila Perez, Chord Overstreet",
+      "Original Language": "en",
       "imdb_id": "tt13567344"
     },
     {
@@ -5834,6 +6914,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Nueva temporada en IMDB pero no lanzada aún.",
       "Next Episode Date": "2027-02-22",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Norman Reedus, Melissa McBride, Eduardo Noriega, Óscar Jaenada, Alexandra Masangkay",
+      "Original Language": "en",
       "imdb_id": "tt13062500"
     },
     {
@@ -5856,6 +6940,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probable continuación.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Osvaldo Benavides, Maya Zapata, Antonio de la Vega, Miriam Balderas, Jesús Zavala",
+      "Original Language": "es",
       "imdb_id": "tt28329925"
     },
     {
@@ -5878,6 +6966,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Kyle Newacheck",
+      "Actors": "Adam Sandler, Julie Bowen, Christopher McDonald, Benny Safdie, Ben Stiller",
+      "Original Language": "en",
       "imdb_id": "tt31868189"
     },
     {
@@ -5900,6 +6992,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Matt Shakman",
+      "Actors": "Pedro Pascal, Vanessa Kirby, Ebon Moss-Bachrach, Joseph Quinn, Ralph Ineson",
+      "Original Language": "en",
       "imdb_id": "tt10676052"
     },
     {
@@ -5922,6 +7018,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Peyton Reed",
+      "Actors": "Paul Rudd, Evangeline Lilly, Michael Douglas, Michelle Pfeiffer, Jonathan Majors",
+      "Original Language": "en",
       "imdb_id": "tt10954600"
     },
     {
@@ -5944,6 +7044,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Peyton Reed",
+      "Actors": "Paul Rudd, Evangeline Lilly, Michael Douglas, Hannah John-Kamen, Randall Park",
+      "Original Language": "en",
       "imdb_id": "tt5095030"
     },
     {
@@ -5966,6 +7070,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Chris Appelhans, Maggie Kang",
+      "Actors": "Arden Cho, May Hong, Ji-young Yoo, Ahn Hyo-seop, Kim Yun-jin",
+      "Original Language": "en",
       "imdb_id": "tt14205554"
     },
     {
@@ -5988,6 +7096,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Gavin O'Connor",
+      "Actors": "Ben Affleck, Jon Bernthal, Cynthia Addai-Robinson, J.K. Simmons, Allison Robertson",
+      "Original Language": "en",
       "imdb_id": "tt7068946"
     },
     {
@@ -6010,6 +7122,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jared Hess",
+      "Actors": "Jason Momoa, Jack Black, Sebastian Eugene Hansen, Emma Myers, Danielle Brooks",
+      "Original Language": "en",
       "imdb_id": "tt3566834"
     },
     {
@@ -6032,6 +7148,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US, GB",
+      "Directors": "James Ward Byrkit",
+      "Actors": "Emily Baldoni, Maury Sterling, Nicholas Brendon, Lauren Maher, Elizabeth Gracen",
+      "Original Language": "en",
       "imdb_id": "tt2866360"
     },
     {
@@ -6054,6 +7174,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Jorge Michel Grau",
+      "Actors": "José María de Tavira, Cristina Rodlo, Paulina Dávila, Luis Fernando Peña, Claudette Maillé",
+      "Original Language": "es",
       "imdb_id": "tt9068514"
     },
     {
@@ -6076,6 +7200,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "NZ",
+      "Directors": "James Napier Robertson",
+      "Actors": "Talia Ryder, Diane Kruger, Oleg Ivenko, Natasha Alderslade, Natalia Osipova",
+      "Original Language": "en",
       "imdb_id": "tt12531856"
     },
     {
@@ -6098,6 +7226,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Wolfgang Petersen",
+      "Actors": "Brad Pitt, Orlando Bloom, Eric Bana, Brian Cox, Sean Bean",
+      "Original Language": "en",
       "imdb_id": "tt0332452"
     },
     {
@@ -6120,6 +7252,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Miloš Forman",
+      "Actors": "F. Murray Abraham, Tom Hulce, Elizabeth Berridge, Simon Callow, Roy Dotrice",
+      "Original Language": "en",
       "imdb_id": "tt0086879"
     },
     {
@@ -6142,6 +7278,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Incierto si sigue tras muerte de Pascal (no gustó).",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Bella Ramsey, Gabriel Luna, Isabela Merced, Young Mazino",
+      "Original Language": "en",
       "imdb_id": "tt3581920"
     },
     {
@@ -6164,6 +7304,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB, US",
+      "Directors": null,
+      "Actors": "Imelda Staunton, Jonathan Pryce, Lesley Manville, Dominic West, Claudia Harrison",
+      "Original Language": "en",
       "imdb_id": "tt4786824"
     },
     {
@@ -6186,6 +7330,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "AU",
+      "Directors": "Jane Campion",
+      "Actors": "Benedict Cumberbatch, Kodi Smit-McPhee, Kirsten Dunst, Jesse Plemons, Thomasin McKenzie",
+      "Original Language": "en",
       "imdb_id": "tt10293406"
     },
     {
@@ -6208,6 +7356,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "William Zabka, Ralph Macchio, Courtney Henggeler, Xolo Maridueña, Tanner Buchanan",
+      "Original Language": "en",
       "imdb_id": "tt7221388"
     },
     {
@@ -6230,6 +7382,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jonathan Entwistle",
+      "Actors": "Ben Wang, Jackie Chan, Joshua Jackson, Sadie Stanley, Ming-Na Wen",
+      "Original Language": "en",
       "imdb_id": "tt1674782"
     },
     {
@@ -6252,6 +7408,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": null,
+      "Actors": "Úrsula Corberó, Itziar Ituño, Álvaro Morte, Pedro Alonso, Miguel Herrán",
+      "Original Language": "es",
       "imdb_id": "tt6468322"
     },
     {
@@ -6274,6 +7434,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": null,
+      "Actors": "Asa Butterfield, Gillian Anderson, Ncuti Gatwa, Emma Mackey, Kedar Williams-Stirling",
+      "Original Language": "en",
       "imdb_id": "tt7767422"
     },
     {
@@ -6296,6 +7460,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Tom Hiddleston, Sophia Di Martino, Wunmi Mosaku, Eugene Cordero, Ke Huy Quan",
+      "Original Language": "en",
       "imdb_id": "tt9140554"
     },
     {
@@ -6318,6 +7486,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Clint Eastwood",
+      "Actors": "Meryl Streep, Clint Eastwood, Annie Corley, Victor Slezak, Jim Haynie",
+      "Original Language": "en",
       "imdb_id": "tt0112579"
     },
     {
@@ -6340,6 +7512,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Alejandro Amenábar",
+      "Actors": "Rachel Weisz, Max Minghella, Oscar Isaac, Ashraf Barhom, Michael Lonsdale",
+      "Original Language": "en",
       "imdb_id": "tt1186830"
     },
     {
@@ -6362,6 +7538,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probabilidad media de nueva temporada.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Aaron Pierre, Kelvin Harrison Jr., Jayme Lawson, Weruche Opia, Gary Carr",
+      "Original Language": "en",
       "imdb_id": "tt5673782"
     },
     {
@@ -6384,6 +7564,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX, US",
+      "Directors": "Carlos Carrera",
+      "Actors": "Claudia Ramírez, Luis Gnecco, Emilio Treviño, Juan Manuel Bernal, Ana Claudia Talancón",
+      "Original Language": "es",
       "imdb_id": "tt20196104"
     },
     {
@@ -6406,6 +7590,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Aidan Gallagher, Elliot Page, Tom Hopper, Emmy Raver-Lampman, Robert Sheehan",
+      "Original Language": "en",
       "imdb_id": "tt1312171"
     },
     {
@@ -6428,6 +7616,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Nonso Anozie, Christian Convery, Adeel Akhtar, Stefania LaVie Owen, Naledi Murray",
+      "Original Language": "en",
       "imdb_id": "tt12809988"
     },
     {
@@ -6450,6 +7642,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Posibles nuevas temporadas.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Daniel Giménez Cacho, Antonio de la Vega, Karina Gidi, Kristyan Ferrer, Roberto Duarte",
+      "Original Language": "es",
       "imdb_id": "tt8946436"
     },
     {
@@ -6472,6 +7668,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Joseph Kosinski",
+      "Actors": "Brad Pitt, Damson Idris, Javier Bardem, Kerry Condon, Tobias Menzies",
+      "Original Language": "en",
       "imdb_id": "tt16311594"
     },
     {
@@ -6494,6 +7694,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Lizzy Caplan, Clark Duke, Christian Slater, Brett Gelman, John DiMaggio",
+      "Original Language": "en",
       "imdb_id": "tt10231312"
     },
     {
@@ -6516,6 +7720,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Mike Cahill",
+      "Actors": "Michael Pitt, Brit Marling, Àstrid Bergès-Frisbey, Steven Yeun, Archie Panjabi",
+      "Original Language": "en",
       "imdb_id": "tt2884206"
     },
     {
@@ -6538,6 +7746,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Penn Badgley, Charlotte Ritchie, Griffin Matthews, Anna Camp, Madeline Brewer",
+      "Original Language": "en",
       "imdb_id": "tt7335184"
     },
     {
@@ -6560,6 +7772,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probable continuación.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Pablo Cruz Guerrero, Paulina Dávila, Bárbara López, Arturo Barba, Juan Lecanda",
+      "Original Language": "es",
       "imdb_id": "tt34755671"
     },
     {
@@ -6582,6 +7798,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Woody Allen",
+      "Actors": "Cate Blanchett, Sally Hawkins, Alec Baldwin, Peter Sarsgaard, Bobby Cannavale",
+      "Original Language": "en",
       "imdb_id": "tt2334873"
     },
     {
@@ -6604,6 +7824,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "David Fincher",
+      "Actors": "Gary Oldman, Amanda Seyfried, Lily Collins, Arliss Howard, Tom Pelphrey",
+      "Original Language": "en",
       "imdb_id": "tt10618286"
     },
     {
@@ -6626,6 +7850,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "PS",
+      "Directors": "Rachel Szor, Hamdan Ballal, Yuval Abraham, Basel Adra",
+      "Actors": "Basel Adra, Yuval Abraham, Farisa Abu Aram, Nasser Adra, Harun Abu Aram",
+      "Original Language": "ar",
       "imdb_id": "tt30953759"
     },
     {
@@ -6648,6 +7876,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "DE",
+      "Directors": "F. W. Murnau",
+      "Actors": "Max Schreck, Gustav von Wangenheim, Greta Schröder, Georg H. Schnell, Ruth Landshoff",
+      "Original Language": "de",
       "imdb_id": "tt0013442"
     },
     {
@@ -6670,6 +7902,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Orson Welles",
+      "Actors": "Orson Welles, Joseph Cotten, Dorothy Comingore, Ray Collins, George Coulouris",
+      "Original Language": "en",
       "imdb_id": "tt0033467"
     },
     {
@@ -6692,6 +7928,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Quentin Tarantino",
+      "Actors": "Uma Thurman, David Carradine, Daryl Hannah, Michael Madsen, Gordon Liu Chia-hui",
+      "Original Language": "en",
       "imdb_id": "tt0378194"
     },
     {
@@ -6714,6 +7954,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": "Malik Bendjelloul",
+      "Actors": "Stephen Segerman, Dennis Coffey, Mike Theodore, Dan DiMaggio, Jerome Ferretti",
+      "Original Language": "en",
       "imdb_id": "tt2125608"
     },
     {
@@ -6736,6 +7980,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Chris Sanders",
+      "Actors": "Lupita Nyong'o, Pedro Pascal, Kit Connor, Bill Nighy, Stephanie Hsu",
+      "Original Language": "en",
       "imdb_id": "tt29623480"
     },
     {
@@ -6758,6 +8006,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Quentin Tarantino",
+      "Actors": "Uma Thurman, Lucy Liu, Vivica A. Fox, Daryl Hannah, David Carradine",
+      "Original Language": "en",
       "imdb_id": "tt0266697"
     },
     {
@@ -6780,6 +8032,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": "Adam Curtis",
+      "Actors": "Adam Curtis, Donald Trump, Vladimir Putin, Ronald Reagan, Henry Kissinger",
+      "Original Language": "en",
       "imdb_id": "tt6156350"
     },
     {
@@ -6802,6 +8058,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB, US",
+      "Directors": "Alex Garland",
+      "Actors": "Kirsten Dunst, Wagner Moura, Cailee Spaeny, Stephen McKinley Henderson, Nelson Lee",
+      "Original Language": "en",
       "imdb_id": "tt17279496"
     },
     {
@@ -6824,6 +8084,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "KR",
+      "Directors": "Bong Joon Ho",
+      "Actors": "Song Kang-ho, Kim Sang-kyung, Kim Roi-ha, Song Jae-ho, Byun Hee-bong",
+      "Original Language": "ko",
       "imdb_id": "tt0353969"
     },
     {
@@ -6846,6 +8110,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Brady Corbet",
+      "Actors": "Adrien Brody, Felicity Jones, Guy Pearce, Joe Alwyn, Raffey Cassidy",
+      "Original Language": "en",
       "imdb_id": "tt8999762"
     },
     {
@@ -6868,6 +8136,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "LV",
+      "Directors": "Gints Zilbalodis",
+      "Actors": "Gints Zilbalodis, Thomas Oldman, Alexander David Bobson",
+      "Original Language": "lv",
       "imdb_id": "tt4772188"
     },
     {
@@ -6890,6 +8162,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "James Gunn",
+      "Actors": "Chris Pratt, Zoe Saldaña, Dave Bautista, Karen Gillan, Pom Klementieff",
+      "Original Language": "en",
       "imdb_id": "tt6791350"
     },
     {
@@ -6912,6 +8188,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Taika Waititi",
+      "Actors": "Roman Griffin Davis, Thomasin McKenzie, Scarlett Johansson, Taika Waititi, Sam Rockwell",
+      "Original Language": "en",
       "imdb_id": "tt2584384"
     },
     {
@@ -6934,6 +8214,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Daniel Scheinert, Daniel Kwan",
+      "Actors": "Michelle Yeoh, Stephanie Hsu, Ke Huy Quan, James Hong, Jamie Lee Curtis",
+      "Original Language": "en",
       "imdb_id": "tt6710474"
     },
     {
@@ -6956,6 +8240,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "David Frankel",
+      "Actors": "Bryan Cranston, Annette Bening, Rainn Wilson, Larry Wilmore, Michael McKean",
+      "Original Language": "en",
       "imdb_id": "tt8323668"
     },
     {
@@ -6978,6 +8266,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Richard Schenkman",
+      "Actors": "David Lee Smith, Tony Todd, John Billingsley, Ellen Crawford, Annika Peterson",
+      "Original Language": "en",
       "imdb_id": "tt0756683"
     },
     {
@@ -7000,6 +8292,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "DE",
+      "Directors": "Nele Mueller-Stöfen",
+      "Actors": "Valerie Pachner, Fahri Yardım, Carla Díaz, Naila Schuberth, Caspar Hoffmann",
+      "Original Language": "de",
       "imdb_id": "tt32047217"
     },
     {
@@ -7022,6 +8318,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Wes Anderson",
+      "Actors": "Benicio del Toro, Mia Threapleton, Michael Cera, Riz Ahmed, Tom Hanks",
+      "Original Language": "en",
       "imdb_id": "tt30840798"
     },
     {
@@ -7044,6 +8344,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "AU",
+      "Directors": "Michael Gracey",
+      "Actors": "Robbie Williams, Jonno Davies, Steve Pemberton, Alison Steadman, Kate Mulvany",
+      "Original Language": "en",
       "imdb_id": "tt14260836"
     },
     {
@@ -7066,6 +8370,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB, US",
+      "Directors": "Bong Joon Ho",
+      "Actors": "Robert Pattinson, Naomi Ackie, Steven Yeun, Mark Ruffalo, Toni Collette",
+      "Original Language": "en",
       "imdb_id": "tt12299608"
     },
     {
@@ -7088,6 +8396,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Joe Russo, Anthony Russo",
+      "Actors": "Millie Bobby Brown, Chris Pratt, Ke Huy Quan, Jason Alexander, Woody Norman",
+      "Original Language": "en",
       "imdb_id": "tt7766378"
     },
     {
@@ -7110,6 +8422,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jon M. Chu",
+      "Actors": "Cynthia Erivo, Ariana Grande, Michelle Yeoh, Jonathan Bailey, Ethan Slater",
+      "Original Language": "en",
       "imdb_id": "tt1262426"
     },
     {
@@ -7132,6 +8448,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Pablo Berger",
+      "Actors": "Ivan Labanda, Tito Trifol, Rafa Calvo, José García Tos, José Luis Mediavilla",
+      "Original Language": "es",
       "imdb_id": "tt13429870"
     },
     {
@@ -7154,6 +8474,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jes Thorud",
+      "Actors": "Andrew Lincoln, Danai Gurira, Norman Reedus, Jeffrey Dean Morgan, Chandler Riggs",
+      "Original Language": "en",
       "imdb_id": "tt31414509"
     },
     {
@@ -7176,6 +8500,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Christopher McQuarrie",
+      "Actors": "Tom Cruise, Hayley Atwell, Ving Rhames, Simon Pegg, Esai Morales",
+      "Original Language": "en",
       "imdb_id": "tt9603208"
     },
     {
@@ -7198,6 +8526,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Michael Gracey",
+      "Actors": "Hugh Jackman, Zac Efron, Michelle Williams, Rebecca Ferguson, Zendaya",
+      "Original Language": "en",
       "imdb_id": "tt1485796"
     },
     {
@@ -7220,6 +8552,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "NO",
+      "Directors": "John Andreas Andersen",
+      "Actors": "Sjur Vatne Brean, Erik Hivju, Philip Helgar, Magnus Dugdale, Jakob Maanum Trulsen",
+      "Original Language": "no",
       "imdb_id": "tt23782584"
     },
     {
@@ -7242,6 +8578,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Muy probable nueva temporada.",
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": null,
+      "Actors": "Anjana Vasan, Cristin Milioti, Jesse Plemons",
+      "Original Language": "en",
       "imdb_id": "tt2085059"
     },
     {
@@ -7264,6 +8604,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Phil Alden Robinson",
+      "Actors": "Kevin Costner, Amy Madigan, Gaby Hoffmann, Ray Liotta, Timothy Busfield",
+      "Original Language": "en",
       "imdb_id": "tt0097351"
     },
     {
@@ -7286,6 +8630,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Cerrada (muere Pedro Infante) aunque IMDB diga continua.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Mario Morán, Ana Claudia Talancón, Julio Bracho, Leticia Huijara",
+      "Original Language": "es",
       "imdb_id": "tt30253355"
     },
     {
@@ -7308,6 +8656,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Sam Raimi",
+      "Actors": "Benedict Cumberbatch, Xochitl Gomez, Elizabeth Olsen, Chiwetel Ejiofor, Benedict Wong",
+      "Original Language": "en",
       "imdb_id": "tt9419884"
     },
     {
@@ -7330,6 +8682,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Scott Derrickson",
+      "Actors": "Benedict Cumberbatch, Chiwetel Ejiofor, Rachel McAdams, Benedict Wong, Mads Mikkelsen",
+      "Original Language": "en",
       "imdb_id": "tt1211837"
     },
     {
@@ -7352,6 +8708,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Sam Corlett, Frida Gustavsson, Leo Suter, Laura Berlin, David Oakes",
+      "Original Language": "en",
       "imdb_id": "tt11311302"
     },
     {
@@ -7374,6 +8734,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Rubén Vílchez, Joan Frank Charansonnet",
+      "Actors": "Joan Frank Charansonnet, Daniel Bernabé, Julia Jeane, Mónica Corral, Miquel Sitjar",
+      "Original Language": "es",
       "imdb_id": "tt9282754"
     },
     {
@@ -7396,6 +8760,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Lucía Uribe, Flavio Medina, Pierre Louis, Mercedes Hernández",
+      "Original Language": "es",
       "imdb_id": "tt15101964"
     },
     {
@@ -7418,6 +8786,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ben Affleck",
+      "Actors": "Matt Damon, Jason Bateman, Ben Affleck, Chris Messina, Viola Davis",
+      "Original Language": "en",
       "imdb_id": "tt16419074"
     },
     {
@@ -7440,6 +8812,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "NO",
+      "Directors": null,
+      "Actors": "David Alexander Sjøholt, Jonas Strand Gravli, Herman Tømmeraas, Theresa Frostad Eggesbø, Henriette Steenstrup",
+      "Original Language": "no",
       "imdb_id": "tt9251798"
     },
     {
@@ -7462,6 +8838,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Rana Khadim Official",
+      "Actors": "Pablo Schreiber, Natascha McElhone, Joseph Morgan, Shabana Azmi, Christina Bennington",
+      "Original Language": "en",
       "imdb_id": "tt2934286"
     },
     {
@@ -7484,6 +8864,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Esperando nueva temporada (tardará).",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Emily Watson, Olivia Williams, Travis Fimmel, Jodhi May, Sarah-Sofie Boussnina",
+      "Original Language": "en",
       "imdb_id": "tt10466872"
     },
     {
@@ -7506,6 +8890,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jared Leto, Anne Hathaway, Kyle Marvin",
+      "Original Language": "en",
       "imdb_id": "tt12005128"
     },
     {
@@ -7528,6 +8916,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": null,
+      "Actors": "Omar Ayuso, Valentina Zenere, André Lamoglia, Carmen Arrufat, Ander Puig",
+      "Original Language": "es",
       "imdb_id": "tt7134908"
     },
     {
@@ -7550,6 +8942,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jesse Eisenberg",
+      "Actors": "Jesse Eisenberg, Kieran Culkin, Will Sharpe, Jennifer Grey, Kurt Egyiawan",
+      "Original Language": "en",
       "imdb_id": "tt21823606"
     },
     {
@@ -7572,6 +8968,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Paul Rudd, Aisling Bea, Ali Akbar Sepahi",
+      "Original Language": "en",
       "imdb_id": "tt8880894"
     },
     {
@@ -7594,6 +8994,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Barry Levinson",
+      "Actors": "Dustin Hoffman, Robert De Niro, Anne Heche, Woody Harrelson, Denis Leary",
+      "Original Language": "en",
       "imdb_id": "tt0120885"
     },
     {
@@ -7616,6 +9020,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "CA",
+      "Directors": null,
+      "Actors": "Alba Baptista, Thekla Reuten, Lorena Andrea, Kristina Tonteri-Young, Tristán Ulloa",
+      "Original Language": "en",
       "imdb_id": "tt9059350"
     },
     {
@@ -7638,6 +9046,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Melissa Roxburgh, Josh Dallas, J.R. Ramirez, Luna Blaise, Parveen Kaur",
+      "Original Language": "en",
       "imdb_id": "tt8421350"
     },
     {
@@ -7660,6 +9072,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Adam Shankman",
+      "Actors": "Julianne Hough, Diego Boneta, Alec Baldwin, Tom Cruise, Russell Brand",
+      "Original Language": "en",
       "imdb_id": "tt1336608"
     },
     {
@@ -7682,6 +9098,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "TR",
+      "Directors": null,
+      "Actors": "Kıvanç Tatlıtuğ, Özge Özpirinçci, Ertan Saban, Meriç Aral, Jerry Hoffmann",
+      "Original Language": "tr",
       "imdb_id": "tt13317454"
     },
     {
@@ -7704,6 +9124,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "BE",
+      "Directors": null,
+      "Actors": "Pauline Étienne, Laurent Capelluto, Jan Bijvoet, Mehmet Kurtuluş, Alba Gaïa Bellugi",
+      "Original Language": "fr",
       "imdb_id": "tt10919486"
     },
     {
@@ -7726,6 +9150,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Aaron Schimberg",
+      "Actors": "Sebastian Stan, Renate Reinsve, Adam Pearson, Miles G. Jackson, Patrick Wang",
+      "Original Language": "en",
       "imdb_id": "tt21097228"
     },
     {
@@ -7748,6 +9176,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "CN",
+      "Directors": "Frant Gwo",
+      "Actors": "Wu Jing, Andy Lau Tak-wah, Li Xuejian, Sha Yi, Ning Li",
+      "Original Language": "zh",
       "imdb_id": "tt13539646"
     },
     {
@@ -7770,6 +9202,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Daveed Diggs, Mickey Sumner, Alison Wright, Iddo Goldberg, Roberto Urbina",
+      "Original Language": "en",
       "imdb_id": "tt6156584"
     },
     {
@@ -7792,6 +9228,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Pedro Almodóvar",
+      "Actors": "Julianne Moore, Tilda Swinton, John Turturro, Alessandro Nivola, Juan Diego Botto",
+      "Original Language": "es",
       "imdb_id": "tt29439114"
     },
     {
@@ -7814,6 +9254,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Celine Held, Logan George",
+      "Actors": "Dylan O'Brien, Eliza Scanlen, Caroline Falk, Lauren Ambrose, Sam Hennings",
+      "Original Language": "en",
       "imdb_id": "tt15552142"
     },
     {
@@ -7836,6 +9280,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Cullen Hoback",
+      "Actors": "Cullen Hoback, Roger Ver, Peter Todd, Adam Back, Ricardo Salinas Pliego",
+      "Original Language": "en",
       "imdb_id": "tt33600145"
     },
     {
@@ -7858,6 +9306,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "FR, IT",
+      "Directors": "Léa Todorov",
+      "Actors": "Jasmine Trinca, Leïla Bekhti, Rafaëlle Sonneville-Caby, Raffaele Esposito, Laura Borelli",
+      "Original Language": "fr",
       "imdb_id": "tt15389042"
     },
     {
@@ -7880,6 +9332,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Peter Hyams",
+      "Actors": "Elliott Gould, James Brolin, Brenda Vaccaro, Sam Waterston, O. J. Simpson",
+      "Original Language": "en",
       "imdb_id": "tt0077294"
     },
     {
@@ -7902,6 +9358,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "KR",
+      "Directors": "Han Jae-rim",
+      "Actors": "Song Kang-ho, Lee Byung-hun, Jeon Do-yeon, Kim Nam-gil, Yim Si-wan",
+      "Original Language": "ko",
       "imdb_id": "tt11535228"
     },
     {
@@ -7924,6 +9384,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Michael B. Jordan",
+      "Actors": "Michael B. Jordan, Tessa Thompson, Jonathan Majors, Phylicia Rashād, Mila Davis-Kent",
+      "Original Language": "en",
       "imdb_id": "tt11145118"
     },
     {
@@ -7946,6 +9410,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Steve Carell, John Malkovich, Ben Schwartz, Diana Silvers, Tawny Newsome",
+      "Original Language": "en",
       "imdb_id": "tt9612516"
     },
     {
@@ -7968,6 +9436,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Paula Ortiz",
+      "Actors": "Najwa Nimri, Alba Planas, Aixa Villagrán, Patrick Criado, Pepe Viyuela",
+      "Original Language": "es",
       "imdb_id": "tt27599713"
     },
     {
@@ -7990,6 +9462,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Steven Caple Jr.",
+      "Actors": "Michael B. Jordan, Sylvester Stallone, Tessa Thompson, Wood Harris, Russell Hornsby",
+      "Original Language": "en",
       "imdb_id": "tt6343314"
     },
     {
@@ -8012,6 +9488,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "KR",
+      "Directors": "Yeon Sang-ho",
+      "Actors": "Kim Sung-cheol, Kim Hyun-joo, Kim Shin-rock, Choi Jung-hwa",
+      "Original Language": "ko",
       "imdb_id": "tt12235718"
     },
     {
@@ -8034,6 +9514,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Tim Burton",
+      "Actors": "Michael Keaton, Winona Ryder, Catherine O'Hara, Jenna Ortega, Justin Theroux",
+      "Original Language": "en",
       "imdb_id": "tt2049403"
     },
     {
@@ -8056,6 +9540,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Sergio Olhovich",
+      "Actors": "Ianis Guerrero, Baltimore Beltrán, Sergio Bonilla, María Penella, Ofelia Medina",
+      "Original Language": "es",
       "imdb_id": "tt16034448"
     },
     {
@@ -8078,6 +9566,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jaime King, Christine Lee, Zoe Marlett",
+      "Original Language": "en",
       "imdb_id": "tt8923854"
     },
     {
@@ -8100,6 +9592,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Fernando Urdapilleta",
+      "Actors": "Silvia Navarro, Michelle Rodríguez, Mauricio Islas, Alejandro Calva, Kaled Acab",
+      "Original Language": "es",
       "imdb_id": "tt33240469"
     },
     {
@@ -8122,6 +9618,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Roger Avary",
+      "Actors": "James Van Der Beek, Shannyn Sossamon, Ian Somerhalder, Jessica Biel, Kate Bosworth",
+      "Original Language": "en",
       "imdb_id": "tt0292644"
     },
     {
@@ -8144,6 +9644,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "BY, RU",
+      "Directors": "Viktoriya Fanasyutina",
+      "Actors": "Andrey Andreev, Victor Dobronravov, Darya Ursulyak, Anatoly Kalmykov, Svetlana Kozhemyakina",
+      "Original Language": "ru",
       "imdb_id": "tt9848962"
     },
     {
@@ -8166,6 +9670,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Arthur Penn",
+      "Actors": "Marlon Brando, Jack Nicholson, Randy Quaid, Kathleen Lloyd, Frederic Forrest",
+      "Original Language": "en",
       "imdb_id": "tt0074906"
     },
     {
@@ -8188,6 +9696,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": null,
+      "Actors": "Quim Gutiérrez, Clara Lago, Adrián Pino, Catalina Sopelana",
+      "Original Language": "es",
       "imdb_id": "tt9731222"
     },
     {
@@ -8210,6 +9722,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "FR",
+      "Directors": "Bertrand Bonello",
+      "Actors": "Léa Seydoux, George MacKay, Guslagie Malanda, Dasha Nekrasova, Martin Scali",
+      "Original Language": "fr",
       "imdb_id": "tt14407336"
     },
     {
@@ -8232,6 +9748,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Azul Guaita, Franco Masini, Sergio Mayer Mori, Andrea Chaparro, Jerónimo Cantillo",
+      "Original Language": "es",
       "imdb_id": "tt14153686"
     },
     {
@@ -8254,6 +9774,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Nick Stahl, Jason Francisco Blue",
+      "Original Language": "en",
       "imdb_id": "tt18926116"
     },
     {
@@ -8276,6 +9800,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Sam Esmail",
+      "Actors": "Julia Roberts, Ethan Hawke, Mahershala Ali, Myha'la, Farrah Mackenzie",
+      "Original Language": "en",
       "imdb_id": "tt12747748"
     },
     {
@@ -8298,6 +9826,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Chava Cartas",
+      "Actors": "Luis Alberti, Noé Hernández, Leonardo Alonso, Luis Curiel, Guillermo Nava",
+      "Original Language": "es",
       "imdb_id": "tt23648788"
     },
     {
@@ -8320,6 +9852,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Olga Osorio",
+      "Actors": "Tamar Novas, Marta Nieto, Mario Santos, Rubén Fulgencio, Manuel Manquiña",
+      "Original Language": "es",
       "imdb_id": "tt22059348"
     },
     {
@@ -8342,6 +9878,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Rodrigo Prieto",
+      "Actors": "Manuel Garcia-Rulfo, Tenoch Huerta Mejía, Dolores Heredia, Ilse Salas, Hector Kotsifakis",
+      "Original Language": "es",
       "imdb_id": "tt27717667"
     },
     {
@@ -8364,6 +9904,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Ariel Winograd",
+      "Actors": "Ana de la Reguera, Juanpa Zurita, Vico Escorcia, Cristo Fernández, Diana Bovio",
+      "Original Language": "es",
       "imdb_id": "tt33372007"
     },
     {
@@ -8386,6 +9930,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jon M. Chu",
+      "Actors": "Sharni Vinson, Rick Malambri, Adam Sevani, Alyson Stoner, Joe Slaughter",
+      "Original Language": "en",
       "imdb_id": "tt1193631"
     },
     {
@@ -8408,6 +9956,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Chris Renaud",
+      "Actors": "Steve Carell, Kristen Wiig, Will Ferrell, Sofía Vergara, Miranda Cosgrove",
+      "Original Language": "en",
       "imdb_id": "tt7510222"
     },
     {
@@ -8430,6 +9982,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": null,
+      "Actors": "El Mago Pop",
+      "Original Language": "es",
       "imdb_id": "tt14136320"
     },
     {
@@ -8452,6 +10008,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "KR",
+      "Directors": null,
+      "Actors": "Yoo Ji-tae, Park Hae-soo, Jeon Jong-seo, Lee Won-jong, Kim Ji-hoon",
+      "Original Language": "ko",
       "imdb_id": "tt13696452"
     },
     {
@@ -8474,6 +10034,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": "Nic Stacey",
+      "Actors": "Alison Quin, David Broughton, Gary Comerford, Steve Thompson, Peter Marchant",
+      "Original Language": "en",
       "imdb_id": "tt34350086"
     },
     {
@@ -8496,6 +10060,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "FR",
+      "Directors": "Agnès Varda",
+      "Actors": "Agnès Varda",
+      "Original Language": "fr",
       "imdb_id": "tt0345128"
     },
     {
@@ -8518,6 +10086,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Haley Bockrath, Tyanta Snow, Komalpreet Batth, Braxton Hale, Alfredo Tavares",
+      "Original Language": "en",
       "imdb_id": "tt11823088"
     },
     {
@@ -8540,6 +10112,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ryan Coogler",
+      "Actors": "Michael B. Jordan, Sylvester Stallone, Tessa Thompson, Phylicia Rashād, Andre Ward",
+      "Original Language": "en",
       "imdb_id": "tt3076658"
     },
     {
@@ -8562,6 +10138,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Kevin Costner",
+      "Actors": "Kevin Costner, Sienna Miller, Sam Worthington, Jena Malone, Abbey Lee",
+      "Original Language": "en",
       "imdb_id": "tt17505010"
     },
     {
@@ -8584,6 +10164,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Shane Carruth",
+      "Actors": "Shane Carruth, David Sullivan, Casey Gooden, Anand Upadhyaya, Carrie Crawford",
+      "Original Language": "en",
       "imdb_id": "tt0390384"
     },
     {
@@ -8606,6 +10190,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Julius Avery",
+      "Actors": "Jovan Adepo, Wyatt Russell, Pilou Asbæk, Mathilde Ollivier, John Magaro",
+      "Original Language": "en",
       "imdb_id": "tt4530422"
     },
     {
@@ -8628,6 +10216,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Greg Berlanti",
+      "Actors": "Scarlett Johansson, Channing Tatum, Woody Harrelson, Ray Romano, Jim Rash",
+      "Original Language": "en",
       "imdb_id": "tt1896747"
     },
     {
@@ -8650,6 +10242,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Halina Reijn",
+      "Actors": "Nicole Kidman, Harris Dickinson, Antonio Banderas, Esther McGregor, Sophie Wilde",
+      "Original Language": "en",
       "imdb_id": "tt30057084"
     },
     {
@@ -8672,6 +10268,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ross Duffer, Matt Duffer",
+      "Actors": "Alexander Skarsgård, Andrea Riseborough, Emily Alyn Lind, Heather Doerksen, William Ainscough",
+      "Original Language": "en",
       "imdb_id": "tt2131532"
     },
     {
@@ -8694,6 +10294,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "IT",
+      "Directors": "Pier Paolo Pasolini",
+      "Actors": "Paolo Bonacelli, Giorgio Cataldi, Uberto Paolo Quintavalle, Aldo Valletti, Caterina Boratto",
+      "Original Language": "it",
       "imdb_id": "tt0073650"
     },
     {
@@ -8716,6 +10320,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Kelly Marcel",
+      "Actors": "Tom Hardy, Chiwetel Ejiofor, Juno Temple, Rhys Ifans, Stephen Graham",
+      "Original Language": "en",
       "imdb_id": "tt16366836"
     },
     {
@@ -8738,6 +10346,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Jorge Fons",
+      "Actors": "Daniel Giménez Cacho, José María Yázpik, Julio Bracho, Irene Azuela, Arturo Beristáin",
+      "Original Language": "es",
       "imdb_id": "tt1560618"
     },
     {
@@ -8760,6 +10372,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Hilary Duff, Chris Lowell, Francia Raísa, Suraj Sharma, Tom Ainsley",
+      "Original Language": "en",
       "imdb_id": "tt14500082"
     },
     {
@@ -8782,6 +10398,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Imdb marca como continua, pero incierto si habrá T2.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Pedro Fernández, Consuelo Duval, Vadhir Derbez, Antonio Mauri, Alberto Estrella",
+      "Original Language": "es",
       "imdb_id": "tt11651278"
     },
     {
@@ -8804,6 +10424,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Gustavo Loza",
+      "Actors": "Héctor Suárez, Plutarco Haza, Lumi Cavazos, Rodolfo Arias, Diego Luna",
+      "Original Language": "es",
       "imdb_id": "tt0236313"
     },
     {
@@ -8826,6 +10450,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jake Kasdan",
+      "Actors": "Dwayne Johnson, Chris Evans, Lucy Liu, J.K. Simmons, Bonnie Hunt",
+      "Original Language": "en",
       "imdb_id": "tt14948432"
     },
     {
@@ -8848,6 +10476,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "William Arntz, Betsy Chasse, Mark Vicente",
+      "Actors": "Marlee Matlin, Elaine Hendrix, John Ross Bowie, Robert Bailey Jr., Barry Newman",
+      "Original Language": "en",
       "imdb_id": "tt0399877"
     },
     {
@@ -8870,6 +10502,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Carles Torrens",
+      "Actors": "Francisco Ortiz, José María Yázpik, Berta Vázquez, Iria del Río, Marta Poveda",
+      "Original Language": "es",
       "imdb_id": "tt27599851"
     },
     {
@@ -8892,6 +10528,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Galder Gaztelu-Urrutia",
+      "Actors": "Milena Smit, Hovik Keuchkerian, Natalia Tena, Óscar Jaenada, Ivan Massagué",
+      "Original Language": "es",
       "imdb_id": "tt27729779"
     },
     {
@@ -8914,6 +10554,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ben Smallbone",
+      "Actors": "Dawn Olivieri, Neal McDonough, Susan Misner, Bailey Chase, Jesse Hutch",
+      "Original Language": "en",
       "imdb_id": "tt29137778"
     },
     {
@@ -8936,6 +10580,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Mariana Chenillo",
+      "Actors": "Ana Claudia Talancón, Martín Altomaro, Maya Zapata, Gonzalo García Vivanco, Johanna Murillo",
+      "Original Language": "es",
       "imdb_id": "tt15021648"
     },
     {
@@ -8958,6 +10606,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Rogelio A. González",
+      "Actors": "Pedro Infante, Miroslava, Blanca de Castejón, Óscar Pulido, Fernando Casanova",
+      "Original Language": "es",
       "imdb_id": "tt0046961"
     },
     {
@@ -8980,6 +10632,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Katee Sackhoff, Justin Chatwin, Samuel Anderson, Elizabeth Faith Ludlow, Tongayi Chirisa",
+      "Original Language": "en",
       "imdb_id": "tt8369840"
     },
     {
@@ -9002,6 +10658,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Randall Park, Melissa Fumero, Olga Merediz, Tyler Alvarez, Madeleine Arthur",
+      "Original Language": "en",
       "imdb_id": "tt16124614"
     },
     {
@@ -9024,6 +10684,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Gabriela Cowperthwaite",
+      "Actors": "Ariana DeBose, Chris Messina, John Gallagher Jr., Masha Mashkova, Costa Ronin",
+      "Original Language": "en",
       "imdb_id": "tt13655120"
     },
     {
@@ -9046,6 +10710,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": null,
+      "Actors": "Najwa Nimri, Alyson Leigh Rosenfeld, Heidi Niedermeyer",
+      "Original Language": "es",
       "imdb_id": "tt15436028"
     },
     {
@@ -9068,6 +10736,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX, US",
+      "Directors": "Sergio Arau",
+      "Actors": "Melinda Allen, Frankie J. Allison, Caroline Aaron, Yeniffer Behrens, Maria Beck",
+      "Original Language": "en",
       "imdb_id": "tt0377744"
     },
     {
@@ -9090,6 +10762,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Aliyah Royale, Alexa Mansour, Hal Cumpston, Nicolas Cantu, Nico Tortorella",
+      "Original Language": "en",
       "imdb_id": "tt10148174"
     },
     {
@@ -9112,6 +10788,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Celso R. García",
+      "Actors": "Memo Villegas, Pierre Louis, Yalitza Aparicio, Eligio Meléndez, Julio Casado",
+      "Original Language": "es",
       "imdb_id": "tt14542504"
     },
     {
@@ -9134,6 +10814,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Gabriela Sobarzo",
+      "Actors": "Cassandra Sánchez Navarro, Consuelo Duval, Renata Notni, Ricardo Fastlicht, Aranza Carreiro",
+      "Original Language": "es",
       "imdb_id": "tt12058412"
     },
     {
@@ -9156,6 +10840,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Pedro Pablo Ibarra",
+      "Actors": "Fiona Palomo, José Eduardo Derbez, Giuseppe Gamba, Victoria Ruffo, Bárbara de Regil",
+      "Original Language": "es",
       "imdb_id": "tt30972058"
     },
     {
@@ -9178,6 +10866,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Osvaldo Benavides",
+      "Actors": "Osvaldo Benavides, Ludwika Paleta, Marcela Guirado, Fernando Álvarez Rebeil, Ricardo Polanco",
+      "Original Language": "es",
       "imdb_id": "tt30788442"
     },
     {
@@ -9200,6 +10892,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Alfonso Pineda Ulloa",
+      "Actors": "Consuelo Duval, Mónica Huarte, Kate del Castillo, Michael Ronda, José Eduardo Derbez",
+      "Original Language": "es",
       "imdb_id": "tt29536966"
     },
     {
@@ -9222,6 +10918,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Posiblemente continúe.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Joaquín Cosío, Renata Vaca, Diego Calva, Sergio Bautista, Dolores Heredia",
+      "Original Language": "es",
       "imdb_id": "tt18753124"
     },
     {
@@ -9244,6 +10944,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Andrew Lincoln, Danai Gurira, Pollyanna McIntosh",
+      "Original Language": "en",
       "imdb_id": "tt9859436"
     },
     {
@@ -9266,6 +10970,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Posiblemente terminada, aunque IMDB marca continua.",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Javier Colinas, Emiliano Arenales Osorio",
+      "Actors": "Gaby Espino, Fabiola Campomanes, Humberto Busto, Horacio Pancheri, Alejandro de la Madrid",
+      "Original Language": "es",
       "imdb_id": "tt9863788"
     },
     {
@@ -9288,6 +10996,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Michael Anderson",
+      "Actors": "David Niven, Cantinflas, Shirley MacLaine, Robert Newton, Finlay Currie",
+      "Original Language": "en",
       "imdb_id": "tt0048960"
     },
     {
@@ -9310,6 +11022,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Bryan Woods, Scott Beck",
+      "Actors": "Adam Driver, Ariana Greenblatt, Chloe Coleman, Nika King, Brian Dare",
+      "Original Language": "en",
       "imdb_id": "tt12261776"
     },
     {
@@ -9332,6 +11048,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Ludwika Paleta, Paulina Goto, Martín Altomaro, Liz Gallardo, Javier Ponce",
+      "Original Language": "es",
       "imdb_id": "tt11937732"
     },
     {
@@ -9354,6 +11074,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": null,
+      "Actors": "Luis Gerardo Méndez, Paulina Gaitán, Irene Azuela, Silverio Palacios, Enrique Arreola",
+      "Original Language": "es",
       "imdb_id": "tt21963650"
     },
     {
@@ -9376,6 +11100,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": "Michael Lennox",
+      "Actors": "Saoirse-Monica Jackson, Louisa Harland, Nicola Coughlan, Jamie Lee O'Donnell, Dylan Llewellyn",
+      "Original Language": "en",
       "imdb_id": "tt7120662"
     },
     {
@@ -9398,6 +11126,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Bob Odenkirk, Jonathan Banks, Rhea Seehorn, Tony Dalton, Giancarlo Esposito",
+      "Original Language": "en",
       "imdb_id": "tt3032476"
     },
     {
@@ -9420,6 +11152,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "NZ, GB",
+      "Directors": "Peter Jackson",
+      "Actors": "John Lennon, Paul McCartney, George Harrison, Ringo Starr",
+      "Original Language": "en",
       "imdb_id": "tt9735318"
     },
     {
@@ -9442,6 +11178,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Andy Samberg, Melissa Fumero, Terry Crews, Joe Lo Truglio, Stephanie Beatriz",
+      "Original Language": "en",
       "imdb_id": "tt2467372"
     },
     {
@@ -9464,6 +11204,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "CA",
+      "Directors": null,
+      "Actors": "Alex Høgh Andersen, Jordan Patrick Smith, Marco Ilsø, Peter Franzén, Georgia Hirst",
+      "Original Language": "en",
       "imdb_id": "tt2306299"
     },
     {
@@ -9486,6 +11230,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Acabada? Falta ver/confirmar última temporada.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Danny Wallace, Donald Ian Black, Jennifer Julian",
+      "Original Language": "en",
       "imdb_id": "tt10681222"
     },
     {
@@ -9508,6 +11256,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Anya Taylor-Joy, Chloe Pirrie",
+      "Original Language": "en",
       "imdb_id": "tt10048342"
     },
     {
@@ -9530,6 +11282,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Gina Rodriguez, Andrea Navedo, Yael Grobglas, Justin Baldoni, Ivonne Coll",
+      "Original Language": "en",
       "imdb_id": "tt3566726"
     },
     {
@@ -9552,6 +11308,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "DE",
+      "Directors": "Baran bo Odar, Jantje Friese",
+      "Actors": "Louis Hofmann",
+      "Original Language": "de",
       "imdb_id": "tt5753856"
     },
     {
@@ -9574,6 +11334,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Jason Hehir",
+      "Actors": "Michael Jordan, Scottie Pippen, Dennis Rodman, Phil Jackson, Steve Kerr",
+      "Original Language": "en",
       "imdb_id": "tt8420184"
     },
     {
@@ -9596,6 +11360,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Adam Franklin",
+      "Actors": "Justin Willman",
+      "Original Language": "en",
       "imdb_id": "tt8425308"
     },
     {
@@ -9618,6 +11386,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Ed O'Neill, Sofía Vergara, Julie Bowen, Ty Burrell, Jesse Tyler Ferguson",
+      "Original Language": "en",
       "imdb_id": "tt1442437"
     },
     {
@@ -9640,6 +11412,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Will Arnett, Aaron Paul, Alison Brie, Amy Sedaris, Paul F. Tompkins",
+      "Original Language": "en",
       "imdb_id": "tt3398228"
     },
     {
@@ -9662,6 +11438,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Rami Malek, Christian Slater, Carly Chaikin",
+      "Original Language": "en",
       "imdb_id": "tt4158110"
     },
     {
@@ -9684,6 +11464,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ang Lee",
+      "Actors": "Will Smith, Mary Elizabeth Winstead, Clive Owen, Benedict Wong, Douglas Hodge",
+      "Original Language": "en",
       "imdb_id": "tt1025100"
     },
     {
@@ -9706,6 +11490,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Ian Ziering, Ty Wood, Tori Spelling, Jason Priestley, Jennie Garth",
+      "Original Language": "en",
       "imdb_id": "tt8179162"
     },
     {
@@ -9728,6 +11516,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "medo lshl",
+      "Actors": "Peter Dinklage, Kit Harington, Nikolaj Coster-Waldau, Lena Headey, Emilia Clarke",
+      "Original Language": "en",
       "imdb_id": "tt0944947"
     },
     {
@@ -9750,6 +11542,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Johnny Galecki, Jim Parsons, Kaley Cuoco, Simon Helberg, Kunal Nayyar",
+      "Original Language": "en",
       "imdb_id": "tt0898266"
     },
     {
@@ -9772,6 +11568,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Por ver.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Alfonso Cuarón",
+      "Actors": "Yalitza Aparicio, Marina de Tavira, Diego Cortina Autrey, Carlos Peralta, Marco Graf",
+      "Original Language": "es",
       "imdb_id": "tt6155172"
     },
     {
@@ -9794,6 +11594,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Probable continuación, tardará.",
       "Next Episode Date": "2027-01-14",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jovan Adepo, Rosalind Chao, Liam Cunningham, Eiza González, Jess Hong",
+      "Original Language": "en",
       "imdb_id": "tt13016388"
     },
     {
@@ -9816,6 +11620,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Michael Cudlitz, Rick Gomez, Scott Grimes, Damian Lewis, Ron Livingston",
+      "Original Language": "en",
       "imdb_id": "tt0185906"
     },
     {
@@ -9838,6 +11646,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Bryan Cranston, Aaron Paul, Anna Gunn, RJ Mitte, Dean Norris",
+      "Original Language": "en",
       "imdb_id": "tt0903747"
     },
     {
@@ -9860,6 +11672,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": null,
+      "Actors": "Cate Blanchett, Kevin Kline, Sacha Baron Cohen, Lesley Manville, Louis Partridge",
+      "Original Language": "en",
       "imdb_id": "tt16294384"
     },
     {
@@ -9882,6 +11698,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Lennie James, Kim Dickens, Colman Domingo, Danay García, Austin Amelio",
+      "Original Language": "en",
       "imdb_id": "tt3743822"
     },
     {
@@ -9904,6 +11724,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jennifer Aniston, Courteney Cox, Lisa Kudrow, Matt LeBlanc, Matthew Perry",
+      "Original Language": "en",
       "imdb_id": "tt0108778"
     },
     {
@@ -9926,6 +11750,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Josh Radnor, Neil Patrick Harris, Jason Segel, Alyson Hannigan, Cobie Smulders",
+      "Original Language": "en",
       "imdb_id": "tt0460649"
     },
     {
@@ -9948,6 +11776,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Annie Murphy, Eric Petersen, Mary Hollis Inboden, Alex Bonifer, Brian Howe",
+      "Original Language": "en",
       "imdb_id": "tt9257258"
     },
     {
@@ -9970,6 +11802,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Mehdi Dehbi, Michelle Monaghan, John Ortiz, Tomer Sisley, Stefania LaVie Owen",
+      "Original Language": "en",
       "imdb_id": "tt7671598"
     },
     {
@@ -9992,6 +11828,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Ridley Scott",
+      "Actors": "Noomi Rapace, Michael Fassbender, Charlize Theron, Idris Elba, Guy Pearce",
+      "Original Language": "en",
       "imdb_id": "tt1446714"
     },
     {
@@ -10014,6 +11854,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Jessie Mei Li, Archie Renaux, Freddy Carter, Amita Suman, Kit Young",
+      "Original Language": "en",
       "imdb_id": "tt2403776"
     },
     {
@@ -10036,6 +11880,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": null,
+      "Actors": "Benedict Cumberbatch, Martin Freeman",
+      "Original Language": "en",
       "imdb_id": "tt1475582"
     },
     {
@@ -10058,6 +11906,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Hrishikesh Hirway",
+      "Original Language": "en",
       "imdb_id": "tt13110256"
     },
     {
@@ -10080,6 +11932,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Parker Posey, Anthony Edwards, Daniella Pineda",
+      "Original Language": "en",
       "imdb_id": "tt15669534"
     },
     {
@@ -10102,6 +11958,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Gavin O'Connor",
+      "Actors": "Ben Affleck, Anna Kendrick, J.K. Simmons, Jon Bernthal, Jeffrey Tambor",
+      "Original Language": "en",
       "imdb_id": "tt2140479"
     },
     {
@@ -10124,6 +11984,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Lauren Cohan, Norman Reedus, Jeffrey Dean Morgan, Melissa McBride, Christian Serratos",
+      "Original Language": "en",
       "imdb_id": "tt1520211"
     },
     {
@@ -10146,6 +12010,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Visto 1/4. Cansado de buscar el resto.",
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Norman Reedus, Melissa McBride, Jeffrey Dean Morgan, Lauren Cohan",
+      "Original Language": "en",
       "imdb_id": "tt15130518"
     },
     {
@@ -10168,6 +12036,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "CN",
+      "Directors": "Frant Gwo",
+      "Actors": "Wu Jing, Qu Chuxiao, Li Guangjie, Richard Ng Man-tat, Zhao Jinmai",
+      "Original Language": "zh",
       "imdb_id": "tt7605074"
     },
     {
@@ -10190,6 +12062,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Mark Dennis, Ben Foster",
+      "Actors": "Andrew Wilson, Cassidy Gifford, Brianne Howey, Reiley McClendon, Olivia Draguicevich",
+      "Original Language": "en",
       "imdb_id": "tt4815122"
     },
     {
@@ -10212,6 +12088,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Bryan Singer",
+      "Actors": "Rami Malek, Gwilym Lee, Ben Hardy, Joseph Mazzello, Lucy Boynton",
+      "Original Language": "en",
       "imdb_id": "tt1727824"
     },
     {
@@ -10234,6 +12114,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Lee Unkrich",
+      "Actors": "Anthony Gonzalez, Gael García Bernal, Benjamin Bratt, Alanna Ubach, Renée Victor",
+      "Original Language": "en",
       "imdb_id": "tt2380307"
     },
     {
@@ -10256,6 +12140,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Francis Lawrence",
+      "Actors": "Jennifer Lawrence, Josh Hutcherson, Woody Harrelson, Elizabeth Banks, Liam Hemsworth",
+      "Original Language": "en",
       "imdb_id": "tt1951266"
     },
     {
@@ -10278,6 +12166,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Francis Lawrence",
+      "Actors": "Jennifer Lawrence, Josh Hutcherson, Liam Hemsworth, Woody Harrelson, Elizabeth Banks",
+      "Original Language": "en",
       "imdb_id": "tt1951265"
     },
     {
@@ -10300,6 +12192,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Francis Lawrence",
+      "Actors": "Jennifer Lawrence, Josh Hutcherson, Liam Hemsworth, Woody Harrelson, Elizabeth Banks",
+      "Original Language": "en",
       "imdb_id": "tt1951264"
     },
     {
@@ -10322,6 +12218,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": null,
       "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Gary Ross",
+      "Actors": "Jennifer Lawrence, Josh Hutcherson, Woody Harrelson, Elizabeth Banks, Liam Hemsworth",
+      "Original Language": "en",
       "imdb_id": "tt1392170"
     },
     {
@@ -10344,6 +12244,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Por empezar a ver.",
       "Next Episode Date": "2026-09-16",
+      "Country": "US",
+      "Directors": null,
+      "Actors": "Alan Ritchson, Agnez Mo, Sydelle Noel, Anggun, Christopher Rodriguez Marquette",
+      "Original Language": "en",
       "imdb_id": "tt9288030"
     },
     {
@@ -10366,6 +12270,10 @@ window.INITIAL_DASHBOARD_DATA = {
       "Future Release Info": null,
       "Notas De Seguimiento": "Vista en el cine en su estreno en México (12 de Septiembre 2008).",
       "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Roberto Sneider",
+      "Actors": "Ana Claudia Talancón, Daniel Giménez Cacho, José María de Tavira, Joaquín Cosío, Isela Vega",
+      "Original Language": "es",
       "imdb_id": "tt1130981"
     }
   ],
@@ -10415,5 +12323,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-01 19:34:14"
+  "last_updated": "2026-12-01 19:39:59"
 };
