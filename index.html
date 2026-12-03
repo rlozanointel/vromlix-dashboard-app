@@ -2253,6 +2253,10 @@
                                 <option value="date" selected>📅 Más recientes primero</option>
                                 <option value="relevance">🎯 Mayor coincidencia</option>
                             </select>
+                            <button id="rename-new-chats-btn" class="btn-rename-chats" title="Detectar y renombrar chats nuevos respetando archivados, pines y sin ver">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"/><path d="M5 18l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2z"/><path d="M19 14l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8.8-1.7z"/></svg>
+                                <span>Renombrar nuevos</span>
+                            </button>
                             <button id="refresh-chats-btn" class="btn-icon" title="Actualizar lista de chats">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 11-.57-8.38l5.67-5.67"/></svg>
                             </button>
@@ -2262,6 +2266,7 @@
                     <div class="chats-domain-filters" id="chats-domain-filters">
                         <!-- Loaded dynamically with real-time counters -->
                     </div>
+                    <div id="chats-rename-banner" class="chats-rename-banner hidden"></div>
                     <div class="card-content scrollable-content" style="max-height: 480px;">
                         <div id="chats-container" class="chats-list">
                             <!-- Loaded dynamically -->

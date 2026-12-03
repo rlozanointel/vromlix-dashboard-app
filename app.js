@@ -3778,6 +3778,62 @@ function initChats() {
         refreshBtn.addEventListener('click', loadChats);
     }
 
+    const renameBtn = document.getElementById('rename-new-chats-btn');
+    const renameBanner = document.getElementById('chats-rename-banner');
+    if (renameBtn) {
+        renameBtn.addEventListener('click', () => {
+            if (renameBtn.disabled) return;
+            const origHTML = renameBtn.innerHTML;
+            renameBtn.disabled = true;
+            renameBtn.innerHTML = '<span>⏳ Renombrando...</span>';
+            if (renameBanner) {
+                renameBanner.classList.add('hidden');
+                renameBanner.innerHTML = '';
+            }
+
+            fetch('/api/conversations/rename', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) {
+                        showToast(data.error, 'error');
+                        return;
+                    }
+                    const count = data.renamed_count || 0;
+                    if (count > 0) {
+                        showToast(`✨ ${count} chat${count === 1 ? '' : 's'} nuevo${count === 1 ? '' : 's'} renombrado${count === 1 ? '' : 's'}`, 'success');
+                        if (renameBanner && Array.isArray(data.renamed)) {
+                            const itemsHtml = data.renamed
+                                .map(item => `<li><strong>${escapeHTML(item.title)}</strong>${item.is_subagent ? ' <span class="chat-badge chat-badge-subagent">Subagente</span>' : ''}</li>`)
+                                .join('');
+                            renameBanner.innerHTML = `
+                                <div class="chats-rename-banner-top">
+                                    <span>✨ Se renombraron <strong>${count}</strong> chat${count === 1 ? '' : 's'} nuevo${count === 1 ? '' : 's'} (archivados, pines y sin ver intactos):</span>
+                                    <button type="button" class="chats-rename-close" aria-label="Cerrar aviso">×</button>
+                                </div>
+                                <ul class="chats-rename-list">${itemsHtml}</ul>
+                            `;
+                            renameBanner.classList.remove('hidden');
+                            const closeBtn = renameBanner.querySelector('.chats-rename-close');
+                            if (closeBtn) {
+                                closeBtn.addEventListener('click', () => renameBanner.classList.add('hidden'));
+                            }
+                        }
+                    } else {
+                        showToast('✅ Todos tus chats ya tienen título actualizado', 'info');
+                    }
+                    loadChats();
+                })
+                .catch(err => {
+                    console.error('Error renombrando chats:', err);
+                    showToast('Error de conexión al renombrar chats', 'error');
+                })
+                .finally(() => {
+                    renameBtn.disabled = false;
+                    renameBtn.innerHTML = origHTML;
+                });
+        });
+    }
+
     // Carga diferida: no bajar ~2 MB de conversaciones al inicio si el usuario no está en Chats;
     // al entrar o volver a la pestaña tras >10s, actualiza silenciosamente con el estado real en disco.
     const herramientasView = document.getElementById('view-herramientas');
