@@ -1230,11 +1230,12 @@ summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 12px 16px;
     background: var(--bg-page);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    cursor: pointer;
+    cursor: default;
     transition: border-color var(--transition-fast);
 }
 
@@ -10030,6 +10031,41 @@ summary {
     background: rgba(245, 158, 11, 0.22);
     color: #fbbf24;
     border-color: #f59e0b;
+}
+
+.chat-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.chat-action-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+}
+
+.chat-action-btn:hover {
+    background: var(--bg-subtle);
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.chat-badge-subagent {
+    background: rgba(139, 92, 246, 0.14);
+    color: #a78bfa;
+    border: 1px solid rgba(139, 92, 246, 0.35);
 }
 
 

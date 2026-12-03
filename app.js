@@ -3184,11 +3184,38 @@ function initChats() {
     let activeDomain = 'all';
     let chatsVisibleLimit = 40;
     let chatsLoaded = false;
+    let lastChatsFetchAt = 0;
+
+    function copyChatText(text, successMsg) {
+        const fallbackCopy = () => {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.cssText = 'position:fixed;opacity:0;';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(ok ? successMsg : 'Error al copiar', ok ? 'success' : 'error');
+            } catch (err) {
+                console.error('Copy fallback error:', err);
+                showToast('Error al copiar', 'error');
+            }
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+                .then(() => showToast(successMsg))
+                .catch(() => fallbackCopy());
+        } else {
+            fallbackCopy();
+        }
+    }
 
     const DOMAINS_CONFIG = [
         { id: 'all', label: 'Todos' },
         { id: 'active', label: '🟢 Activos' },
         { id: 'archived', label: '📦 Archivados' },
+        { id: 'subagents', label: '🤖 Subagentes' },
         { id: 'dev', label: '💻 Dev & IA', regex: /\b(dev|python|script|agent|agente|código|code|github|sqlite|gemini|vps|pm2|server|api|dashboard|linux|ubuntu|docker|fix|error|bash|terminal|html|css|js|web|transcrip|micrófono|audio|xml|json|browser|reloj|video|ffmpeg|git|ublacklist|automatiz|túnel|scraping|skills|plugins|pines|localhost)\b/i },
         { id: 'turismo', label: '🚐 Merakirai & Turismo', regex: /\b(merakirai|turismo|viaje|viajes|sectur|buap|xochimilco|chiapas|oaxaca|tour|paquete|cotiza|van|itinerario|alma)\b/i },
         { id: 'fe', label: '🏛️ Fe & LDS', regex: /\b(iglesia|lds|oración|oraciones|sacramental|conferencia|autosuficiencia|resiliencia|doctrina|evangelio|mormón|clase|taller|élderes|sud)\b/i },
@@ -3338,16 +3365,20 @@ function initChats() {
         if (!filterContainer) return;
         filterContainer.innerHTML = '';
 
+        const mainChats = allChats.filter(c => !c.is_subagent);
+
         DOMAINS_CONFIG.forEach(d => {
             let count = 0;
             if (d.id === 'all') {
-                count = allChats.length;
+                count = mainChats.length;
             } else if (d.id === 'active') {
-                count = allChats.filter(c => !c.archived).length;
+                count = mainChats.filter(c => !c.archived).length;
             } else if (d.id === 'archived') {
-                count = allChats.filter(c => Boolean(c.archived)).length;
+                count = mainChats.filter(c => Boolean(c.archived)).length;
+            } else if (d.id === 'subagents') {
+                count = allChats.filter(c => Boolean(c.is_subagent)).length;
             } else {
-                count = allChats.filter(c => classifyChat(c).id === d.id).length;
+                count = mainChats.filter(c => classifyChat(c).id === d.id).length;
             }
 
             const chip = document.createElement('button');
@@ -3370,7 +3401,7 @@ function initChats() {
             // Si hay búsqueda activa pero estamos en una categoría que no tiene coincidencias
             if (query && activeDomain !== 'all') {
                 const scope = scopeSelect ? scopeSelect.value : 'all';
-                const globalMatches = allChats.filter(c => evaluateChatMatch(c, query, scope).matched);
+                const globalMatches = allChats.filter(c => !c.is_subagent && evaluateChatMatch(c, query, scope).matched);
                 if (globalMatches.length > 0) {
                     container.innerHTML = `
                         <div style="text-align: center; padding: 30px 20px; color: var(--text-secondary);">
@@ -3435,9 +3466,13 @@ function initChats() {
 
             const item = document.createElement('div');
             item.className = `chat-item ${isArchived ? 'is-archived' : ''}`;
-            item.title = `Haz clic para copiar el ID de esta conversación:\n${chat.id}`;
 
             const snippetHTML = extractSmartSnippet(chat, query);
+            const subagentBadge = chat.is_subagent
+                ? `<span class="chat-badge chat-badge-subagent" title="Subagente creado dentro de ${escapeHTML(chat.parent_title || chat.parent_id || '')}">🤖 Subagente${chat.parent_title ? `: ${escapeHTML(chat.parent_title)}` : ''}</span>`
+                : (chat.subagent_count > 0
+                    ? `<span class="chat-badge chat-badge-subagent" title="Este chat creó ${chat.subagent_count} subagente(s)">🤖 ${chat.subagent_count} subagente${chat.subagent_count === 1 ? '' : 's'}</span>`
+                    : '');
 
             item.innerHTML = `
                 <div class="chat-info" style="flex: 1; min-width: 0;">
@@ -3447,19 +3482,23 @@ function initChats() {
                     <div class="chat-badges-row">
                         ${isPinned ? '<span class="chat-badge chat-badge-pinned">📌 Fijado</span>' : ''}
                         ${isArchived ? '<span class="chat-badge chat-badge-archived">📦 Archivado</span>' : ''}
+                        ${subagentBadge}
                         <span class="chat-badge chat-badge-domain">${domainInfo.label}</span>
                         <span style="font-size: 0.72rem; color: var(--text-muted);">📅 ${chat.date}</span>
                         <span style="font-size: 0.72rem; color: var(--text-muted); font-family: monospace;">ID: ${chat.id.substring(0, 8)}...</span>
                     </div>
                     ${snippetHTML}
                 </div>
-                <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
-                    <button class="chat-archive-action-btn" title="${isArchived ? 'Desarchivar conversación' : 'Mover a archivados'}">
+                <div class="chat-actions-group">
+                    <button type="button" class="chat-action-btn chat-copy-title-btn" title="Copiar título del chat">
+                        <span>📋 Título</span>
+                    </button>
+                    <button type="button" class="chat-action-btn chat-copy-id-btn" title="Copiar ID completo: ${escapeHTML(chat.id)}">
+                        <span>🆔 ID</span>
+                    </button>
+                    <button type="button" class="chat-archive-action-btn ${isArchived ? 'is-archived' : ''}" title="${isArchived ? 'Desarchivar conversación' : 'Mover a archivados'}">
                         <span>${isArchived ? '📂 Desarchivar' : '📦 Archivar'}</span>
                     </button>
-                    <div class="chat-copy-icon" title="Copiar ID completo">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    </div>
                 </div>
             `;
 
@@ -3490,17 +3529,23 @@ function initChats() {
                 });
             }
 
-            // Copy ID on click item
-            item.addEventListener('click', () => {
-                navigator.clipboard.writeText(chat.id)
-                    .then(() => {
-                        showToast(`ID Copiado: ${chat.id.substring(0, 8)}...`);
-                    })
-                    .catch(err => {
-                        console.error('Error al copiar ID:', err);
-                        showToast("Error al copiar ID", "error");
-                    });
-            });
+            // Copy Title Button
+            const copyTitleBtn = item.querySelector('.chat-copy-title-btn');
+            if (copyTitleBtn) {
+                copyTitleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyChatText(chat.title, `Título copiado: "${chat.title}"`);
+                });
+            }
+
+            // Copy ID Button
+            const copyIdBtn = item.querySelector('.chat-copy-id-btn');
+            if (copyIdBtn) {
+                copyIdBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    copyChatText(chat.id, `ID copiado: ${chat.id.substring(0, 8)}...`);
+                });
+            }
 
             fragment.appendChild(item);
         });
@@ -3530,16 +3575,17 @@ function initChats() {
         const scope = scopeSelect ? scopeSelect.value : 'all';
         const sortMode = sortSelect ? sortSelect.value : 'date';
 
-        // Filtro por dominio o archivado
+        // Filtro por dominio, archivado o subagentes (subagentes ocultos de la bandeja principal por defecto)
         if (activeDomain === 'all') {
-            filtered = allChats; // Muestra absolutamente TODOS los chats (activos + archivados juntos)
+            filtered = allChats.filter(c => !c.is_subagent);
         } else if (activeDomain === 'active') {
-            filtered = allChats.filter(c => !c.archived); // Solo activos
+            filtered = allChats.filter(c => !c.is_subagent && !c.archived);
         } else if (activeDomain === 'archived') {
-            filtered = allChats.filter(c => Boolean(c.archived)); // Solo archivados
+            filtered = allChats.filter(c => !c.is_subagent && Boolean(c.archived));
+        } else if (activeDomain === 'subagents') {
+            filtered = allChats.filter(c => Boolean(c.is_subagent));
         } else {
-            // Categoría temática: muestra todos los chats pertenecientes a esa categoría
-            filtered = allChats.filter(c => classifyChat(c).id === activeDomain);
+            filtered = allChats.filter(c => !c.is_subagent && classifyChat(c).id === activeDomain);
         }
 
         // Filtro por búsqueda de texto con límites de palabra y orden cronológico
@@ -3595,7 +3641,9 @@ function initChats() {
 
     function loadChats() {
         chatsLoaded = true;
-        container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 14px;">Cargando historial de chats (optimizado)...</div>';
+        if (allChats.length === 0) {
+            container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 14px;">Cargando historial de chats (optimizado)...</div>';
+        }
 
         fetch('/api/conversations')
             .then(res => res.json())
@@ -3605,9 +3653,11 @@ function initChats() {
                     return;
                 }
 
+                lastChatsFetchAt = Date.now();
                 allChats = data.conversations || [];
+                const mainCount = allChats.filter(c => !c.is_subagent).length;
                 if (headerTitle) {
-                    headerTitle.textContent = `Chats de Antigravity (${allChats.length} chats, incluye archivados)`;
+                    headerTitle.textContent = `Chats de Antigravity (${mainCount} chats, incluye archivados)`;
                 }
                 renderFilterChips();
                 const currentQuery = searchInput ? searchInput.value.trim() : '';
@@ -3651,12 +3701,15 @@ function initChats() {
         refreshBtn.addEventListener('click', loadChats);
     }
 
-    // Carga diferida: no bajar ~2 MB de conversaciones al inicio si el usuario no está en Herramientas -> Chats
+    // Carga diferida: no bajar ~2 MB de conversaciones al inicio si el usuario no está en Chats;
+    // al entrar o volver a la pestaña tras >10s, actualiza silenciosamente con el estado real en disco.
     const herramientasView = document.getElementById('view-herramientas');
     const toolsBtn = document.querySelector('.nav-tab-btn[data-view="view-herramientas"]');
     const chatsSubBtn = document.getElementById('btn-subview-tools-chats');
     const ensureChatsLoaded = () => {
-        if (!chatsLoaded) loadChats();
+        if (!chatsLoaded || (Date.now() - lastChatsFetchAt > 10000)) {
+            loadChats();
+        }
     };
     if (toolsBtn) toolsBtn.addEventListener('click', ensureChatsLoaded);
     if (chatsSubBtn) chatsSubBtn.addEventListener('click', ensureChatsLoaded);
