@@ -3747,14 +3747,39 @@ function initChats() {
             });
     }
 
+    const searchClearBtn = document.getElementById('chat-search-clear-btn');
+    const syncSearchClearBtn = () => {
+        if (!searchClearBtn || !searchInput) return;
+        searchClearBtn.classList.toggle('hidden', !searchInput.value.trim());
+    };
+
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
+            syncSearchClearBtn();
             chatsVisibleLimit = 40;
             if (!chatsLoaded) {
                 loadChats();
                 return;
             }
             filterChats(e.target.value.trim());
+        });
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && searchInput.value) {
+                searchInput.value = '';
+                syncSearchClearBtn();
+                chatsVisibleLimit = 40;
+                filterChats('');
+            }
+        });
+    }
+
+    if (searchClearBtn && searchInput) {
+        searchClearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            syncSearchClearBtn();
+            chatsVisibleLimit = 40;
+            filterChats('');
+            searchInput.focus();
         });
     }
 

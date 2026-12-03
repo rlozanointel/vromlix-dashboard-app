@@ -2241,7 +2241,10 @@
                         </div>
                         <div class="header-action-group" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <div class="search-box" style="display: flex; align-items: center; gap: 6px;">
-                                <input type="text" id="chat-search-input" placeholder="Buscar en chats (ej: API, Groq, SAT)..." style="min-width: 250px;">
+                                <div class="chat-search-input-wrap">
+                                    <input type="text" id="chat-search-input" placeholder="Buscar en chats (ej: API, Groq, SAT)..." style="min-width: 250px;">
+                                    <button type="button" id="chat-search-clear-btn" class="chat-search-clear-btn hidden" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">×</button>
+                                </div>
                                 <span id="chat-search-count-badge" style="display: none; font-size: 0.72rem; padding: 2px 7px; background: rgba(0, 240, 255, 0.12); color: var(--accent-primary); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 10px; font-weight: 600; white-space: nowrap;">0</span>
                             </div>
                             <select id="chat-search-scope" class="chat-search-scope" style="padding: 6px 10px; font-size: 0.8rem; background: var(--bg-page); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); outline: none; cursor: pointer;">

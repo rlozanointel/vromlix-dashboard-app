@@ -9940,7 +9940,7 @@ summary {
     padding: 10px 14px;
     border-bottom: 1px solid var(--border-color);
     transition: background 0.15s ease;
-    cursor: pointer;
+    cursor: default;
 }
 
 .chat-item:hover {
@@ -10184,6 +10184,38 @@ summary {
     display: flex;
     flex-direction: column;
     gap: 3px;
+}
+
+.chat-search-input-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.chat-search-input-wrap input {
+    padding-right: 28px;
+}
+
+.chat-search-clear-btn {
+    position: absolute;
+    right: 6px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 4px;
+    transition: color 0.15s ease;
+}
+
+.chat-search-clear-btn:hover {
+    color: var(--text-primary);
+}
+
+.chat-search-clear-btn.hidden {
+    display: none;
 }
 
 
