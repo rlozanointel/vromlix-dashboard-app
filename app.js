@@ -3259,11 +3259,57 @@ function initChats() {
         }
     }
 
+    let chatHoverPopover = null;
+    function getChatHoverPopover() {
+        if (!chatHoverPopover) {
+            chatHoverPopover = document.createElement('div');
+            chatHoverPopover.id = 'chat-hover-popover';
+            chatHoverPopover.className = 'chat-hover-popover hidden';
+            chatHoverPopover.setAttribute('role', 'tooltip');
+            document.body.appendChild(chatHoverPopover);
+        }
+        return chatHoverPopover;
+    }
+
+    function hideChatHoverPopover() {
+        if (chatHoverPopover) {
+            chatHoverPopover.classList.add('hidden');
+        }
+    }
+
+    function showChatHoverPopover(anchorEl, chat) {
+        const pop = getChatHoverPopover();
+        const previewText = (chat.last_assistant || '').trim() || 'Sin respuesta registrada en este chat.';
+        pop.innerHTML = `
+            <div class="chat-hover-popover-header">
+                <span>Última respuesta</span>
+                <span class="chat-hover-popover-date">${escapeHTML(chat.date || '')}</span>
+            </div>
+            <div class="chat-hover-popover-body">${escapeHTML(previewText).replace(/\n/g, '<br>')}</div>
+        `;
+        pop.classList.remove('hidden');
+
+        const rect = anchorEl.getBoundingClientRect();
+        const popRect = pop.getBoundingClientRect();
+        const margin = 10;
+        let left = rect.right - popRect.width;
+        if (left < margin) left = margin;
+        if (left + popRect.width > window.innerWidth - margin) {
+            left = window.innerWidth - popRect.width - margin;
+        }
+        let top = rect.top - popRect.height - 8;
+        if (top < margin) {
+            top = rect.bottom + 8;
+        }
+        if (top + popRect.height > window.innerHeight - margin) {
+            top = Math.max(margin, window.innerHeight - popRect.height - margin);
+        }
+        pop.style.left = `${Math.round(left)}px`;
+        pop.style.top = `${Math.round(top)}px`;
+    }
+
     function extractSmartSnippet(chat, rawQuery) {
         if (!rawQuery) {
-            if (chat.first_prompt) {
-                return `<div class="chat-snippet" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 5px; font-style: italic;">👤 "${escapeHTML(chat.first_prompt)}..."</div>`;
-            }
             return '';
         }
 
@@ -3474,6 +3520,10 @@ function initChats() {
                     ? `<span class="chat-badge chat-badge-subagent" title="Este chat creó ${chat.subagent_count} subagente(s)">🤖 ${chat.subagent_count} subagente${chat.subagent_count === 1 ? '' : 's'}</span>`
                     : '');
 
+            const archiveSvg = isArchived
+                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M12 17v-5"/><path d="m9.5 14.5 2.5-2.5 2.5 2.5"/></svg>'
+                : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="2" y="4" width="20" height="5" rx="2"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></svg>';
+
             item.innerHTML = `
                 <div class="chat-info" style="flex: 1; min-width: 0;">
                     <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -3485,28 +3535,49 @@ function initChats() {
                         ${subagentBadge}
                         <span class="chat-badge chat-badge-domain">${domainInfo.label}</span>
                         <span style="font-size: 0.72rem; color: var(--text-muted);">📅 ${chat.date}</span>
-                        <span style="font-size: 0.72rem; color: var(--text-muted); font-family: monospace;">ID: ${chat.id.substring(0, 8)}...</span>
                     </div>
                     ${snippetHTML}
                 </div>
                 <div class="chat-actions-group">
-                    <button type="button" class="chat-action-btn chat-copy-title-btn" title="Copiar título del chat">
-                        <span>📋 Título</span>
+                    <button type="button" class="chat-icon-btn chat-preview-btn" aria-label="Ver última respuesta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
                     </button>
-                    <button type="button" class="chat-action-btn chat-copy-id-btn" title="Copiar ID completo: ${escapeHTML(chat.id)}">
-                        <span>🆔 ID</span>
+                    <button type="button" class="chat-icon-btn chat-copy-title-btn" title="Copiar título" aria-label="Copiar título">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
                     </button>
-                    <button type="button" class="chat-archive-action-btn ${isArchived ? 'is-archived' : ''}" title="${isArchived ? 'Desarchivar conversación' : 'Mover a archivados'}">
-                        <span>${isArchived ? '📂 Desarchivar' : '📦 Archivar'}</span>
+                    <button type="button" class="chat-icon-btn chat-copy-id-btn" title="Copiar ID (${escapeHTML(chat.id.substring(0, 8))}...)" aria-label="Copiar ID">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    </button>
+                    <button type="button" class="chat-icon-btn chat-archive-action-btn ${isArchived ? 'is-archived' : ''}" title="${isArchived ? 'Desarchivar' : 'Archivar'}" aria-label="${isArchived ? 'Desarchivar' : 'Archivar'}">
+                        ${archiveSvg}
                     </button>
                 </div>
             `;
+
+            // Preview Last Assistant Response on Hover / Focus / Click
+            const previewBtn = item.querySelector('.chat-preview-btn');
+            if (previewBtn) {
+                previewBtn.addEventListener('mouseenter', () => showChatHoverPopover(previewBtn, chat));
+                previewBtn.addEventListener('mouseleave', hideChatHoverPopover);
+                previewBtn.addEventListener('focus', () => showChatHoverPopover(previewBtn, chat));
+                previewBtn.addEventListener('blur', hideChatHoverPopover);
+                previewBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const pop = getChatHoverPopover();
+                    if (pop.classList.contains('hidden')) {
+                        showChatHoverPopover(previewBtn, chat);
+                    } else {
+                        hideChatHoverPopover();
+                    }
+                });
+            }
 
             // Toggle Archive Action
             const archiveBtn = item.querySelector('.chat-archive-action-btn');
             if (archiveBtn) {
                 archiveBtn.addEventListener('click', (e) => {
                     e.stopPropagation();
+                    hideChatHoverPopover();
                     const newStatus = !isArchived;
                     fetch('/api/conversations/archive', {
                         method: 'POST',
@@ -3549,6 +3620,12 @@ function initChats() {
 
             fragment.appendChild(item);
         });
+
+        const scrollWrap = container ? container.closest('.scrollable-content') : null;
+        if (scrollWrap && !scrollWrap.dataset.popoverScrollBound) {
+            scrollWrap.dataset.popoverScrollBound = '1';
+            scrollWrap.addEventListener('scroll', hideChatHoverPopover, { passive: true });
+        }
 
         container.appendChild(fragment);
 

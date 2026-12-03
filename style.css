@@ -10004,27 +10004,27 @@ summary {
     background: transparent;
     border: 1px solid var(--border-color);
     border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 0.75rem;
+    width: 30px;
+    height: 30px;
+    padding: 0;
     color: var(--text-muted);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
     transition: all 0.15s ease;
 }
 
 .chat-archive-action-btn:hover {
     background: var(--bg-subtle);
-    color: var(--text-primary);
-    border-color: var(--text-muted);
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
 }
 
 .chat-archive-action-btn.is-archived {
     background: rgba(245, 158, 11, 0.12);
     color: #f59e0b;
     border-color: rgba(245, 158, 11, 0.4);
-    font-weight: 600;
 }
 
 .chat-archive-action-btn.is-archived:hover {
@@ -10038,34 +10038,82 @@ summary {
     align-items: center;
     gap: 6px;
     flex-shrink: 0;
-    flex-wrap: wrap;
 }
 
-.chat-action-btn {
+.chat-icon-btn {
     background: transparent;
     border: 1px solid var(--border-color);
     border-radius: 6px;
-    padding: 4px 8px;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    color: var(--text-muted);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
     transition: all 0.15s ease;
-    white-space: nowrap;
 }
 
-.chat-action-btn:hover {
+.chat-icon-btn:hover,
+.chat-icon-btn:focus-visible {
     background: var(--bg-subtle);
     color: var(--accent-primary);
     border-color: var(--accent-primary);
+    outline: none;
+}
+
+.chat-item:hover .chat-icon-btn:not(.is-archived) {
+    color: var(--text-secondary);
 }
 
 .chat-badge-subagent {
     background: rgba(139, 92, 246, 0.14);
     color: #a78bfa;
     border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.chat-hover-popover {
+    position: fixed;
+    z-index: 1200;
+    width: min(390px, calc(100vw - 24px));
+    background: var(--bg-card);
+    border: 1px solid var(--accent-primary);
+    border-radius: 10px;
+    padding: 10px 13px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    pointer-events: none;
+}
+
+.chat-hover-popover.hidden {
+    display: none;
+}
+
+.chat-hover-popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.chat-hover-popover-date {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.chat-hover-popover-body {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--text-primary);
+    word-break: break-word;
+    max-height: 220px;
+    overflow: hidden;
 }
 
 
