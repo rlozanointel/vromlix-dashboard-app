@@ -1857,7 +1857,7 @@ function initMedia() {
     const yesterdayConfirmBtn = document.getElementById('yesterday-media-confirm-btn');
     const okConfirmBtn = document.getElementById('ok-media-confirm-btn');
 
-    const pendingHiddenTitles = [
+    const legacyAutoHidden = [
         'The Odyssey',
         'Yellow Letters',
         'Fatherland',
@@ -1865,23 +1865,12 @@ function initMedia() {
         'Horizon: An American Saga - Chapter 2',
         'Salvation'
     ];
-    let storedHidden = JSON.parse(localStorage.getItem('hiddenMediaTitles') || 'null');
-    let hiddenTitles;
-    if (storedHidden === null) {
-        hiddenTitles = [...pendingHiddenTitles];
+    let hiddenTitles = JSON.parse(localStorage.getItem('hiddenMediaTitles') || '[]');
+    if (!Array.isArray(hiddenTitles)) hiddenTitles = [];
+    if (!localStorage.getItem('mediaLegacyHiddenCleanedV1')) {
+        hiddenTitles = hiddenTitles.filter(t => !legacyAutoHidden.includes(t));
         localStorage.setItem('hiddenMediaTitles', JSON.stringify(hiddenTitles));
-    } else {
-        let updated = false;
-        pendingHiddenTitles.forEach(t => {
-            if (!storedHidden.includes(t)) {
-                storedHidden.push(t);
-                updated = true;
-            }
-        });
-        hiddenTitles = storedHidden;
-        if (updated) {
-            localStorage.setItem('hiddenMediaTitles', JSON.stringify(hiddenTitles));
-        }
+        localStorage.setItem('mediaLegacyHiddenCleanedV1', '1');
     }
 
     let showHidden = false;
@@ -2980,10 +2969,9 @@ function initMedia() {
         }
 
         const tLower = (officialTitle || '').toLowerCase();
-        let thresholdDays = 125;
+        let thresholdDays = 135;
         const festivalTitles = ['fjord', 'fatherland', 'patria', 'yellow letters', 'gelbe briefe', 'salvation', 'kurtuluş', 'kurtulus'];
         if (festivalTitles.some(f => tLower.includes(f))) thresholdDays = 185;
-        else if (tLower.includes('odyssey') || tLower.includes('odisea')) thresholdDays = 135;
 
         const parsedDate = parseReleaseDate(releaseDate);
         if (parsedDate) {
