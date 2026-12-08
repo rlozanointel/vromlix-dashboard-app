@@ -673,27 +673,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt4244994"
     },
     {
-      "Official Title": "Thank You for Banking with Us",
-      "Spanish Title": "Gracias por operar con nosotros",
-      "Genres": "Drama, Comedy",
-      "Release Year": "2025",
-      "Release Date": "2025-07-17",
-      "IMDb Rating": 8.0,
-      "Vromlix Score": 80,
-      "Plot Summary": "After finding out that their father left a huge sum of money behind after his death, Mariam and Noura come up with an elaborate scheme to abscond with the money before their brother — who is legally entitled to half the inheritance — finds out about their father’s death.",
-      "IMDb Link": "https://www.imdb.com/title/tt28254159/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": null,
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "DE, PS",
-      "Directors": "Laila Abbas",
-      "Actors": "Clara Khoury, Yasmine Al Massri, Kamel El Basha, Ashraf Barhom, Adam Khattar",
-      "Original Language": "ar",
-      "imdb_id": "tt28254159"
-    },
-    {
       "Official Title": "Red Dawn",
       "Spanish Title": "Rojo Amanecer",
       "Genres": "Drama, Thriller, History",
@@ -2287,6 +2266,32 @@ window.INITIAL_DASHBOARD_DATA = {
     }
   ],
   "history": [
+    {
+      "Official Title": "Thank You for Banking with Us",
+      "Spanish Title": "Gracias por operar con nosotros",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2026-12-06",
+      "Release Year": "2025",
+      "Release Date": "2025-07-17",
+      "Genres": "Drama, Comedy",
+      "Vromlix Score": 80,
+      "IMDb Rating": 8.0,
+      "IMDb Link": "https://www.imdb.com/title/tt28254159/",
+      "Plot Summary": "After finding out that their father left a huge sum of money behind after his death, Mariam and Noura come up with an elaborate scheme to abscond with the money before their brother — who is legally entitled to half the inheritance — finds out about their father’s death.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": null,
+      "Next Episode Date": null,
+      "Country": "DE, PS",
+      "Directors": "Laila Abbas",
+      "Actors": "Clara Khoury, Yasmine Al Massri, Kamel El Basha, Ashraf Barhom, Adam Khattar",
+      "Original Language": "ar",
+      "imdb_id": "tt28254159"
+    },
     {
       "Official Title": "Burn!",
       "Spanish Title": "Queimada!",
@@ -12344,5 +12349,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-07 19:35:04"
+  "last_updated": "2026-12-07 19:43:18"
 };
