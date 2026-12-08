@@ -11169,6 +11169,18 @@ summary {
     flex-direction: column;
     gap: 8px;
     font-size: 0.85rem;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.media-smart-summary {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .media-smart-row {
@@ -11395,6 +11407,52 @@ summary {
 
 .media-advanced-details {
     margin-top: 4px;
+}
+
+.media-intent-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.media-intent-pill {
+    flex: 1;
+    min-width: 96px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-page);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.media-intent-pill:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+}
+
+.media-intent-pill.active {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary-bg);
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.media-intent-hint {
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.media-modal-hint-inline {
+    font-weight: 400;
+    font-size: 0.76rem;
+    color: var(--text-muted);
 }
 
 /* Toast interactivo con acciones rápidas */

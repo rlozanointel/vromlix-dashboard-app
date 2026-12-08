@@ -1829,10 +1829,18 @@ function initMedia() {
     const saveEditModalBtn = document.getElementById('save-media-modal-btn');
     const modalBadge = document.getElementById('media-modal-badge');
     const modalTitle = document.getElementById('media-modal-title');
+    const modalMovieIntentsWrap = document.getElementById('media-modal-movie-intents');
+    const modalMoviePills = document.querySelectorAll('#media-modal-movie-intents .media-intent-pill');
+    const modalSeriesIntentsWrap = document.getElementById('media-modal-series-intents');
+    const modalSeriesPills = document.querySelectorAll('#media-modal-series-intents .media-intent-pill');
+    const modalIntentHint = document.getElementById('media-modal-intent-hint');
     const modalStatus = document.getElementById('media-modal-status');
+    const modalRawStatusWrap = document.getElementById('media-modal-rawstatus-wrap');
     const modalSeriesRow = document.getElementById('media-modal-series-row');
+    const modalTotalSeasons = document.getElementById('media-modal-total-seasons');
     const modalSeason = document.getElementById('media-modal-season');
     const modalEpisode = document.getElementById('media-modal-episode');
+    const modalDateLabel = document.getElementById('media-modal-date-label');
     const modalDate = document.getElementById('media-modal-date');
     const modalDatePills = document.querySelectorAll('#media-edit-modal .media-date-pill');
     const modalNotes = document.getElementById('media-modal-notes');
@@ -1877,13 +1885,16 @@ function initMedia() {
     }
 
     let showHidden = false;
-    let showRecent = localStorage.getItem('showRecent') !== 'false';
+    let showRecent = localStorage.getItem('showRecent') === 'true';
     let historyFilter = 'all';
     let searchQuery = '';
     let canWriteMedia = false;
     let mediaData = { movies: [], series: [], history: [] };
     let currentEditItem = null;
     let datePresetNull = false;
+    let currentMovieStatus = 'Unstarted';
+    let currentSeriesIntent = 'unstarted';
+    let advancedStatusTouched = false;
     let smartCheckSeq = 0;
 
     function getLocalISODate(offsetDays = 0) {
@@ -2246,20 +2257,132 @@ function initMedia() {
         });
     }
 
+    function computeDerivedSeriesPreview() {
+        if (!currentEditItem || currentEditItem['Media Category'] !== 'Series') {
+            return { status: 'Unstarted', hint: '' };
+        }
+        const prevStatus = currentEditItem['Watch Status'] || 'Unstarted';
+        const prevS = parseInt(currentEditItem['Current Season'] ?? 0, 10) || 0;
+        const prevE = parseInt(currentEditItem['Current Episode'] ?? 0, 10) || 0;
+        const totS = parseInt(currentEditItem['Total Seasons'] ?? 0, 10) || 0;
+        const sVal = parseInt((modalSeason && modalSeason.value) || '0', 10) || 0;
+        const eVal = parseInt((modalEpisode && modalEpisode.value) || '0', 10) || 0;
+        const showSt = (modalShowStatus && modalShowStatus.value) || currentEditItem['Show Status'] || 'Returning Series';
+
+        if (advancedStatusTouched && modalStatus) {
+            const manualLabels = {
+                'Unstarted': 'Para ver (Series, 0×0)',
+                'Watching': 'Viendo ahora (Series)',
+                'On Hold': 'Pausada (Series)',
+                'Up to Date': 'Al día semanal (Historial)',
+                'Awaiting Season': 'Esperando temporada (Historial)',
+                'Completed': 'Terminada (Historial)'
+            };
+            return {
+                status: modalStatus.value,
+                hint: `Modo avanzado: se guardará como ${manualLabels[modalStatus.value] || modalStatus.value}.`
+            };
+        }
+
+        if (currentSeriesIntent === 'unstarted' || sVal <= 0 || eVal <= 0) {
+            return {
+                status: 'Unstarted',
+                hint: 'Quedará en Series como Sin empezar (T0 E0).'
+            };
+        }
+
+        if (currentSeriesIntent === 'in_progress') {
+            const progressChanged = (sVal !== prevS || eVal !== prevE);
+            if (prevStatus === 'On Hold' && !progressChanged) {
+                return {
+                    status: 'On Hold',
+                    hint: 'Se mantiene Pausada en Series (si cambias T/E pasará a Viendo ahora).'
+                };
+            }
+            return {
+                status: 'Watching',
+                hint: 'Pasará a Viendo ahora en la pestaña Series.'
+            };
+        }
+
+        if (showSt === 'Ended' || showSt === 'Canceled') {
+            if (totS > 0 && sVal < totS) {
+                return {
+                    status: 'Completed',
+                    hint: `Serie finalizada (${totS} temp.) → pasará a Historial como Terminada (sube a T${totS} si ya la acabaste).`
+                };
+            }
+            return {
+                status: 'Completed',
+                hint: 'Serie finalizada → pasará a Historial como Terminada.'
+            };
+        }
+
+        if (totS > 0 && sVal < totS) {
+            return {
+                status: 'On Hold',
+                hint: `En catálogo hay T${totS} disponible → quedará Pausada en Series (sube a T${totS} si ya la terminaste).`
+            };
+        }
+        return {
+            status: 'Awaiting Season',
+            hint: 'En emisión → pasará a Historial (esperando nueva temporada).'
+        };
+    }
+
+    function syncIntentUI(syncSelect = true) {
+        if (!currentEditItem) return;
+        const isSeries = (currentEditItem['Media Category'] === 'Series');
+        if (!isSeries) {
+            modalMoviePills.forEach(p => {
+                p.classList.toggle('active', p.getAttribute('data-movie-status') === currentMovieStatus);
+            });
+            if (modalStatus) modalStatus.value = currentMovieStatus;
+            return;
+        }
+        modalSeriesPills.forEach(p => {
+            p.classList.toggle('active', p.getAttribute('data-series-intent') === currentSeriesIntent);
+        });
+        const preview = computeDerivedSeriesPreview();
+        if (modalIntentHint) modalIntentHint.textContent = preview.hint;
+        if (syncSelect && !advancedStatusTouched && modalStatus) {
+            modalStatus.value = preview.status;
+        }
+    }
+
     function openEditModal(item) {
         if (!editModal) return;
         currentEditItem = item;
+        advancedStatusTouched = false;
         const isSeries = (item['Media Category'] === 'Series');
         modalBadge.textContent = isSeries ? 'Serie' : 'Película';
         modalTitle.textContent = item['Official Title'] || 'Título';
-        modalStatus.value = item['Watch Status'] || 'Unstarted';
 
+        if (modalMovieIntentsWrap) modalMovieIntentsWrap.style.display = isSeries ? 'none' : 'block';
+        if (modalSeriesIntentsWrap) modalSeriesIntentsWrap.style.display = isSeries ? 'block' : 'none';
         modalSeriesRow.style.display = isSeries ? 'grid' : 'none';
         modalShowStatusWrap.style.display = isSeries ? 'block' : 'none';
+        if (modalRawStatusWrap) modalRawStatusWrap.style.display = isSeries ? 'block' : 'none';
+        if (modalDateLabel) modalDateLabel.textContent = isSeries ? 'Última vez que la viste' : 'Fecha en que la viste';
+
+        const ws = item['Watch Status'] || 'Unstarted';
         if (isSeries) {
             modalSeason.value = item['Current Season'] ?? 0;
             modalEpisode.value = item['Current Episode'] ?? 0;
             modalShowStatus.value = item['Show Status'] || 'Returning Series';
+            if (modalTotalSeasons) {
+                modalTotalSeasons.textContent = item['Total Seasons'] ? `(de ${item['Total Seasons']})` : '';
+            }
+            if (ws === 'Watching' || ws === 'On Hold') {
+                currentSeriesIntent = 'in_progress';
+            } else if (ws === 'Up to Date' || ws === 'Awaiting Season' || ws === 'Completed') {
+                currentSeriesIntent = 'caught_up';
+            } else {
+                currentSeriesIntent = 'unstarted';
+            }
+        } else {
+            currentMovieStatus = (ws === 'Completed') ? 'Completed' : 'Unstarted';
+            if (modalTotalSeasons) modalTotalSeasons.textContent = '';
         }
 
         const cDate = (item['Completion Date'] || '').trim();
@@ -2274,8 +2397,10 @@ function initMedia() {
 
         modalNotes.value = item['Notas De Seguimiento'] || '';
         modalFuture.value = item['Future Release Info'] || '';
+        if (modalStatus) modalStatus.value = ws;
         if (modalAdvanced) modalAdvanced.open = false;
 
+        syncIntentUI(!isSeries);
         editModal.classList.remove('hidden');
     }
 
@@ -2296,6 +2421,91 @@ function initMedia() {
             closeEditModal();
         }
     });
+
+    modalMoviePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            currentMovieStatus = pill.getAttribute('data-movie-status') || 'Unstarted';
+            if (currentMovieStatus === 'Completed' && datePresetNull) {
+                datePresetNull = false;
+                modalDate.value = getLocalISODate(0);
+                syncDatePills();
+            } else if (currentMovieStatus === 'Unstarted') {
+                datePresetNull = true;
+                modalDate.value = '';
+                syncDatePills();
+            }
+            syncIntentUI(true);
+        });
+    });
+
+    modalSeriesPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+            if (!currentEditItem) return;
+            currentSeriesIntent = pill.getAttribute('data-series-intent') || 'unstarted';
+            advancedStatusTouched = false;
+            if (currentSeriesIntent === 'unstarted') {
+                modalSeason.value = 0;
+                modalEpisode.value = 0;
+                datePresetNull = true;
+                modalDate.value = '';
+                syncDatePills();
+            } else if (currentSeriesIntent === 'in_progress') {
+                if ((parseInt(modalSeason.value || '0', 10) || 0) <= 0) modalSeason.value = 1;
+                if ((parseInt(modalEpisode.value || '0', 10) || 0) <= 0) modalEpisode.value = 1;
+                if (datePresetNull) {
+                    datePresetNull = false;
+                    modalDate.value = getLocalISODate(0);
+                    syncDatePills();
+                }
+            } else if (currentSeriesIntent === 'caught_up') {
+                const totS = parseInt(currentEditItem['Total Seasons'] ?? 1, 10) || 1;
+                if ((parseInt(modalSeason.value || '0', 10) || 0) <= 0) modalSeason.value = totS;
+                if ((parseInt(modalEpisode.value || '0', 10) || 0) <= 0) modalEpisode.value = 1;
+                if (datePresetNull) {
+                    datePresetNull = false;
+                    modalDate.value = getLocalISODate(0);
+                    syncDatePills();
+                }
+            }
+            syncIntentUI(true);
+        });
+    });
+
+    function onSeriesProgressInput() {
+        if (!currentEditItem || currentEditItem['Media Category'] !== 'Series') return;
+        advancedStatusTouched = false;
+        const sVal = parseInt(modalSeason.value || '0', 10) || 0;
+        const eVal = parseInt(modalEpisode.value || '0', 10) || 0;
+        if (sVal <= 0 || eVal <= 0) {
+            currentSeriesIntent = 'unstarted';
+        } else if (currentSeriesIntent === 'unstarted') {
+            currentSeriesIntent = 'in_progress';
+            if (datePresetNull) {
+                datePresetNull = false;
+                modalDate.value = getLocalISODate(0);
+                syncDatePills();
+            }
+        }
+        syncIntentUI(true);
+    }
+
+    if (modalSeason) modalSeason.addEventListener('input', onSeriesProgressInput);
+    if (modalEpisode) modalEpisode.addEventListener('input', onSeriesProgressInput);
+    if (modalShowStatus) {
+        modalShowStatus.addEventListener('change', () => {
+            syncIntentUI(true);
+        });
+    }
+    if (modalStatus) {
+        modalStatus.addEventListener('change', () => {
+            advancedStatusTouched = true;
+            const v = modalStatus.value;
+            if (v === 'Unstarted') currentSeriesIntent = 'unstarted';
+            else if (v === 'Watching' || v === 'On Hold') currentSeriesIntent = 'in_progress';
+            else currentSeriesIntent = 'caught_up';
+            syncIntentUI(false);
+        });
+    }
 
     modalDatePills.forEach(pill => {
         pill.addEventListener('click', () => {
@@ -2324,19 +2534,26 @@ function initMedia() {
     if (saveEditModalBtn) {
         saveEditModalBtn.addEventListener('click', () => {
             if (!currentEditItem || !canWriteMedia) return;
+            const savedTitle = currentEditItem['Official Title'] || 'Título';
             const isSeries = (currentEditItem['Media Category'] === 'Series');
             const payload = {
                 imdb_link: currentEditItem['IMDb Link'],
                 imdb_id: currentEditItem.imdb_id,
-                watch_status: modalStatus.value,
                 completion_date: datePresetNull ? 'NULL' : (modalDate.value || 'NULL'),
                 notes: modalNotes.value,
                 future_release_info: modalFuture.value
             };
             if (isSeries) {
-                payload.season = parseInt(modalSeason.value || '0', 10);
-                payload.episode = parseInt(modalEpisode.value || '0', 10);
+                payload.season = parseInt(modalSeason.value || '0', 10) || 0;
+                payload.episode = parseInt(modalEpisode.value || '0', 10) || 0;
                 payload.show_status = modalShowStatus.value;
+                if (advancedStatusTouched) {
+                    payload.watch_status = modalStatus.value;
+                } else {
+                    payload.series_intent = currentSeriesIntent;
+                }
+            } else {
+                payload.watch_status = currentMovieStatus;
             }
             saveEditModalBtn.disabled = true;
             saveEditModalBtn.textContent = 'Guardando...';
@@ -2353,7 +2570,7 @@ function initMedia() {
                         handleSmartInput();
                     }
                 });
-                showToast(`Actualizado: "${currentEditItem['Official Title']}"`);
+                showToast(`Actualizado: "${savedTitle}"`);
             }).catch(() => {
                 saveEditModalBtn.disabled = false;
                 saveEditModalBtn.textContent = 'Guardar';
@@ -2577,8 +2794,10 @@ function initMedia() {
         }
 
         smartPanel.classList.remove('hidden');
-        smartPanel.innerHTML = '';
-        otherItems.slice(0, 4).forEach(({ where, item }) => {
+        smartPanel.innerHTML = otherItems.length > 4
+            ? `<div class="media-smart-summary"><span>En otras pestañas (${otherItems.length})</span><span>Desliza para ver todos</span></div>`
+            : '';
+        otherItems.forEach(({ where, item }) => {
             const row = document.createElement('div');
             row.className = 'media-smart-row';
             const status = item['Watch Status'] || '';

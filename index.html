@@ -2967,21 +2967,27 @@
                 <button type="button" id="close-media-modal-btn" class="modal-close-btn" title="Cerrar">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="form-group">
+                <div class="form-group" id="media-modal-movie-intents" style="display: none;">
                     <label class="modal-label">Estado</label>
-                    <select id="media-modal-status" class="modal-input">
-                        <option value="Unstarted">Para ver (Unstarted)</option>
-                        <option value="Watching">Viendo ahora (Watching)</option>
-                        <option value="On Hold">Pausada (On Hold)</option>
-                        <option value="Up to Date">Al día en emisión (Up to Date)</option>
-                        <option value="Awaiting Season">Esperando temporada (Awaiting Season)</option>
-                        <option value="Completed">Vista / Completada (Completed)</option>
-                    </select>
+                    <div class="media-intent-pills">
+                        <button type="button" class="media-intent-pill" data-movie-status="Unstarted">Para ver</button>
+                        <button type="button" class="media-intent-pill" data-movie-status="Completed">Vista</button>
+                    </div>
+                </div>
+
+                <div class="form-group" id="media-modal-series-intents" style="display: none;">
+                    <label class="modal-label">Situación</label>
+                    <div class="media-intent-pills">
+                        <button type="button" class="media-intent-pill" data-series-intent="unstarted">Sin empezar</button>
+                        <button type="button" class="media-intent-pill" data-series-intent="in_progress">En curso</button>
+                        <button type="button" class="media-intent-pill" data-series-intent="caught_up">Al día / Terminada</button>
+                    </div>
+                    <div id="media-modal-intent-hint" class="media-intent-hint"></div>
                 </div>
 
                 <div id="media-modal-series-row" class="modal-grid-2col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
                     <div class="form-group">
-                        <label class="modal-label">Temporada</label>
+                        <label class="modal-label">Temporada <span id="media-modal-total-seasons" class="media-modal-hint-inline"></span></label>
                         <input type="number" min="0" id="media-modal-season" class="modal-input">
                     </div>
                     <div class="form-group">
@@ -2991,7 +2997,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="modal-label">Fecha en que la viste</label>
+                    <label class="modal-label" id="media-modal-date-label">Fecha en que la viste</label>
                     <div class="media-date-presets">
                         <button type="button" class="media-date-pill" data-date-preset="today">Hoy</button>
                         <button type="button" class="media-date-pill" data-date-preset="yesterday">Ayer</button>
@@ -3019,6 +3025,17 @@
                                 <option value="Returning Series">En emisión (Returning Series)</option>
                                 <option value="Ended">Finalizada (Ended)</option>
                                 <option value="Canceled">Cancelada (Canceled)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="media-modal-rawstatus-wrap">
+                            <label class="modal-label">Estado exacto (solo casos especiales)</label>
+                            <select id="media-modal-status" class="modal-input">
+                                <option value="Unstarted">Para ver (Unstarted)</option>
+                                <option value="Watching">Viendo ahora (Watching)</option>
+                                <option value="On Hold">Pausada (On Hold)</option>
+                                <option value="Up to Date">Al día en emisión semanal (Up to Date)</option>
+                                <option value="Awaiting Season">Esperando temporada (Awaiting Season)</option>
+                                <option value="Completed">Vista / Completada (Completed)</option>
                             </select>
                         </div>
                     </div>
