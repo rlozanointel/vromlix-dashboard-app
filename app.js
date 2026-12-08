@@ -2017,6 +2017,9 @@ function initMedia() {
             if (moviesFilterContainer) {
                 moviesFilterContainer.style.display = (targetId === 'tab-movies') ? 'flex' : 'none';
             }
+            if (scoreFilterSelect) {
+                scoreFilterSelect.style.display = (targetId === 'tab-history') ? 'none' : '';
+            }
             if (toggleHiddenBtn) {
                 toggleHiddenBtn.style.display = (targetId === 'tab-history') ? 'none' : '';
             }
@@ -2794,7 +2797,7 @@ function initMedia() {
         }
 
         smartPanel.classList.remove('hidden');
-        smartPanel.innerHTML = otherItems.length > 4
+        smartPanel.innerHTML = otherItems.length > 3
             ? `<div class="media-smart-summary"><span>En otras pestañas (${otherItems.length})</span><span>Desliza para ver todos</span></div>`
             : '';
         otherItems.forEach(({ where, item }) => {
@@ -3210,11 +3213,10 @@ function initMedia() {
         }
 
         let renderedCount = 0;
-        const limit = searchQuery ? 100 : 60;
+        const limit = searchQuery ? history.length : 24;
         for (const item of history) {
             if (renderedCount >= limit) break;
             if (!matchesSearch(item, searchQuery)) continue;
-            if (!passesScoreFilter(item)) continue;
             const isSeries = item['Media Category'] === 'Series';
             if (historyFilter === 'movies' && isSeries) continue;
             if (historyFilter === 'series' && !isSeries) continue;
