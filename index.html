@@ -3031,6 +3031,27 @@
         </div>
     </div>
 
+    <!-- MODAL CONFIRMACIÓN RÁPIDA (MARCAR COMO VISTA) -->
+    <div id="media-confirm-modal" class="modal-overlay hidden">
+        <div class="modal-card media-modal-card" style="max-width: 390px;">
+            <div class="modal-header">
+                <div class="modal-title-container">
+                    <h3 id="media-confirm-title">Confirmar</h3>
+                </div>
+                <button type="button" id="close-media-confirm-btn" class="modal-close-btn" title="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="media-confirm-text" style="margin: 0; font-size: 0.94rem; color: var(--text-primary); line-height: 1.5;"></p>
+            </div>
+            <div class="modal-footer" style="flex-wrap: wrap; gap: 8px;">
+                <button type="button" id="cancel-media-confirm-btn" class="btn-text-action" style="padding: 7px 12px;">Cancelar</button>
+                <button type="button" id="other-date-media-confirm-btn" class="media-pill-btn" style="padding: 7px 12px;">Otra fecha</button>
+                <button type="button" id="yesterday-media-confirm-btn" class="media-pill-btn" style="padding: 7px 12px;">Ayer</button>
+                <button type="button" id="ok-media-confirm-btn" class="btn-primary">Sí, hoy</button>
+            </div>
+        </div>
+    </div>
+
     <!-- VROMLIX SECURITY GATE (LOCK SCREEN) -->
     <div id="vromlix-auth-gate" class="vromlix-auth-gate" style="display: none;">
         <div class="auth-gate-card">

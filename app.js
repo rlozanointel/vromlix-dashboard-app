@@ -1841,6 +1841,14 @@ function initMedia() {
     const modalShowStatus = document.getElementById('media-modal-showstatus');
     const modalAdvanced = document.getElementById('media-modal-advanced');
 
+    const confirmModal = document.getElementById('media-confirm-modal');
+    const confirmText = document.getElementById('media-confirm-text');
+    const closeConfirmBtn = document.getElementById('close-media-confirm-btn');
+    const cancelConfirmBtn = document.getElementById('cancel-media-confirm-btn');
+    const otherDateConfirmBtn = document.getElementById('other-date-media-confirm-btn');
+    const yesterdayConfirmBtn = document.getElementById('yesterday-media-confirm-btn');
+    const okConfirmBtn = document.getElementById('ok-media-confirm-btn');
+
     const pendingHiddenTitles = [
         'The Odyssey',
         'Yellow Letters',
@@ -1904,22 +1912,62 @@ function initMedia() {
         return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     }
 
+    const COUNTRY_ALIASES = {
+        mexico: 'mx', mexicana: 'mx', mexicano: 'mx', mexicanas: 'mx', mexicanos: 'mx',
+        alemania: 'de', alemana: 'de', aleman: 'de', alemanas: 'de', alemanes: 'de',
+        espana: 'es', espanola: 'es', espanol: 'es', espanolas: 'es', espanoles: 'es',
+        francia: 'fr', francesa: 'fr', frances: 'fr', francesas: 'fr', franceses: 'fr',
+        italia: 'it', italiana: 'it', italiano: 'it', italianas: 'it', italianos: 'it',
+        japon: 'jp', japonesa: 'jp', japones: 'jp', japonesas: 'jp', japoneses: 'jp',
+        corea: 'kr', coreana: 'kr', coreano: 'kr', coreanas: 'kr', coreanos: 'kr',
+        'reino unido': 'gb', britanica: 'gb', britanico: 'gb', inglesa: 'gb', ingles: 'gb',
+        'estados unidos': 'us', eeuu: 'us', usa: 'us', estadounidense: 'us',
+        china: 'cn', chino: 'cn', rusia: 'ru', rusa: 'ru', ruso: 'ru',
+        iran: 'ir', irani: 'ir', turquia: 'tr', turca: 'tr', turco: 'tr',
+        canada: 'ca', canadiense: 'ca', brasil: 'br', brasilena: 'br', brasileno: 'br',
+        argentina: 'ar', argentino: 'ar', colombia: 'co', colombiana: 'co',
+        irlanda: 'ie', irlandesa: 'ie', libano: 'lb', libanesa: 'lb', palestina: 'ps',
+        india: 'in', suecia: 'se', sueca: 'se', noruega: 'no', dinamarca: 'dk', danesa: 'dk'
+    };
+    const AMBIGUOUS_TWO_LETTER_CODES = new Set(['de', 'el', 'la', 'en', 'es', 'it', 'al', 'no', 'un', 'lo', 'se', 'su', 'me', 'te', 'si', 'ar', 'co', 'in']);
+
     function matchesSearch(item, q) {
         if (!q) return true;
-        const low = normalizeSearchStr(q);
-        const hay = [
+        const low = normalizeSearchStr(q).trim();
+        if (!low) return true;
+
+        const countryTokens = normalizeSearchStr(item['Country'])
+            .split(/[\s,]+/)
+            .filter(Boolean);
+
+        // Búsqueda explícita por país (ej. "alemania", "mexicana", "pais:de") o código no ambiguo (ej. "mx", "kr")
+        let aliasCode = COUNTRY_ALIASES[low] || null;
+        if (!aliasCode && low.startsWith('pais:')) {
+            const pVal = low.slice(5).trim();
+            aliasCode = COUNTRY_ALIASES[pVal] || pVal;
+        }
+        if (aliasCode && countryTokens.includes(aliasCode)) {
+            return true;
+        }
+        if (low.length === 2 && !AMBIGUOUS_TWO_LETTER_CODES.has(low) && countryTokens.includes(low)) {
+            return true;
+        }
+
+        // Solo buscar dentro del enlace/código IMDb si el usuario escribió un ID "tt..." o URL IMDb
+        const isImdbQuery = /^tt\d+$/i.test(low) || low.includes('imdb.com');
+        const fields = [
             item['Official Title'],
             item['Spanish Title'],
             item['Genres'],
-            item['Country'],
             item['Directors'],
             item['Actors'],
-            item['Original Language'],
             item['Plot Summary'],
-            item['IMDb Link'],
-            item['imdb_id'],
             item['Release Year']
-        ].map(normalizeSearchStr).join(' ');
+        ];
+        if (isImdbQuery) {
+            fields.push(item['IMDb Link'], item['imdb_id']);
+        }
+        const hay = fields.map(normalizeSearchStr).join(' ');
         return hay.includes(low);
     }
 
@@ -2071,7 +2119,21 @@ function initMedia() {
         }).then(r => r.json());
     }
 
-    function handleQuickWatched(item) {
+    let pendingConfirmItem = null;
+
+    function formatShortSpanishDate(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+        return `${d.getDate()} ${months[d.getMonth()]}`;
+    }
+
+    function closeConfirmModal() {
+        if (confirmModal) confirmModal.classList.add('hidden');
+        pendingConfirmItem = null;
+    }
+
+    function commitMarkWatched(item, dateMode = 'today') {
         if (!canWriteMedia) {
             showToast('Disponible solo con el servidor local encendido.', 'error');
             return;
@@ -2082,40 +2144,16 @@ function initMedia() {
             imdb_link: link,
             imdb_id: item.imdb_id,
             action: 'mark_watched',
-            completion_date: 'today'
+            completion_date: dateMode
         }).then(res => {
             if (!res.success) {
                 showToast(res.error || 'No se pudo actualizar', 'error');
                 return;
             }
             const prevState = res.previous_state;
-            const updatedItem = res.item || item;
             fetchMedia();
-            showMediaToast(`Vista hoy: "${title}"`, [
-                {
-                    label: '¿Fue ayer?',
-                    onClick: (closeToast) => {
-                        postMediaUpdate({
-                            imdb_link: link,
-                            imdb_id: item.imdb_id,
-                            action: 'mark_watched',
-                            completion_date: 'yesterday'
-                        }).then(r2 => {
-                            if (r2.success) {
-                                fetchMedia();
-                                closeToast();
-                                showToast(`Guardado con fecha de ayer: "${title}"`);
-                            }
-                        });
-                    }
-                },
-                {
-                    label: 'Fecha',
-                    onClick: (closeToast) => {
-                        closeToast();
-                        openEditModal(updatedItem);
-                    }
-                },
+            const labelDate = dateMode === 'yesterday' ? 'ayer' : 'hoy';
+            showMediaToast(`Vista ${labelDate}: "${title}"`, [
                 {
                     label: 'Deshacer',
                     onClick: (closeToast) => {
@@ -2137,72 +2175,60 @@ function initMedia() {
         }).catch(() => showToast('Error de conexión al guardar.', 'error'));
     }
 
-    function handleQuickNextEpisode(show) {
+    function handleQuickWatched(item) {
         if (!canWriteMedia) {
             showToast('Disponible solo con el servidor local encendido.', 'error');
             return;
         }
-        const title = show['Official Title'] || 'Serie';
-        const link = show['IMDb Link'] || '';
-        postMediaUpdate({
-            imdb_link: link,
-            imdb_id: show.imdb_id,
-            action: 'next_episode',
-            completion_date: 'today'
-        }).then(res => {
-            if (!res.success) {
-                showToast(res.error || 'No se pudo actualizar', 'error');
-                return;
-            }
-            const prevState = res.previous_state;
-            const updated = res.item || show;
-            const s = updated['Current Season'];
-            const e = updated['Current Episode'];
-            fetchMedia();
-            showMediaToast(`${title}: T${s} E${e} (hoy)`, [
-                {
-                    label: '¿Fue ayer?',
-                    onClick: (closeToast) => {
-                        postMediaUpdate({
-                            imdb_link: link,
-                            imdb_id: show.imdb_id,
-                            completion_date: 'yesterday'
-                        }).then(r2 => {
-                            if (r2.success) {
-                                fetchMedia();
-                                closeToast();
-                                showToast(`${title} T${s} E${e} guardado con fecha de ayer.`);
-                            }
-                        });
-                    }
-                },
-                {
-                    label: 'Editar',
-                    onClick: (closeToast) => {
-                        closeToast();
-                        openEditModal(updated);
-                    }
-                },
-                {
-                    label: 'Deshacer',
-                    onClick: (closeToast) => {
-                        postMediaUpdate({
-                            imdb_link: link,
-                            imdb_id: show.imdb_id,
-                            action: 'restore',
-                            previous_state: prevState
-                        }).then(r2 => {
-                            if (r2.success) {
-                                fetchMedia();
-                                closeToast();
-                                showToast(`Restaurado: "${title}"`);
-                            }
-                        });
-                    }
-                }
-            ]);
-        }).catch(() => showToast('Error de conexión al guardar.', 'error'));
+        if (!confirmModal || !confirmText) {
+            commitMarkWatched(item, 'today');
+            return;
+        }
+        pendingConfirmItem = item;
+        const display = item['Spanish Title'] && item['Spanish Title'] !== item['Official Title']
+            ? `${item['Official Title']} (${item['Spanish Title']})`
+            : (item['Official Title'] || 'Título');
+        confirmText.textContent = `¿Quieres marcar que viste "${display}" hoy (${formatShortSpanishDate(0)})?`;
+        if (yesterdayConfirmBtn) yesterdayConfirmBtn.textContent = `Ayer (${formatShortSpanishDate(-1)})`;
+        if (okConfirmBtn) okConfirmBtn.textContent = `Sí, hoy (${formatShortSpanishDate(0)})`;
+        confirmModal.classList.remove('hidden');
     }
+
+    if (closeConfirmBtn) closeConfirmBtn.addEventListener('click', closeConfirmModal);
+    if (cancelConfirmBtn) cancelConfirmBtn.addEventListener('click', closeConfirmModal);
+    if (confirmModal) {
+        confirmModal.addEventListener('click', (e) => {
+            if (e.target === confirmModal) closeConfirmModal();
+        });
+    }
+    if (okConfirmBtn) {
+        okConfirmBtn.addEventListener('click', () => {
+            const item = pendingConfirmItem;
+            closeConfirmModal();
+            if (item) commitMarkWatched(item, 'today');
+        });
+    }
+    if (yesterdayConfirmBtn) {
+        yesterdayConfirmBtn.addEventListener('click', () => {
+            const item = pendingConfirmItem;
+            closeConfirmModal();
+            if (item) commitMarkWatched(item, 'yesterday');
+        });
+    }
+    if (otherDateConfirmBtn) {
+        otherDateConfirmBtn.addEventListener('click', () => {
+            const item = pendingConfirmItem;
+            closeConfirmModal();
+            if (item) {
+                openEditModal({ ...item, 'Watch Status': 'Completed' });
+            }
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && confirmModal && !confirmModal.classList.contains('hidden')) {
+            closeConfirmModal();
+        }
+    });
 
     // ==========================================
     // MODAL COMPACTO DE EDICIÓN
@@ -2375,20 +2401,14 @@ function initMedia() {
         if (!isSeries && status === 'Unstarted') {
             const bToday = document.createElement('button');
             bToday.className = 'media-pill-btn success';
-            bToday.textContent = '✓ Vista hoy';
+            bToday.textContent = '✓ Vista';
             bToday.addEventListener('click', () => handleQuickWatched(item));
             actWrap.appendChild(bToday);
-        } else if (isSeries && status !== 'Completed') {
-            const bNext = document.createElement('button');
-            bNext.className = 'media-pill-btn success';
-            bNext.textContent = '+1 Ep hoy';
-            bNext.addEventListener('click', () => handleQuickNextEpisode(item));
-            actWrap.appendChild(bNext);
         }
 
         const bEdit = document.createElement('button');
         bEdit.className = 'media-pill-btn';
-        bEdit.textContent = 'Editar';
+        bEdit.textContent = isSeries ? 'Actualizar T/E' : 'Editar';
         bEdit.addEventListener('click', () => openEditModal(item));
         actWrap.appendChild(bEdit);
     }
@@ -2935,8 +2955,7 @@ function initMedia() {
             card.innerHTML = `
                 <div class="media-title" title="Haz clic para copiar en español: ${escapeHTML(spanishTitle)}">${getDisplayTitleHTML(show)}</div>
                 <div class="media-meta" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px;">
-                    <button type="button" class="media-progress-btn" title="Editar temporada, capítulo, fecha o nota">Progreso: T${season} E${episode}</button>
-                    ${canWriteMedia ? `<button type="button" class="media-ep-plus-btn" title="Marcar siguiente capítulo visto hoy">+1</button>` : ''}
+                    <span class="media-tag" style="color: var(--accent-primary);">Progreso: T${season} E${episode}</span>
                     <span class="media-tag">${escapeHTML(watchStatus)}</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
@@ -2954,23 +2973,7 @@ function initMedia() {
                 });
             }
 
-            const progBtn = card.querySelector('.media-progress-btn');
-            if (progBtn && canWriteMedia) {
-                progBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    openEditModal(show);
-                });
-            }
-
-            const plusBtn = card.querySelector('.media-ep-plus-btn');
-            if (plusBtn) {
-                plusBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    handleQuickNextEpisode(show);
-                });
-            }
-
-            card.appendChild(buildTopActions(show, { showWatchBtn: true, showHideBtn: true, isHidden }));
+            card.appendChild(buildTopActions(show, { showEditBtn: true, showHideBtn: true, isHidden }));
             seriesContainer.appendChild(card);
         });
 
