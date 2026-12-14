@@ -841,6 +841,27 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt34384661"
     },
     {
+      "Official Title": "The Invite",
+      "Spanish Title": "La invitación",
+      "Genres": "Comedy, Drama, Romance",
+      "Release Year": "2026",
+      "Release Date": "2026-06-25",
+      "IMDb Rating": 7.5,
+      "Vromlix Score": 84,
+      "Plot Summary": "Joe and Angela's marriage is on thin ice. When they invite their enigmatic upstairs neighbors for a dinner party, the night spirals into unexpected places. Have they reignited the spark or lit the match that burns it all down?",
+      "IMDb Link": "https://www.imdb.com/title/tt14173636/",
+      "Future Release Info": null,
+      "Notas De Seguimiento": null,
+      "Media Category": "Movie",
+      "Watch Status": "Unstarted",
+      "Completion Date": null,
+      "Country": "US",
+      "Directors": "Olivia Wilde",
+      "Actors": "Olivia Wilde, Seth Rogen, Penélope Cruz, Edward Norton",
+      "Original Language": "en",
+      "imdb_id": "tt14173636"
+    },
+    {
       "Official Title": "Hundreds of Beavers",
       "Spanish Title": "Cientos de castores",
       "Genres": "Comedy, Adventure",
@@ -12370,5 +12391,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-13 18:19:52"
+  "last_updated": "2026-12-13 19:57:38"
 };
