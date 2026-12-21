@@ -1018,27 +1018,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt33764258"
     },
     {
-      "Official Title": "La Dolce Vita",
-      "Spanish Title": "La dulce vida",
-      "Genres": "Comedy, Drama",
-      "Release Year": "1960",
-      "Release Date": "1960-02-05",
-      "IMDb Rating": 8.0,
-      "Vromlix Score": 90,
-      "Plot Summary": "Episodic journey of journalist Marcello who struggles to find his place in the world, torn between the allure of Rome's elite social scene and the stifling domesticity offered by his girlfriend, all the while searching for a way to become a serious writer.",
-      "IMDb Link": "https://www.imdb.com/title/tt0053779/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "No localizada.",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "IT",
-      "Directors": "Federico Fellini",
-      "Actors": "Marcello Mastroianni, Anita Ekberg, Anouk Aimée, Yvonne Furneaux, Magali Noël",
-      "Original Language": "it",
-      "imdb_id": "tt0053779"
-    },
-    {
       "Official Title": "The Great Dictator",
       "Spanish Title": "El Gran Dictador",
       "Genres": "Comedy, War",
@@ -2254,6 +2233,32 @@ window.INITIAL_DASHBOARD_DATA = {
     }
   ],
   "history": [
+    {
+      "Official Title": "La Dolce Vita",
+      "Spanish Title": "La dulce vida",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": 0,
+      "Current Episode": 0,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2026-12-20",
+      "Release Year": "1960",
+      "Release Date": "1960-02-05",
+      "Genres": "Comedy, Drama",
+      "Vromlix Score": 90,
+      "IMDb Rating": 8.0,
+      "IMDb Link": "https://www.imdb.com/title/tt0053779/",
+      "Plot Summary": "Episodic journey of journalist Marcello who struggles to find his place in the world, torn between the allure of Rome's elite social scene and the stifling domesticity offered by his girlfriend, all the while searching for a way to become a serious writer.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "No localizada.",
+      "Next Episode Date": null,
+      "Country": "IT",
+      "Directors": "Federico Fellini",
+      "Actors": "Marcello Mastroianni, Anita Ekberg, Anouk Aimée, Yvonne Furneaux, Magali Noël",
+      "Original Language": "it",
+      "imdb_id": "tt0053779"
+    },
     {
       "Official Title": "8½",
       "Spanish Title": "8 y medio (Ocho y medio)",
@@ -12415,5 +12420,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-21 03:15:20"
+  "last_updated": "2026-12-21 07:31:09"
 };
