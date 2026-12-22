@@ -1039,27 +1039,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0032553"
     },
     {
-      "Official Title": "On the Waterfront",
-      "Spanish Title": "Nido de ratas",
-      "Genres": "Crime, Drama, Romance",
-      "Release Year": "1954",
-      "Release Date": "1954-06-22",
-      "IMDb Rating": 8.1,
-      "Vromlix Score": 90.3,
-      "Plot Summary": "A prizefighter-turned-longshoreman with a conscience goes up against labor leaders to expose corruption, extortion, and murder among the union ranks.",
-      "IMDb Link": "https://www.imdb.com/title/tt0047296/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Nido de ratas. No localizada.",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Elia Kazan",
-      "Actors": "Marlon Brando, Eva Marie Saint, Karl Malden, Lee J. Cobb, Rod Steiger",
-      "Original Language": "en",
-      "imdb_id": "tt0047296"
-    },
-    {
       "Official Title": "Wildwood",
       "Spanish Title": "Wildwood: El bosque salvaje",
       "Genres": "Animation, Fantasy, Adventure",
@@ -2233,6 +2212,32 @@ window.INITIAL_DASHBOARD_DATA = {
     }
   ],
   "history": [
+    {
+      "Official Title": "On the Waterfront",
+      "Spanish Title": "Nido de ratas",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": 0,
+      "Current Episode": 0,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2026-12-21",
+      "Release Year": "1954",
+      "Release Date": "1954-06-22",
+      "Genres": "Crime, Drama, Romance",
+      "Vromlix Score": 90.3,
+      "IMDb Rating": 8.1,
+      "IMDb Link": "https://www.imdb.com/title/tt0047296/",
+      "Plot Summary": "A prizefighter-turned-longshoreman with a conscience goes up against labor leaders to expose corruption, extortion, and murder among the union ranks.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Nido de ratas. No localizada.",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Elia Kazan",
+      "Actors": "Marlon Brando, Eva Marie Saint, Karl Malden, Lee J. Cobb, Rod Steiger",
+      "Original Language": "en",
+      "imdb_id": "tt0047296"
+    },
     {
       "Official Title": "La Dolce Vita",
       "Spanish Title": "La dulce vida",
@@ -12420,5 +12425,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-22 03:15:10"
+  "last_updated": "2026-12-22 11:01:42"
 };
