@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vromlix-dashboard-v43';
+const CACHE_NAME = 'vromlix-dashboard-v44';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

@@ -6179,6 +6179,70 @@ function initTiempo() {
         }
     };
 
+    window.refreshPhoneSyncStatus = async function() {
+        const badge = document.getElementById('phone-sync-badge');
+        const btn = document.getElementById('btn-sync-phone-usb');
+        if (!badge || !btn) return;
+        try {
+            const res = await fetch('/api/audio/phone-status');
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data.connected) {
+                badge.textContent = data.state === 'unauthorized' ? 'Autorizar USB' : 'Sin USB';
+                btn.title = data.error || 'Conecta el celular por USB para mover audios de /sdcard/Graba/';
+            } else if (data.pending_count > 0) {
+                const mb = (data.total_bytes / (1024 * 1024)).toFixed(1);
+                badge.textContent = `${data.pending_count} (${mb} MB)`;
+                btn.title = `${data.pending_count} grabaciones listas en /sdcard/Graba/`;
+            } else {
+                badge.textContent = '0 nuevas';
+                btn.title = 'Celular conectado; sin audios pendientes en /sdcard/Graba/';
+            }
+        } catch (err) {
+            badge.textContent = 'USB';
+        }
+    };
+
+    window.syncPhoneRecordings = async function() {
+        const btn = document.getElementById('btn-sync-phone-usb');
+        const statusLabel = document.getElementById('audio-upload-status');
+        if (btn) btn.disabled = true;
+        if (statusLabel) {
+            statusLabel.textContent = '⏳ Revisando celular por USB y verificando SHA-256...';
+            statusLabel.style.color = 'var(--accent-warning)';
+        }
+        try {
+            const res = await fetch('/api/audio/sync-phone', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || `Error HTTP ${res.status}`);
+            }
+            if (statusLabel) {
+                statusLabel.textContent = `✅ ${data.message}`;
+                statusLabel.style.color = 'var(--accent-success)';
+            }
+            showToast(data.message);
+            if (typeof window.waRefreshCallRecorder === 'function') {
+                setTimeout(window.waRefreshCallRecorder, 1500);
+            }
+            await window.refreshPhoneSyncStatus();
+        } catch (err) {
+            if (statusLabel) {
+                statusLabel.textContent = `❌ ${err.message}`;
+                statusLabel.style.color = 'var(--accent-danger, #ef4444)';
+            }
+            showToast(`USB Sync: ${err.message}`, 'error');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (typeof window.refreshPhoneSyncStatus === 'function') {
+            setTimeout(window.refreshPhoneSyncStatus, 1200);
+        }
+    });
+
     // Auto-ticking interval (1s, pausado cuando la pestaña está oculta)
     if (localTickInterval) clearInterval(localTickInterval);
     localTickInterval = setInterval(() => {
