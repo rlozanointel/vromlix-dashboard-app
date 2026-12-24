@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Gemini to Obsidian Auto-Exporter (Cero Pérdida)
 // @namespace    https://vromlix.local/
-// @version      4.4
-// @description  Auto-scroll real hasta el turno #1 de Google Gemini, visor Markdown, interacciones numeradas y guardado directo sin duplicados en Obsidian 03_CHATS_GEMINI.
+// @version      4.5
+// @description  Auto-scroll real hasta el turno #1 de Google Gemini (compatible con nueva UI bg3 y legacy), visor Markdown, interacciones numeradas y guardado directo sin duplicados en Obsidian 03_CHATS_GEMINI.
 // @author       Vromlix Core & Antigravity
 // @match        https://gemini.google.com/*
 // @updateURL    http://localhost:8080/gemini_full_exporter.user.js
@@ -17,7 +17,48 @@
 (function() {
     'use strict';
 
-    console.log('[Gemini Exporter v4.0] Enlace permanente Obsidian cargado.');
+    console.log('[Gemini Exporter v4.5] Enlace permanente Obsidian cargado.');
+
+    const USER_QUERY_SELECTORS = [
+        '[data-test-id="user-query"]',
+        'user-query',
+        '.user-query-container',
+        '[class*="user-query"]',
+        '.query-content',
+        'div[data-turn-type="user"]'
+    ];
+
+    const MODEL_RESPONSE_SELECTORS = [
+        '[data-test-id="model-response"]',
+        'model-response',
+        'response-element',
+        '.response-container',
+        '[class*="model-response"]',
+        'message-content',
+        'div[data-turn-type="model"]'
+    ];
+
+    const IGNORED_TESTIDS = new Set([
+        'chat-response-action-bar',
+        'response-more-footer',
+        'remy-goal-status-footer',
+        'response-language-live-region',
+        'home-and-work-attribution',
+        'chat-thought-card',
+        'structured-thinking-card',
+        'spark-thinking-steps',
+        'chat-turn-thinking',
+        'spark-acknowledgement-row',
+        'subagents-status-row',
+        'steering-waiting-status',
+        'optimistic-steering-thinking',
+        'response-inline-sources-button',
+        'response-collapse-button',
+        'user-turn-actions',
+        'user-turn-copy-button',
+        'embedded-sources-button',
+        'personal-intelligence-banner'
+    ]);
 
     function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
@@ -41,8 +82,19 @@
     }
 
     function findRealScrollContainer() {
+        // Prioridad bg3: scrollport explícito de Gemini
+        const bg3Scrollport = document.querySelector('[data-chat-scrollport]');
+        if (bg3Scrollport && (testScrollable(bg3Scrollport) || bg3Scrollport.scrollHeight > bg3Scrollport.clientHeight + 25)) {
+            return bg3Scrollport;
+        }
+
         // Ancla dentro de los mensajes actuales del chat
-        const anchor = document.querySelector('model-response, user-query, [class*="model-response"], [class*="user-query"], message-content');
+        const anchorSelector = [
+            ...MODEL_RESPONSE_SELECTORS,
+            ...USER_QUERY_SELECTORS,
+            '[data-model-response-turn-id]'
+        ].join(', ');
+        const anchor = document.querySelector(anchorSelector);
         let el = anchor ? anchor.parentElement : null;
         while (el && el !== document.documentElement) {
             if (testScrollable(el)) {
@@ -52,11 +104,12 @@
         }
 
         // Fallback: escanear todos los elementos que contengan mensajes y elegir el de mayor scrollHeight
-        const all = document.querySelectorAll('infinite-scroller, div, main, section');
+        const turnCheckSelector = [...USER_QUERY_SELECTORS, ...MODEL_RESPONSE_SELECTORS].join(', ');
+        const all = document.querySelectorAll('[data-chat-scrollport], infinite-scroller, div, main, section');
         let best = null;
         let maxScroll = 0;
         for (const cand of all) {
-            if (cand.querySelector('user-query, model-response, [class*="user-query"], [class*="model-response"]') && testScrollable(cand)) {
+            if (cand.querySelector(turnCheckSelector) && testScrollable(cand)) {
                 if (cand.scrollHeight > maxScroll) {
                     maxScroll = cand.scrollHeight;
                     best = cand;
@@ -68,10 +121,10 @@
 
     function isChatLoadingSpinnerVisible(scroller) {
         const root = scroller || document;
-        const spinners = root.querySelectorAll('mat-spinner, mat-progress-spinner, [role="progressbar"], [class*="loading-spinner"], [class*="shimmer"]');
+        const spinners = root.querySelectorAll('mat-spinner, mat-progress-spinner, [role="progressbar"], [class*="loading-spinner"], [class*="shimmer"], [data-testid="image-generation-shimmer"]');
         for (const sp of spinners) {
             // Ignorar spinners dentro de la barra de entrada inferior o botones
-            if (sp.closest('input-area, .input-area-container, [class*="input-area"]')) continue;
+            if (sp.closest('input-area, .input-area-container, [class*="input-area"], [data-test-id="composer"]')) continue;
             if (sp.offsetParent !== null && sp.getBoundingClientRect().height > 0) {
                 return true;
             }
@@ -89,8 +142,12 @@
 
         // Ignorar basura visual y textos ocultos de lector de pantalla
         if (['button', 'mat-icon', 'svg', 'nav', 'input', 'textarea', 'style', 'script'].includes(tag)) return '';
+        if (node.hasAttribute && node.hasAttribute('data-hide-from-message-actions')) return '';
+        const testId = node.getAttribute ? (node.getAttribute('data-testid') || node.getAttribute('data-test-id') || '') : '';
+        if (testId && IGNORED_TESTIDS.has(testId)) return '';
         if (node.classList && (
             node.classList.contains('cdk-visually-hidden') ||
+            node.classList.contains('katex-html') ||
             node.classList.contains('button') ||
             node.classList.contains('actions') ||
             node.classList.contains('response-footer') ||
@@ -104,27 +161,47 @@
         // Bloques de código (usar textContent para no perder bloques fuera de pantalla)
         if (tag === 'code-block' || (tag === 'pre' && !node.closest('code-block'))) {
             const codeEl = node.querySelector('code') || node.querySelector('pre') || node;
-            let lang = '';
-            const langEl = node.querySelector('.code-block-decoration span, .code-block-decoration, [class*="language"], [class*="lang"]');
-            if (langEl && langEl.textContent) {
-                lang = langEl.textContent.trim().split(/\s+/)[0].toLowerCase();
-            } else if (codeEl.className) {
-                const m = codeEl.className.match(/language-([a-z0-9_-]+)/i);
-                if (m) lang = m[1];
+            let lang = node.getAttribute('data-code-language') || codeEl.getAttribute('data-code-language') || '';
+            if (!lang) {
+                const langNode = node.querySelector('[data-code-language]');
+                if (langNode) lang = langNode.getAttribute('data-code-language') || '';
             }
-            const rawCode = (codeEl.querySelector('code') || codeEl).textContent || '';
-            return `\n\n\`\`\`${lang}\n${rawCode.replace(/\r\n/g, '\n').trim()}\n\`\`\`\n\n`;
+            if (!lang) {
+                const langEl = node.querySelector('.code-block-decoration span, .code-block-decoration, [class*="language-"], [class*="lang"]');
+                if (langEl && langEl.className) {
+                    const cm = String(langEl.className).match(/language-([a-z0-9_-]+)/i);
+                    if (cm) lang = cm[1];
+                }
+                if (!lang && langEl && langEl.textContent) {
+                    lang = langEl.textContent.trim().split(/\s+/)[0].toLowerCase();
+                } else if (!lang && codeEl.className) {
+                    const m = String(codeEl.className).match(/language-([a-z0-9_-]+)/i);
+                    if (m) lang = m[1];
+                }
+            }
+            const rawCode = ((codeEl.querySelector('code') || codeEl).textContent || '').replace(/\r\n?/g, '\n').trim();
+            const maxTicks = Array.from(rawCode.matchAll(/`+/g)).reduce((acc, m) => Math.max(acc, m[0].length), 2);
+            const fence = '`'.repeat(maxTicks + 1);
+            return `\n\n${fence}${lang.toLowerCase()}\n${rawCode}\n${fence}\n\n`;
         }
 
         if (tag === 'code' && !node.closest('pre') && !node.closest('code-block')) {
             return `\`${node.textContent.replace(/`/g, '\\`')}\``;
         }
 
-        const texAnnot = node.querySelector('annotation[encoding="application/x-tex"]');
-        if (texAnnot) {
-            const tex = texAnnot.textContent.trim();
-            const isDisplay = node.classList.contains('math-display') || node.closest('.math-display');
-            return isDisplay ? `\n\n$$${tex}$$\n\n` : `$${tex}$`;
+        const isMathContainer = tag === 'math' || (node.classList && (
+            node.classList.contains('katex') ||
+            node.classList.contains('katex-display') ||
+            node.classList.contains('math-display') ||
+            node.classList.contains('math-inline')
+        ));
+        if (isMathContainer) {
+            const texAnnot = node.querySelector('annotation[encoding="application/x-tex"]');
+            if (texAnnot) {
+                const tex = texAnnot.textContent.trim();
+                const isDisplay = node.classList.contains('math-display') || node.classList.contains('katex-display') || node.closest('.math-display, .katex-display');
+                return isDisplay ? `\n\n$$${tex}$$\n\n` : `$${tex}$`;
+            }
         }
 
         if (/^h[1-6]$/.test(tag)) {
@@ -191,8 +268,10 @@
     function extractCleanUserText(el) {
         if (!el || typeof el.cloneNode !== 'function') return '';
         const clone = el.cloneNode(true);
-        const junk = clone.querySelectorAll('.cdk-visually-hidden, [class*="visually-hidden"], [aria-hidden="true"], button, mat-icon, svg');
+        const junk = clone.querySelectorAll('.cdk-visually-hidden, [class*="visually-hidden"], [aria-hidden="true"], button, mat-icon, svg, [data-testid="user-turn-actions"], [data-testid="user-turn-copy-button"], [data-hide-from-message-actions]');
         junk.forEach(j => j.remove());
+
+        clone.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
 
         // Buscar contenedor específico de texto si existe
         const textContainer = clone.querySelector('.query-text, .text-content') || clone;
@@ -201,18 +280,18 @@
         if (lines.length > 0) {
             return lines.map(l => l.textContent.trim()).filter(Boolean).join('\n');
         }
-        return textContainer.textContent.replace(/^Tú dijiste\s*/i, '').trim();
+        return textContainer.textContent.replace(/^(Tú dijiste|You said)\s*/i, '').trim();
     }
 
     // 3. EXTRACCIÓN DE TURNOS
     function getCleanConversationTurns() {
-        const querySelectors = ['user-query', '.user-query-container', '[class*="user-query"]', '.query-content', 'div[data-turn-type="user"]'];
-        const responseSelectors = ['model-response', 'response-element', '.response-container', '[class*="model-response"]', 'message-content', 'div[data-turn-type="model"]'];
+        const querySelectorStr = USER_QUERY_SELECTORS.join(',');
+        const responseSelectorStr = MODEL_RESPONSE_SELECTORS.join(',');
 
-        const allQueries = Array.from(document.querySelectorAll(querySelectors.join(',')))
-            .filter(el => !el.parentElement || !el.parentElement.closest(querySelectors.join(',')));
-        const allResponses = Array.from(document.querySelectorAll(responseSelectors.join(',')))
-            .filter(el => !el.parentElement || !el.parentElement.closest(responseSelectors.join(',')));
+        const allQueries = Array.from(document.querySelectorAll(querySelectorStr))
+            .filter(el => !el.parentElement || !el.parentElement.closest(querySelectorStr));
+        const allResponses = Array.from(document.querySelectorAll(responseSelectorStr))
+            .filter(el => !el.parentElement || !el.parentElement.closest(responseSelectorStr));
 
         const turns = [];
         allQueries.forEach(el => turns.push({ type: 'user', el }));
@@ -229,13 +308,13 @@
     }
 
     function getChatTitle() {
-        let title = document.title.replace(/\s*-\s*Google Gemini.*$/i, '').trim();
+        let title = document.title.replace(/\s*[-–|]\s*Google Gemini.*$/i, '').trim();
         if (!title || title.toLowerCase() === 'google gemini' || title.toLowerCase() === 'gemini') {
-            const activeSidebar = document.querySelector('[aria-selected="true"] [class*="title"], [class*="selected"] [class*="title"], [class*="active"] [class*="title"]');
+            const activeSidebar = document.querySelector('[aria-current="page"], [aria-selected="true"] [class*="title"], [class*="selected"] [class*="title"], [class*="active"] [class*="title"]');
             if (activeSidebar && activeSidebar.textContent.trim()) {
                 title = activeSidebar.textContent.trim();
             } else {
-                const firstUser = document.querySelector('user-query, .user-query-container, [class*="user-query"]');
+                const firstUser = document.querySelector(USER_QUERY_SELECTORS.join(','));
                 title = firstUser ? extractCleanUserText(firstUser).slice(0, 45) : 'Conversacion_Gemini';
             }
         }
@@ -271,7 +350,7 @@
                 if (!firstPromptPreview) firstPromptPreview = rawText.replace(/\s+/g, ' ').slice(0, 60);
                 body += `\n### 👤 Rogelio (#${userCount})\n> ${rawText.replace(/\n/g, '\n> ')}\n\n`;
             } else {
-                const mdContainer = turn.el.querySelector('.markdown, message-content, [class*="markdown"]') || turn.el;
+                const mdContainer = turn.el.querySelector('[data-model-response-turn-id], [id^="model-response-content-"], .markdown, message-content, [class*="markdown"]') || turn.el;
                 const mdText = nodeToMarkdown(mdContainer).replace(/\n{3,}/g, '\n\n').trim();
                 if (!mdText) return;
                 modelCount++;
@@ -457,16 +536,37 @@
         });
     }
 
-    function copyTextSafe(text) {
+    async function copyTextSafe(text) {
+        let copied = false;
         if (typeof GM_setClipboard !== 'undefined') {
-            GM_setClipboard(text);
-        } else if (navigator.clipboard) {
-            navigator.clipboard.writeText(text).catch(() => {});
+            try {
+                GM_setClipboard(text, 'text');
+                copied = true;
+            } catch (e) {}
         }
+        if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+                await navigator.clipboard.writeText(text);
+                copied = true;
+            } catch (e) {}
+        }
+        if (!copied) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;';
+                document.body.appendChild(ta);
+                ta.select();
+                copied = document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+        }
+        return copied;
     }
 
     // 6. CONSTRUCCIÓN DE HUD MEDIANTE DOM PURO
     let lastObsidianUri = null;
+    let lastObservedUrl = window.location.href;
 
     function createExporterHUD() {
         if (document.getElementById('gemini-obsidian-hud')) return;
@@ -485,7 +585,7 @@
         iconSpan.textContent = '🛡️';
         const titleText = document.createElement('strong');
         titleText.style.cssText = 'color:#38bdf8;font-size:12px;letter-spacing:0.5px;';
-        titleText.textContent = 'OBSIDIAN EXPORTER v4.4';
+        titleText.textContent = 'OBSIDIAN EXPORTER v4.5';
         titleDiv.appendChild(iconSpan);
         titleDiv.appendChild(titleText);
 
@@ -580,9 +680,9 @@
         const viewerCopyBtn = document.createElement('button');
         viewerCopyBtn.style.cssText = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:12px;';
         viewerCopyBtn.textContent = '📋 Copiar Todo';
-        viewerCopyBtn.onclick = () => {
-            copyTextSafe(viewerTextarea.value);
-            viewerCopyBtn.textContent = '✅ ¡Copiado!';
+        viewerCopyBtn.onclick = async () => {
+            const ok = await copyTextSafe(viewerTextarea.value);
+            viewerCopyBtn.textContent = ok ? '✅ ¡Copiado!' : '❌ Error al copiar';
             setTimeout(() => { viewerCopyBtn.textContent = '📋 Copiar Todo'; }, 1500);
         };
 
@@ -591,6 +691,11 @@
         viewerSaveBtn.textContent = '💾 Guardar en Obsidian';
         viewerSaveBtn.onclick = async () => {
             const res = buildObsidianMarkdown();
+            if (res.interactionsCount === 0) {
+                viewerSaveBtn.textContent = '⚠️ Sin mensajes detectados';
+                setTimeout(() => { viewerSaveBtn.textContent = '💾 Guardar en Obsidian'; }, 2500);
+                return;
+            }
             const saved = await saveToDashboardBridge({
                 title: res.title,
                 filename: res.filename,
@@ -651,6 +756,10 @@
                 await sleep(300);
 
                 const result = buildObsidianMarkdown();
+                if (result.interactionsCount === 0) {
+                    setStatus('⚠️ 0 turnos detectados en esta vista (¿chat vacío?)', '#f59e0b');
+                    return;
+                }
                 setStatus(`💾 Guardando (${result.interactionsCount} int.)...`, '#38bdf8');
 
                 const saved = await saveToDashboardBridge({
@@ -677,11 +786,19 @@
             }
         };
 
-        btnCopy.onclick = () => {
+        btnCopy.onclick = async () => {
             try {
                 const res = buildObsidianMarkdown();
-                copyTextSafe(res.content);
-                setStatus(`📋 Copiado (${res.interactionsCount} interacciones)`, '#10b981');
+                if (res.interactionsCount === 0) {
+                    setStatus('⚠️ 0 turnos detectados para copiar', '#f59e0b');
+                    return;
+                }
+                const ok = await copyTextSafe(res.content);
+                if (ok) {
+                    setStatus(`📋 Copiado (${res.interactionsCount} interacciones)`, '#10b981');
+                } else {
+                    setStatus('⚠️ Permiso de portapapeles bloqueado; usa "Ver Markdown"', '#f59e0b');
+                }
             } catch (e) {
                 setStatus(`❌ Error: ${e.message}`, '#ef4444');
             }
@@ -705,5 +822,20 @@
         };
     }
 
-    setInterval(createExporterHUD, 800);
+    function ensureExporterHUD() {
+        createExporterHUD();
+        if (window.location.href !== lastObservedUrl) {
+            lastObservedUrl = window.location.href;
+            lastObsidianUri = null;
+            const statusEl = document.getElementById('gem-hud-status');
+            const openBtn = document.getElementById('gem-btn-obs');
+            if (statusEl && !isAutoScrolling) {
+                statusEl.textContent = '🟢 Listo para exportar';
+                statusEl.style.color = '#94a3b8';
+            }
+            if (openBtn) openBtn.style.display = 'none';
+        }
+    }
+
+    setInterval(ensureExporterHUD, 800);
 })();
