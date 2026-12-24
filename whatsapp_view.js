@@ -329,9 +329,11 @@
     list.innerHTML = filtered.map(rec => {
       const fnEnc = encodeURIComponent(rec.filename);
       const fnEsc = escHtml(rec.filename);
-      const statusHtml = rec.transcribed
-        ? '<span class="wa-rec-badge wa-rec-ok">✅ Transcrito</span>'
-        : '<span class="wa-rec-badge wa-rec-pending">⏳ En proceso / Sin nota</span>';
+      const statusHtml = rec.microclip
+        ? '<span class="wa-rec-badge wa-rec-ok">🧷 Micro-clip (&lt;30s)</span>'
+        : rec.transcribed
+          ? '<span class="wa-rec-badge wa-rec-ok">✅ Transcrito</span>'
+          : '<span class="wa-rec-badge wa-rec-pending">⏳ En proceso / Sin nota</span>';
       const sourceLabel = rec.is_call ? 'Llamada Linux' : 'Celular / Subido';
       const obsLink = rec.note_path
         ? `<a class="wa-rec-action-btn" href="/api/open-note?path=${encodeURIComponent(rec.note_path)}" target="_blank" title="Abrir nota en Obsidian">🧠 Obsidian</a>`
