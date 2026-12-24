@@ -10244,6 +10244,42 @@ summary {
     color: var(--text-primary);
 }
 
+.chats-search-cross-banner {
+    margin: 0 20px 10px 20px;
+    padding: 8px 12px;
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.chats-search-cross-banner.hidden {
+    display: none;
+}
+
+.chats-cross-jump-btn {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fbbf24;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.chats-cross-jump-btn:hover {
+    background: rgba(245, 158, 11, 0.28);
+    border-color: #f59e0b;
+}
+
 .chats-rename-banner.hidden {
     display: none;
 }

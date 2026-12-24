@@ -3438,6 +3438,9 @@ function initChats() {
     ];
 
     function classifyChat(chat) {
+        if (chat.domain_id && chat.domain_label) {
+            return { id: chat.domain_id, label: chat.domain_label };
+        }
         const text = ((chat.title || '') + ' ' + (chat.user_text || '') + ' ' + (chat.assistant_text || '')).toLowerCase();
         for (const d of DOMAINS_CONFIG) {
             if (d.regex && d.regex.test(text)) {
@@ -3447,28 +3450,39 @@ function initChats() {
         return { id: 'dev', label: '💻 Dev & Sistema' };
     }
 
-    // Constructor de Regex con límites alfanuméricos estrictos (Lookaround) para evitar falsos positivos
-    // (Ej: 'api' coincidirá con 'api,', 'api.', '(API)', 'API_KEY', pero NUNCA con 'capítulo', 'apicultor', 'terapia')
-    function buildTermRegex(term, globalMode = false) {
-        const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const flags = globalMode ? 'gi' : 'i';
-        if (term.length <= 4) {
-            return new RegExp(`(?<=^|[^a-záéíóúüñ0-9])(${escaped})(?=$|[^a-záéíóúüñ0-9])`, flags);
-        }
-        return new RegExp(`(${escaped})`, flags);
+    function accentInsensitivePattern(term) {
+        const map = {
+            a: '[aáàäâ]', e: '[eéèëê]', i: '[iíìïî]',
+            o: '[oóòöô]', u: '[uúùüû]', n: '[nñ]',
+        };
+        return Array.from(term).map(ch => {
+            const lower = ch.toLowerCase();
+            if (map[lower]) return map[lower];
+            return ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }).join('');
     }
 
-    function highlightTerm(text, term) {
-        if (!text || !term) return escapeHTML(text || '');
-        const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const escapedText = escapeHTML(text);
+    // Constructor de Regex con límites alfanuméricos estrictos (Lookaround) e insensible a acentos
+    function buildTermRegex(term, globalMode = false) {
+        const pat = accentInsensitivePattern(term);
+        const flags = globalMode ? 'gi' : 'i';
         if (term.length <= 4) {
-            const re = new RegExp(`(?<=^|[^a-záéíóúüñ0-9])(${escaped})(?=$|[^a-záéíóúüñ0-9])`, 'gi');
-            return escapedText.replace(re, '<mark style="background: rgba(0, 240, 255, 0.25); color: #00f0ff; border-radius: 3px; padding: 0 3px; font-weight: 700;">$1</mark>');
-        } else {
-            const re = new RegExp(`(${escaped})`, 'gi');
-            return escapedText.replace(re, '<mark style="background: rgba(0, 240, 255, 0.25); color: #00f0ff; border-radius: 3px; padding: 0 3px; font-weight: 700;">$1</mark>');
+            return new RegExp(`(?<=^|[^a-záéíóúüñ0-9])(${pat})(?=$|[^a-záéíóúüñ0-9])`, flags);
         }
+        return new RegExp(`(${pat})`, flags);
+    }
+
+    function highlightTerm(text, rawQuery) {
+        if (!text || !rawQuery) return escapeHTML(text || '');
+        const terms = rawQuery.trim().split(/\s+/).filter(Boolean);
+        if (terms.length === 0) return escapeHTML(text);
+        const parts = terms.map(t => {
+            const pat = accentInsensitivePattern(t);
+            return t.length <= 4 ? `(?<=^|[^a-záéíóúüñ0-9])(?:${pat})(?=$|[^a-záéíóúüñ0-9])` : `(?:${pat})`;
+        });
+        const re = new RegExp(`(${parts.join('|')})`, 'gi');
+        const escapedText = escapeHTML(text);
+        return escapedText.replace(re, '<mark style="background: rgba(0, 240, 255, 0.25); color: #00f0ff; border-radius: 3px; padding: 0 3px; font-weight: 700;">$1</mark>');
     }
 
     let chatHoverPopover = null;
@@ -3525,98 +3539,32 @@ function initChats() {
             return '';
         }
 
+        const m = chat._searchMatch;
+        if (m) {
+            if (m.snippet_type === 'user' && m.snippet) {
+                return `<div class="chat-snippet" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.4;"><span style="color: var(--accent-primary); font-weight: 700;">👤 Pregunta:</span> "${highlightTerm(m.snippet, rawQuery)}"</div>`;
+            }
+            if (m.snippet_type === 'assistant' && m.snippet) {
+                return `<div class="chat-snippet" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.4;"><span style="color: var(--accent-secondary); font-weight: 700;">🤖 Respuesta:</span> "${highlightTerm(m.snippet, rawQuery)}"</div>`;
+            }
+            if (m.snippet_type === 'title') {
+                return `<div class="chat-snippet" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.4;"><span style="color: #10b981; font-weight: 700;">🏷️ Título:</span> Coincidencia directa en el tema del chat.</div>`;
+            }
+            if (m.snippet_type === 'id') {
+                return `<div class="chat-snippet" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.4;"><span style="color: #10b981; font-weight: 700;">🆔 ID:</span> Coincidencia en el identificador del chat.</div>`;
+            }
+        }
+
         const terms = rawQuery.trim().split(/\s+/).filter(Boolean);
         if (terms.length === 0) return '';
         const primaryTerm = terms[0];
 
-        // 1. Prioridad: Buscar en lo que tú preguntaste (USER_INPUT)
-        if (chat.user_text) {
-            const userRegex = buildTermRegex(primaryTerm);
-            const match = userRegex.exec(chat.user_text);
-            if (match) {
-                const matchIndex = match.index;
-                const start = Math.max(0, matchIndex - 45);
-                const end = Math.min(chat.user_text.length, matchIndex + primaryTerm.length + 80);
-                let snippet = chat.user_text.substring(start, end).replace(/\s+/g, ' ');
-                if (start > 0) snippet = '...' + snippet;
-                if (end < chat.user_text.length) snippet += '...';
-                return `<div class="chat-snippet" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.4;"><span style="color: var(--accent-primary); font-weight: 700;">👤 Pregunta:</span> "${highlightTerm(snippet, primaryTerm)}"</div>`;
-            }
-        }
-
-        // 2. Prioridad: Buscar en la respuesta explicativa del asistente
-        if (chat.assistant_text) {
-            const asstRegex = buildTermRegex(primaryTerm);
-            const match = asstRegex.exec(chat.assistant_text);
-            if (match) {
-                const matchIndex = match.index;
-                const start = Math.max(0, matchIndex - 45);
-                const end = Math.min(chat.assistant_text.length, matchIndex + primaryTerm.length + 80);
-                let snippet = chat.assistant_text.substring(start, end).replace(/\s+/g, ' ');
-                if (start > 0) snippet = '...' + snippet;
-                if (end < chat.assistant_text.length) snippet += '...';
-                return `<div class="chat-snippet" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.4;"><span style="color: var(--accent-secondary); font-weight: 700;">🤖 Respuesta:</span> "${highlightTerm(snippet, primaryTerm)}"</div>`;
-            }
-        }
-
-        // 3. Coincidencia en el Título
         const titleRegex = buildTermRegex(primaryTerm);
         if (chat.title && titleRegex.test(chat.title)) {
             return `<div class="chat-snippet" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px; line-height: 1.4;"><span style="color: #10b981; font-weight: 700;">🏷️ Título:</span> Coincidencia exacta en el tema del chat.</div>`;
         }
 
         return '';
-    }
-
-    function evaluateChatMatch(chat, rawQuery, scope = 'all') {
-        if (!rawQuery) return { matched: true, score: 0 };
-
-        const terms = rawQuery.trim().split(/\s+/).filter(Boolean);
-        if (terms.length === 0) return { matched: true, score: 0 };
-
-        let totalScore = 0;
-        const searchTitle = (scope === 'all' || scope === 'title');
-        const searchUser = (scope === 'all' || scope === 'user');
-        const searchAsst = (scope === 'all');
-
-        for (const term of terms) {
-            const regex = buildTermRegex(term);
-            let termMatched = false;
-
-            // 1. Match en Título
-            if (searchTitle && chat.title && regex.test(chat.title)) {
-                termMatched = true;
-                totalScore += 160;
-            }
-
-            // 2. Match en preguntas del Usuario (Mayor señal)
-            if (searchUser && chat.user_text && regex.test(chat.user_text)) {
-                termMatched = true;
-                totalScore += 80;
-                const matches = (chat.user_text.match(buildTermRegex(term, true)) || []).length;
-                totalScore += Math.min(matches * 15, 120);
-            }
-
-            // 3. Match en texto del Asistente
-            if (searchAsst && chat.assistant_text && regex.test(chat.assistant_text)) {
-                termMatched = true;
-                totalScore += 30;
-                const matches = (chat.assistant_text.match(buildTermRegex(term, true)) || []).length;
-                totalScore += Math.min(matches * 8, 80);
-            }
-
-            // 4. Match por ID
-            if (chat.id && chat.id.toLowerCase().includes(term.toLowerCase())) {
-                termMatched = true;
-                totalScore += 50;
-            }
-
-            if (!termMatched) {
-                return { matched: false, score: 0 };
-            }
-        }
-
-        return { matched: true, score: totalScore };
     }
 
     function renderFilterChips() {
@@ -3647,7 +3595,7 @@ function initChats() {
                 chatsVisibleLimit = 40;
                 renderFilterChips();
                 const q = searchInput ? searchInput.value.trim() : '';
-                filterChats(q);
+                filterChats(q, q.length === 2 && lastServerSearchKey.endsWith('::' + q));
             });
             filterContainer.appendChild(chip);
         });
@@ -3658,24 +3606,27 @@ function initChats() {
         if (chatsToRender.length === 0) {
             // Si hay búsqueda activa pero estamos en una categoría que no tiene coincidencias
             if (query && activeDomain !== 'all') {
-                const scope = scopeSelect ? scopeSelect.value : 'all';
-                const globalMatches = allChats.filter(c => !c.is_subagent && evaluateChatMatch(c, query, scope).matched);
+                const globalMatches = allChats.filter(c => !c.is_subagent && lastServerMatchesMap.has(c.id));
                 if (globalMatches.length > 0) {
+                    const archivedOnlyCount = globalMatches.filter(c => Boolean(c.archived)).length;
+                    const suggestArchived = (activeDomain !== 'archived' && archivedOnlyCount > 0 && archivedOnlyCount === globalMatches.length);
+                    const targetTab = suggestArchived ? 'archived' : 'all';
+                    const targetLabel = suggestArchived ? '📦 Archivados' : '"Todos"';
                     container.innerHTML = `
                         <div style="text-align: center; padding: 30px 20px; color: var(--text-secondary);">
                             <div style="font-size: 0.95rem; margin-bottom: 6px;">No hay resultados para "<strong>${escapeHTML(query)}</strong>" en esta categoría.</div>
-                            <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">Pero encontramos <strong>${globalMatches.length} coincidencia${globalMatches.length === 1 ? '' : 's'}</strong> en la bandeja principal ("Todos").</div>
+                            <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">Encontramos <strong>${globalMatches.length} coincidencia${globalMatches.length === 1 ? '' : 's'}</strong> en ${targetLabel}.</div>
                             <button id="switch-to-all-search-btn" class="chat-domain-chip active" style="margin: 0 auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 0.85rem; cursor: pointer; border-radius: 20px;">
-                                🔍 Ver ${globalMatches.length} coincidencia${globalMatches.length === 1 ? '' : 's'} en "Todos"
+                                🔍 Ver ${globalMatches.length} coincidencia${globalMatches.length === 1 ? '' : 's'} en ${targetLabel}
                             </button>
                         </div>
                     `;
                     const switchBtn = document.getElementById('switch-to-all-search-btn');
                     if (switchBtn) {
                         switchBtn.addEventListener('click', () => {
-                            activeDomain = 'all';
+                            activeDomain = targetTab;
                             renderFilterChips();
-                            filterChats(query);
+                            filterChats(query, true);
                         });
                     }
                     return;
@@ -3805,7 +3756,8 @@ function initChats() {
                             chat.archived = newStatus;
                             showToast(newStatus ? '📦 Conversación archivada' : '📂 Conversación desarchivada', 'success');
                             renderFilterChips();
-                            filterChats(searchInput ? searchInput.value.trim() : '');
+                            const curQ = searchInput ? searchInput.value.trim() : '';
+                            filterChats(curQ, curQ.length === 2 && lastServerSearchKey.endsWith('::' + curQ));
                         }
                     })
                     .catch(err => {
@@ -3951,58 +3903,133 @@ function initChats() {
         }
     }
 
-    function filterChats(query) {
-        let filtered = allChats;
-        const scope = scopeSelect ? scopeSelect.value : 'all';
-        const sortMode = sortSelect ? sortSelect.value : 'date';
+    let searchDebounceTimer = null;
+    let searchAbortCtrl = null;
+    let lastServerSearchKey = '';
+    let lastServerMatchesMap = new Map();
+    const crossBanner = document.getElementById('chats-search-cross-banner');
 
-        // Filtro por dominio, archivado o subagentes (subagentes ocultos de la bandeja principal por defecto)
-        if (activeDomain === 'all') {
-            filtered = allChats.filter(c => !c.is_subagent);
-        } else if (activeDomain === 'active') {
-            filtered = allChats.filter(c => !c.is_subagent && !c.archived);
-        } else if (activeDomain === 'archived') {
-            filtered = allChats.filter(c => !c.is_subagent && Boolean(c.archived));
-        } else if (activeDomain === 'subagents') {
-            filtered = allChats.filter(c => Boolean(c.is_subagent));
-        } else {
-            filtered = allChats.filter(c => !c.is_subagent && classifyChat(c).id === activeDomain);
+    function hideCrossBanner() {
+        if (crossBanner) {
+            crossBanner.classList.add('hidden');
+            crossBanner.innerHTML = '';
+        }
+    }
+
+    function updateCrossBanner(activeQuery) {
+        if (!crossBanner || !activeQuery || lastServerMatchesMap.size === 0) {
+            hideCrossBanner();
+            return;
+        }
+        const matchedMain = allChats.filter(c => !c.is_subagent && lastServerMatchesMap.has(c.id));
+        const matchedSubs = allChats.filter(c => Boolean(c.is_subagent) && lastServerMatchesMap.has(c.id));
+        const archivedMatches = matchedMain.filter(c => Boolean(c.archived));
+        const activeMatches = matchedMain.filter(c => !c.archived);
+
+        const hints = [];
+        if (activeDomain !== 'archived' && activeDomain !== 'all' && archivedMatches.length > 0) {
+            hints.push({
+                text: `📦 También hay <strong>${archivedMatches.length}</strong> coincidencia${archivedMatches.length === 1 ? '' : 's'} en <strong>Archivados</strong>`,
+                target: 'archived',
+                btn: 'Ver archivados'
+            });
+        } else if (activeDomain === 'archived' && activeMatches.length > 0) {
+            hints.push({
+                text: `🟢 También hay <strong>${activeMatches.length}</strong> coincidencia${activeMatches.length === 1 ? '' : 's'} en <strong>Activos</strong>`,
+                target: 'active',
+                btn: 'Ver activos'
+            });
+        }
+        if (activeDomain !== 'subagents' && matchedSubs.length > 0) {
+            hints.push({
+                text: `🤖 <strong>${matchedSubs.length}</strong> coincidencia${matchedSubs.length === 1 ? '' : 's'} en <strong>Subagentes</strong>`,
+                target: 'subagents',
+                btn: 'Ver subagentes'
+            });
         }
 
-        // Filtro por búsqueda de texto con límites de palabra y orden cronológico
-        if (query) {
-            const scoredList = [];
-            filtered.forEach(chat => {
-                const res = evaluateChatMatch(chat, query, scope);
-                if (res.matched) {
-                    scoredList.push({ chat, score: res.score });
-                }
+        if (hints.length === 0) {
+            hideCrossBanner();
+            return;
+        }
+
+        const primary = hints[0];
+        crossBanner.innerHTML = `
+            <span>${primary.text}</span>
+            <button type="button" class="chats-cross-jump-btn">${primary.btn}</button>
+        `;
+        crossBanner.classList.remove('hidden');
+        const btn = crossBanner.querySelector('.chats-cross-jump-btn');
+        if (btn) {
+            btn.addEventListener('click', () => {
+                activeDomain = primary.target;
+                chatsVisibleLimit = 40;
+                renderFilterChips();
+                filterChats(activeQuery, true);
             });
+        }
+    }
 
-            // Ordenar: Pinned primero (por pin_rank) -> Si 'relevance' por score, por defecto 'date' (CRONOLÓGICO ESTRICTO)
-            scoredList.sort((a, b) => {
-                const pinA = Boolean(a.chat.pinned);
-                const pinB = Boolean(b.chat.pinned);
-                if (pinA !== pinB) return pinB ? 1 : -1;
-                if (pinA && pinB) {
-                    return (a.chat.pin_rank ?? 9999) - (b.chat.pin_rank ?? 9999);
-                }
-                if (sortMode === 'relevance') {
-                    if (b.score !== a.score) return b.score - a.score;
-                }
-                // ORDEN CRONOLÓGICO: Más reciente primero
-                return (b.chat.mtime || 0) - (a.chat.mtime || 0);
-            });
+    function applyDomainFilter(list) {
+        if (activeDomain === 'all') {
+            return list.filter(c => !c.is_subagent);
+        } else if (activeDomain === 'active') {
+            return list.filter(c => !c.is_subagent && !c.archived);
+        } else if (activeDomain === 'archived') {
+            return list.filter(c => !c.is_subagent && Boolean(c.archived));
+        } else if (activeDomain === 'subagents') {
+            return list.filter(c => Boolean(c.is_subagent));
+        }
+        return list.filter(c => !c.is_subagent && classifyChat(c).id === activeDomain);
+    }
 
-            filtered = scoredList.map(item => item.chat);
+    function renderFilteredWithMatches(query) {
+        const sortMode = sortSelect ? sortSelect.value : 'date';
+        const domainPool = applyDomainFilter(allChats);
 
-            if (countBadge) {
-                countBadge.textContent = `${filtered.length} coincidencia${filtered.length === 1 ? '' : 's'}`;
-                countBadge.style.display = 'inline-block';
+        const scoredList = [];
+        domainPool.forEach(chat => {
+            const matchInfo = lastServerMatchesMap.get(chat.id);
+            if (matchInfo) {
+                chat._searchMatch = matchInfo;
+                scoredList.push({ chat, score: matchInfo.score });
             }
-        } else {
-            // Sin búsqueda activa: Pinned primero (por pin_rank de Antigravity) -> Fecha real descendente
-            filtered.sort((a, b) => {
+        });
+
+        scoredList.sort((a, b) => {
+            const pinA = Boolean(a.chat.pinned);
+            const pinB = Boolean(b.chat.pinned);
+            if (pinA !== pinB) return pinB ? 1 : -1;
+            if (pinA && pinB) {
+                return (a.chat.pin_rank ?? 9999) - (b.chat.pin_rank ?? 9999);
+            }
+            if (sortMode === 'relevance') {
+                if (b.score !== a.score) return b.score - a.score;
+            }
+            return (b.chat.mtime || 0) - (a.chat.mtime || 0);
+        });
+
+        const filtered = scoredList.map(item => item.chat);
+        if (countBadge) {
+            countBadge.textContent = `${filtered.length} coincidencia${filtered.length === 1 ? '' : 's'}`;
+            countBadge.style.display = 'inline-block';
+        }
+        updateCrossBanner(query);
+        renderChats(filtered, query);
+    }
+
+    function filterChats(query, forceEnter = false) {
+        const cleanQuery = (query || '').trim();
+        const scope = scopeSelect ? scopeSelect.value : 'all';
+
+        if (!cleanQuery) {
+            if (searchAbortCtrl) searchAbortCtrl.abort();
+            lastServerSearchKey = '';
+            lastServerMatchesMap = new Map();
+            allChats.forEach(c => { delete c._searchMatch; });
+            hideCrossBanner();
+
+            const filtered = applyDomainFilter(allChats).slice().sort((a, b) => {
                 const pinA = Boolean(a.pinned);
                 const pinB = Boolean(b.pinned);
                 if (pinA !== pinB) return pinB ? 1 : -1;
@@ -4011,22 +4038,67 @@ function initChats() {
                 }
                 return (b.mtime || 0) - (a.mtime || 0);
             });
-
             if (countBadge) {
                 countBadge.style.display = 'none';
             }
+            renderChats(filtered, '');
+            return;
         }
 
-        renderChats(filtered, query);
+        // Mínimo 3 letras al escribir (2 letras permitidas si el usuario presiona Enter explícitamente)
+        if (cleanQuery.length < 3 && !(forceEnter && cleanQuery.length >= 2)) {
+            if (countBadge) {
+                countBadge.textContent = cleanQuery.length === 2 ? 'Enter para buscar' : 'Mín. 3 letras';
+                countBadge.style.display = 'inline-block';
+            }
+            return;
+        }
+
+        const cacheKey = `${scope}::${cleanQuery}`;
+        if (cacheKey === lastServerSearchKey && lastServerMatchesMap.size >= 0) {
+            renderFilteredWithMatches(cleanQuery);
+            return;
+        }
+
+        if (searchAbortCtrl) {
+            searchAbortCtrl.abort();
+        }
+        searchAbortCtrl = new AbortController();
+
+        if (countBadge) {
+            countBadge.textContent = 'Buscando...';
+            countBadge.style.display = 'inline-block';
+        }
+
+        fetch(`/api/conversations/search?q=${encodeURIComponent(cleanQuery)}&scope=${encodeURIComponent(scope)}`, {
+            signal: searchAbortCtrl.signal
+        })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    showToast(data.error, 'error');
+                    return;
+                }
+                lastServerSearchKey = cacheKey;
+                const nextMap = new Map();
+                (data.results || []).forEach(r => nextMap.set(r.id, r));
+                lastServerMatchesMap = nextMap;
+                renderFilteredWithMatches(cleanQuery);
+            })
+            .catch(err => {
+                if (err && err.name === 'AbortError') return;
+                console.error('Error buscando chats:', err);
+                showToast('Error al buscar en chats', 'error');
+            });
     }
 
     function loadChats() {
         chatsLoaded = true;
         if (allChats.length === 0) {
-            container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 14px;">Cargando historial de chats (optimizado)...</div>';
+            container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 14px;">Cargando historial de chats (modo ligero)...</div>';
         }
 
-        fetch('/api/conversations')
+        fetch('/api/conversations?lite=1')
             .then(res => res.json())
             .then(data => {
                 if (data.error) {
@@ -4035,6 +4107,7 @@ function initChats() {
                 }
 
                 lastChatsFetchAt = Date.now();
+                lastServerSearchKey = '';
                 allChats = data.conversations || [];
                 const mainCount = allChats.filter(c => !c.is_subagent).length;
                 if (headerTitle) {
@@ -4042,7 +4115,7 @@ function initChats() {
                 }
                 renderFilterChips();
                 const currentQuery = searchInput ? searchInput.value.trim() : '';
-                filterChats(currentQuery);
+                filterChats(currentQuery, currentQuery.length === 2);
             })
             .catch(err => {
                 chatsLoaded = false;
@@ -4056,6 +4129,7 @@ function initChats() {
         if (!searchClearBtn || !searchInput) return;
         searchClearBtn.classList.toggle('hidden', !searchInput.value.trim());
     };
+    syncSearchClearBtn();
 
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -4065,10 +4139,28 @@ function initChats() {
                 loadChats();
                 return;
             }
-            filterChats(e.target.value.trim());
+            const val = e.target.value.trim();
+            if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+            if (!val) {
+                filterChats('');
+                return;
+            }
+            if (val.length < 3) {
+                filterChats(val, false);
+                return;
+            }
+            searchDebounceTimer = setTimeout(() => {
+                filterChats(val, false);
+            }, 220);
         });
         searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && searchInput.value) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+                chatsVisibleLimit = 40;
+                filterChats(searchInput.value.trim(), true);
+            } else if (e.key === 'Escape' && searchInput.value) {
+                if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
                 searchInput.value = '';
                 syncSearchClearBtn();
                 chatsVisibleLimit = 40;
@@ -4079,6 +4171,7 @@ function initChats() {
 
     if (searchClearBtn && searchInput) {
         searchClearBtn.addEventListener('click', () => {
+            if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
             searchInput.value = '';
             syncSearchClearBtn();
             chatsVisibleLimit = 40;
@@ -4090,8 +4183,9 @@ function initChats() {
     if (scopeSelect) {
         scopeSelect.addEventListener('change', () => {
             chatsVisibleLimit = 40;
+            lastServerSearchKey = '';
             const currentQuery = searchInput ? searchInput.value.trim() : '';
-            filterChats(currentQuery);
+            filterChats(currentQuery, currentQuery.length >= 2);
         });
     }
 
@@ -4099,7 +4193,7 @@ function initChats() {
         sortSelect.addEventListener('change', () => {
             chatsVisibleLimit = 40;
             const currentQuery = searchInput ? searchInput.value.trim() : '';
-            filterChats(currentQuery);
+            filterChats(currentQuery, currentQuery.length >= 2);
         });
     }
 
