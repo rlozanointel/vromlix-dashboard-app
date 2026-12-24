@@ -3738,7 +3738,7 @@ function initChats() {
 
             item.innerHTML = `
                 <div class="chat-info" style="flex: 1; min-width: 0;">
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <div class="chat-title-row" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                         <span class="chat-title" style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);">${highlightTerm(chat.title, query)}</span>
                     </div>
                     <div class="chat-badges-row">
@@ -3753,6 +3753,9 @@ function initChats() {
                 <div class="chat-actions-group">
                     <button type="button" class="chat-icon-btn chat-preview-btn" aria-label="Ver última respuesta">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                    <button type="button" class="chat-icon-btn chat-edit-title-btn has-floating-tip" data-tip="Renombrar chat manualmente" aria-label="Renombrar chat manualmente">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="14" height="14"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
                     </button>
                     <button type="button" class="chat-icon-btn chat-copy-title-btn" title="Copiar título" aria-label="Copiar título">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
@@ -3808,6 +3811,95 @@ function initChats() {
                     .catch(err => {
                         console.error('Error toggling archive:', err);
                         showToast('Error al archivar conversación', 'error');
+                    });
+                });
+            }
+
+            // Manual Inline Rename Button
+            const editTitleBtn = item.querySelector('.chat-edit-title-btn');
+            const titleRow = item.querySelector('.chat-title-row');
+            if (editTitleBtn && titleRow) {
+                const restoreTitleView = () => {
+                    titleRow.innerHTML = `<span class="chat-title" style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);">${highlightTerm(chat.title, query)}</span>`;
+                };
+
+                editTitleBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    hideChatHoverPopover();
+                    if (titleRow.querySelector('.chat-inline-rename-wrap')) {
+                        restoreTitleView();
+                        return;
+                    }
+
+                    titleRow.innerHTML = `
+                        <div class="chat-inline-rename-wrap">
+                            <input type="text" class="chat-inline-rename-input" maxlength="120" aria-label="Nuevo título del chat" />
+                            <button type="button" class="chat-inline-rename-btn save" title="Guardar (Enter)" aria-label="Guardar título">✓</button>
+                            <button type="button" class="chat-inline-rename-btn cancel" title="Cancelar (Esc)" aria-label="Cancelar edición">✕</button>
+                        </div>
+                    `;
+
+                    const inputEl = titleRow.querySelector('.chat-inline-rename-input');
+                    const saveBtn = titleRow.querySelector('.chat-inline-rename-btn.save');
+                    const cancelBtn = titleRow.querySelector('.chat-inline-rename-btn.cancel');
+                    inputEl.value = chat.title;
+                    inputEl.focus();
+                    inputEl.select();
+
+                    const commitRename = () => {
+                        const proposed = inputEl.value.replace(/\s+/g, ' ').trim();
+                        if (!proposed) {
+                            showToast('El título no puede estar vacío', 'error');
+                            inputEl.focus();
+                            return;
+                        }
+                        if (proposed === chat.title) {
+                            restoreTitleView();
+                            return;
+                        }
+                        inputEl.disabled = true;
+                        saveBtn.disabled = true;
+                        cancelBtn.disabled = true;
+
+                        fetch('/api/conversations/rename-single', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ id: chat.id, title: proposed })
+                        })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (!data.success) {
+                                showToast(data.error || 'No se pudo renombrar el chat', 'error');
+                                inputEl.disabled = false;
+                                saveBtn.disabled = false;
+                                cancelBtn.disabled = false;
+                                inputEl.focus();
+                                return;
+                            }
+                            chat.title = data.title;
+                            restoreTitleView();
+                            showToast('✏️ Título actualizado', 'success');
+                        })
+                        .catch(err => {
+                            console.error('Error renombrando chat manualmente:', err);
+                            showToast('Error de conexión al renombrar', 'error');
+                            inputEl.disabled = false;
+                            saveBtn.disabled = false;
+                            cancelBtn.disabled = false;
+                        });
+                    };
+
+                    saveBtn.addEventListener('click', (ev) => { ev.stopPropagation(); commitRename(); });
+                    cancelBtn.addEventListener('click', (ev) => { ev.stopPropagation(); restoreTitleView(); });
+                    inputEl.addEventListener('click', (ev) => ev.stopPropagation());
+                    inputEl.addEventListener('keydown', (ev) => {
+                        if (ev.key === 'Enter') {
+                            ev.preventDefault();
+                            commitRename();
+                        } else if (ev.key === 'Escape') {
+                            ev.preventDefault();
+                            restoreTitleView();
+                        }
                     });
                 });
             }

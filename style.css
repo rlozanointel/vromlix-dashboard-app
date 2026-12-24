@@ -10067,6 +10067,97 @@ summary {
     color: var(--text-secondary);
 }
 
+.chat-edit-title-btn {
+    opacity: 0.62;
+}
+
+.chat-item:hover .chat-edit-title-btn,
+.chat-edit-title-btn:hover,
+.chat-edit-title-btn:focus-visible {
+    opacity: 1;
+}
+
+.has-floating-tip {
+    position: relative;
+}
+
+.has-floating-tip::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 7px);
+    right: 0;
+    background: #0d1117;
+    color: #e6edf3;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(3px);
+    pointer-events: none;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    z-index: 40;
+}
+
+.has-floating-tip:hover::after,
+.has-floating-tip:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chat-inline-rename-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 560px;
+}
+
+.chat-inline-rename-input {
+    flex: 1;
+    min-width: 0;
+    background: rgba(13, 17, 23, 0.75);
+    color: var(--text-primary);
+    border: 1px solid var(--accent-primary);
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    outline: none;
+}
+
+.chat-inline-rename-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    font-size: 0.78rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: all 0.14s ease;
+}
+
+.chat-inline-rename-btn.save:hover:not(:disabled) {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #10b981;
+    color: #34d399;
+}
+
+.chat-inline-rename-btn.cancel:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: #ef4444;
+    color: #f87171;
+}
+
 .chat-badge-subagent {
     background: rgba(139, 92, 246, 0.14);
     color: #a78bfa;
