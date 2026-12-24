@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initAgentOpsView() {
     loadAgentActions();
+    initFirefoxVpnControl();
 
     const triggerBtn = document.getElementById('agent-trigger-scan-btn');
     if (triggerBtn) {
@@ -367,6 +368,132 @@ function escapeHtml(str) {
 }
 
 window.loadAgentActions = loadAgentActions;
+
+function initFirefoxVpnControl() {
+    const form = document.getElementById('ff-vpn-form');
+    const listEl = document.getElementById('ff-vpn-domains-list');
+    if (!form || !listEl) return;
+
+    loadFirefoxVpnSites();
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('ff-vpn-url-input');
+        const btn = document.getElementById('ff-vpn-add-btn');
+        const rawUrl = (input?.value || '').trim();
+        if (!rawUrl) return;
+
+        if (btn) btn.disabled = true;
+        try {
+            const res = await fetch('/api/firefox-vpn/sites', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'add', url: rawUrl })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'No se pudo agregar el sitio');
+            }
+            if (input) input.value = '';
+            renderFirefoxVpnState(data);
+            showFirefoxVpnReminder(data.domain, data.already_present ? 'already' : 'added');
+        } catch (err) {
+            showFirefoxVpnReminder(err.message, 'error');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    });
+
+    listEl.addEventListener('click', async (e) => {
+        const removeBtn = e.target.closest('[data-ff-vpn-remove]');
+        if (!removeBtn) return;
+        const domain = removeBtn.getAttribute('data-ff-vpn-remove');
+        if (!domain) return;
+
+        removeBtn.disabled = true;
+        try {
+            const res = await fetch('/api/firefox-vpn/sites', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'remove', domain })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'No se pudo quitar el sitio');
+            }
+            renderFirefoxVpnState(data);
+            showFirefoxVpnReminder(domain, 'removed');
+        } catch (err) {
+            showFirefoxVpnReminder(err.message, 'error');
+            removeBtn.disabled = false;
+        }
+    });
+}
+
+async function loadFirefoxVpnSites() {
+    try {
+        const res = await fetch('/api/firefox-vpn/sites');
+        const data = await res.json();
+        if (res.ok && data.success) {
+            renderFirefoxVpnState(data);
+        }
+    } catch (err) {
+        console.error('Error cargando sitios VPN Firefox:', err);
+    }
+}
+
+function renderFirefoxVpnState(data) {
+    const domains = Array.isArray(data.domains) ? data.domains : [];
+    const pill = document.getElementById('ff-vpn-count-pill');
+    const listEl = document.getElementById('ff-vpn-domains-list');
+
+    if (pill) {
+        pill.textContent = domains.length === 1 ? '1 sitio' : `${domains.length} sitios`;
+    }
+    if (!listEl) return;
+
+    if (domains.length === 0) {
+        listEl.innerHTML = '<span class="ff-vpn-empty">Sin dominios agregados aún.</span>';
+        return;
+    }
+
+    listEl.innerHTML = domains.map(dom => `
+        <span class="ff-vpn-chip">
+            <span>${escapeHtml(dom)}</span>
+            <button type="button" class="ff-vpn-chip-del" data-ff-vpn-remove="${escapeHtml(dom)}" aria-label="Quitar ${escapeHtml(dom)}" title="Quitar ${escapeHtml(dom)}">×</button>
+        </span>
+    `).join('');
+}
+
+function showFirefoxVpnReminder(target, kind) {
+    const box = document.getElementById('ff-vpn-reminder');
+    if (!box) return;
+
+    if (kind === 'error') {
+        box.className = 'ff-vpn-reminder is-error';
+        box.textContent = `⚠️ ${target}`;
+        box.hidden = false;
+        return;
+    }
+
+    const header = kind === 'removed'
+        ? `🗑️ Quitaste <strong>${escapeHtml(target)}</strong>.`
+        : kind === 'already'
+            ? `ℹ️ <strong>${escapeHtml(target)}</strong> ya estaba en la lista (regla sincronizada en <code>user.js</code>).`
+            : `✅ Agregado <strong>${escapeHtml(target)}</strong>.`;
+
+    box.className = 'ff-vpn-reminder';
+    box.innerHTML = `
+        <div>${header} Para aplicarlo:</div>
+        <ol class="ff-vpn-steps">
+            <li><strong>Reinicia Firefox</strong> (lee la nueva lista al abrir).</li>
+            <li>Arriba a la derecha en Firefox, abre <strong><code>&gt;&gt;</code></strong> (o el ícono <strong>VPN</strong>) → verifica <strong>United States</strong> → activa <strong>Turn on VPN</strong>.</li>
+            <li>Comprueba en <strong>ipinfo</strong> (<code>MX</code>) y en <strong>${escapeHtml(target)}</strong> (EE.UU.).</li>
+        </ol>
+    `;
+    box.hidden = false;
+}
+
 // Actualizar alertas del agente en segundo plano cada 30 segundos solo cuando la pestaña está visible
 setInterval(() => {
     if (!document.hidden) loadAgentActions();

@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261117_2145">
+    <link rel="stylesheet" href="style.css?v=20261224_1400">
 </head>
 <body>
     <div class="dashboard-container">
@@ -2806,6 +2806,29 @@
                             <!-- Inyectado por agent_ops_view.js -->
                         </div>
                     </details>
+
+                    <!-- VPN FIREFOX POR SITIO (MINIMALISTA) -->
+                    <details id="ff-vpn-details" class="ff-vpn-details">
+                        <summary class="ff-vpn-summary">
+                            <span>🛡️ VPN Firefox · Sitios incluidos (EE.UU.)</span>
+                            <span id="ff-vpn-count-pill" class="ff-vpn-count-pill">—</span>
+                        </summary>
+                        <div class="ff-vpn-body">
+                            <div class="ff-vpn-topbar">
+                                <span class="ff-vpn-hint">Solo estos dominios pasan por EE.UU. El resto navega directo.</span>
+                                <div class="ff-vpn-check-links">
+                                    <a href="https://ipleak.net" target="_blank" rel="noopener noreferrer" class="ff-vpn-link-pill" title="Ver país, DNS e IP completa de Firefox">🌐 ipleak</a>
+                                    <a href="https://ipinfo.io/json" target="_blank" rel="noopener noreferrer" class="ff-vpn-link-pill" title="Ver IP, ciudad y país en JSON">📋 ipinfo</a>
+                                </div>
+                            </div>
+                            <form id="ff-vpn-form" class="ff-vpn-form">
+                                <input type="text" id="ff-vpn-url-input" class="ff-vpn-input" placeholder="Pega enlace o dominio (ej. https://gemini.google.com/...)" aria-label="Enlace o dominio para usar con VPN de Estados Unidos" autocomplete="off">
+                                <button type="submit" id="ff-vpn-add-btn" class="ff-vpn-btn">Agregar</button>
+                            </form>
+                            <div id="ff-vpn-domains-list" class="ff-vpn-domains-list"></div>
+                            <div id="ff-vpn-reminder" class="ff-vpn-reminder" aria-live="polite" hidden></div>
+                        </div>
+                    </details>
                 </div>
             </div>
         </div>
@@ -3198,7 +3221,7 @@
     <script src="initial_data.js"></script>
     <script src="auth_gate.js"></script>
     <script src="app.js?v=20261117_2145"></script>
-    <script src="agent_ops_view.js?v=20261117_1940"></script>
+    <script src="agent_ops_view.js?v=20261224_1400"></script>
     <script src="youtube_view.js?v=20261121_0925"></script>
     <script src="mormon_view.js?v=20261117_1830"></script>
     <script src="conferencia_data.js?v=20261024_1400"></script>

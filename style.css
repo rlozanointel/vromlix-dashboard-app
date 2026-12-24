@@ -11499,3 +11499,179 @@ summary {
         align-items: flex-start;
     }
 }
+
+/* =============================================================
+   VPN FIREFOX POR SITIO (BLOQUE MINIMALISTA EN AGENTE)
+   ============================================================= */
+.ff-vpn-details {
+    margin-top: 16px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+}
+
+.ff-vpn-summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 0;
+    list-style: none;
+}
+
+.ff-vpn-summary::-webkit-details-marker {
+    display: none;
+}
+
+.ff-vpn-count-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+.ff-vpn-body {
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ff-vpn-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ff-vpn-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.ff-vpn-check-links {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.ff-vpn-link-pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ff-vpn-link-pill:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+.ff-vpn-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ff-vpn-input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 11px;
+    font-size: 0.84rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--bg-page);
+    color: var(--text-primary);
+}
+
+.ff-vpn-btn {
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-primary);
+    background: rgba(0, 240, 255, 0.12);
+    color: var(--text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ff-vpn-btn:hover {
+    background: rgba(0, 240, 255, 0.22);
+}
+
+.ff-vpn-domains-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.ff-vpn-empty {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.ff-vpn-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+}
+
+.ff-vpn-chip-del {
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.ff-vpn-chip-del:hover {
+    color: #ef4444;
+}
+
+.ff-vpn-reminder {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.08);
+    color: var(--text-primary);
+}
+
+.ff-vpn-reminder.is-error {
+    border-color: rgba(239, 68, 68, 0.4);
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.ff-vpn-steps {
+    margin: 5px 0 0 18px;
+    padding: 0;
+}
+
+.ff-vpn-steps li {
+    margin-bottom: 2px;
+}
