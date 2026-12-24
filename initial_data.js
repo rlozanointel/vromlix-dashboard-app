@@ -682,6 +682,27 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt7526136"
     },
     {
+      "Official Title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+      "Spanish Title": "Las nuevas desventuras de Cliff Booth",
+      "Genres": "Thriller, Comedy, Drama",
+      "Release Year": "2026",
+      "Release Date": "2026-11-24",
+      "IMDb Rating": 7.7,
+      "Vromlix Score": 74,
+      "Plot Summary": "Eight years after the events of Once Upon a Time in... Hollywood, Cliff Booth returns to a changing Los Angeles. Now working as a fixer in the shadows of the Hollywood studio system, Cliff finds himself entangled in a dangerous web of secrets, crimes and betrayals that will test everything he knows about loyalty and survival.",
+      "IMDb Link": "https://www.imdb.com/title/tt36408401/",
+      "Future Release Info": null,
+      "Notas De Seguimiento": null,
+      "Media Category": "Movie",
+      "Watch Status": "Unstarted",
+      "Completion Date": null,
+      "Country": "US",
+      "Directors": "David Fincher",
+      "Actors": "Brad Pitt, Elizabeth Debicki, Scott Caan, Yahya Abdul-Mateen II, Carla Gugino",
+      "Original Language": "en",
+      "imdb_id": "tt36408401"
+    },
+    {
       "Official Title": "Artificial",
       "Spanish Title": "Artificial",
       "Genres": "Drama, Comedy",
@@ -12430,5 +12451,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-23 15:59:48"
+  "last_updated": "2026-12-23 21:36:23"
 };
