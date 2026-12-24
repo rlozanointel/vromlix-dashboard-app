@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vromlix-dashboard-v47';
+const CACHE_NAME = 'vromlix-dashboard-v48';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,7 +12,9 @@ const ASSETS_TO_CACHE = [
   './church_classes_view.js',
   './pitch_view.js',
   './whatsapp_view.js',
-  './agent_ops_view.js'
+  './agent_ops_view.js',
+  './metro_map.js',
+  './assets/metro/mapa_mi_2025_red.webp'
 ];
 
 self.addEventListener('install', (event) => {

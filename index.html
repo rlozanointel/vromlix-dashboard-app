@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261224_1400">
+    <link rel="stylesheet" href="style.css?v=20261224_1715">
 </head>
 <body>
     <div class="dashboard-container">
@@ -63,6 +63,7 @@
                     </span>
                     <span id="sync-status-indicator" class="sync-indicator" title="Estado de sincronización">🟢 Sync</span>
                     <a href="/vromlix-dashboard.apk" download="vromlix-dashboard.apk" id="apk-download-btn" class="apk-download-badge" title="Descargar APK para Android">📱 APK</a>
+                    <button type="button" class="metro-header-btn" id="btn-open-metro-map" title="Mapa Metro y Movilidad Integrada CDMX (Alt+M)">🚇 Metro CDMX</button>
                     <button class="btn-lock-terminal" id="btn-lock-terminal" title="Bloquear Terminal" onclick="window.vromlixLockTerminal()">🔒</button>
                 </div>
             </div>
@@ -3217,6 +3218,63 @@
         </div>
     </div>
 
+    <!-- DIALOG: VISOR INTERACTIVO METRO & MOVILIDAD INTEGRADA CDMX (ALT+M) -->
+    <dialog id="metro-map-dialog" class="metro-dialog" aria-labelledby="metro-dialog-title">
+        <div class="metro-dialog-shell">
+            <div class="metro-toolbar">
+                <div class="metro-title-wrap">
+                    <span class="metro-badge-icon">🚇</span>
+                    <div>
+                        <h2 id="metro-dialog-title">Movilidad Integrada CDMX</h2>
+                        <span class="metro-subtitle">Metro · Metrobús · Cablebús L1–L3 · Trolebús · Tren Ligero · Suburbano · El Insurgente</span>
+                    </div>
+                </div>
+                <div class="metro-search-wrap">
+                    <input type="search" id="metro-station-search" class="metro-search-input" list="metro-stations-datalist" placeholder="Buscar estación (ej: Balderas, Pantitlán, Zapata)..." autocomplete="off">
+                    <datalist id="metro-stations-datalist"></datalist>
+                    <button type="button" id="btn-metro-clear-search" class="metro-tool-btn" title="Limpiar búsqueda y ajustar">⟲</button>
+                </div>
+                <div class="metro-controls">
+                    <button type="button" id="btn-metro-zoom-out" class="metro-tool-btn" title="Alejar">−</button>
+                    <span id="metro-zoom-badge" class="metro-zoom-badge">100%</span>
+                    <button type="button" id="btn-metro-zoom-in" class="metro-tool-btn" title="Acercar">+</button>
+                    <button type="button" id="btn-metro-fit" class="metro-tool-btn" title="Ver mapa completo">Ajustar</button>
+                    <button type="button" id="btn-metro-toggle-mode" class="metro-tool-btn metro-mode-btn" title="Alternar entre solo red y mapa completo con horarios">📋 Ver con Horarios</button>
+                    <button type="button" id="btn-close-metro-map" class="metro-close-btn" title="Cerrar (Esc)">✕ Cerrar</button>
+                </div>
+            </div>
+
+            <div class="metro-quick-jumps">
+                <span class="metro-jump-label">Transbordos clave:</span>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Pantitlán">Pantitlán</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Tacubaya">Tacubaya</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Hidalgo">Hidalgo</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Balderas">Balderas</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Centro Médico">Centro Médico</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Chabacano">Chabacano</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Indios Verdes">Indios Verdes</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Atlalilco">Atlalilco</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Santa Marta">Santa Marta</button>
+                <button type="button" class="metro-jump-pill" data-metro-jump="Santa Fe (El Insurgente)">El Insurgente</button>
+            </div>
+
+            <div id="metro-viewport" class="metro-viewport">
+                <div id="metro-stage" class="metro-stage">
+                    <img id="metro-map-img" alt="Mapa Oficial de Movilidad Integrada y Metro CDMX 2025" draggable="false">
+                    <div id="metro-station-pin" class="metro-station-pin hidden" aria-live="polite">
+                        <div class="metro-pin-ring"></div>
+                        <div class="metro-pin-dot"></div>
+                        <div id="metro-station-pin-label" class="metro-pin-label"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="metro-footer-bar">
+                <span>🖱️ Rueda del ratón: Zoom al cursor · Clic y arrastrar: Mover · Doble clic: Acercar · <strong>Alt + M</strong>: Abrir/Cerrar rápido</span>
+            </div>
+        </div>
+    </dialog>
+
     <div id="toast-container" class="toast-container"></div>
 
     <script src="initial_data.js"></script>
@@ -3230,6 +3288,7 @@
     <script src="church_classes_view.js?v=20261117_2145"></script>
     <script src="pitch_view.js"></script>
     <script src="whatsapp_view.js?v=20261117_1940"></script>
+    <script src="metro_map.js?v=20261224_1715"></script>
     <script>
         if ('serviceWorker' in navigator) {
             const hadSwController = Boolean(navigator.serviceWorker.controller);

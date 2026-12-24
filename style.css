@@ -5412,6 +5412,28 @@ summary {
     transform: translateY(-1px);
 }
 
+.metro-header-btn {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(249, 115, 22, 0.14);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.42);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+}
+
+.metro-header-btn:hover {
+    background: rgba(249, 115, 22, 0.28);
+    box-shadow: 0 0 12px rgba(249, 115, 22, 0.38);
+    transform: translateY(-1px);
+}
+
 .tiempo-dot-indicator {
     width: 8px;
     height: 8px;
@@ -11801,4 +11823,288 @@ summary {
 
 .ff-vpn-steps li {
     margin-bottom: 2px;
+}
+
+
+/* ==========================================
+   VISOR INTERACTIVO METRO & MOVILIDAD CDMX
+   ========================================== */
+.metro-dialog {
+    margin: auto;
+    width: min(96vw, 1380px);
+    height: min(92vh, 920px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    background: #0b0f19;
+    color: #f8fafc;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+}
+
+.metro-dialog::backdrop {
+    background: rgba(5, 8, 15, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+.metro-dialog-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.metro-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: #111827;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.metro-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.metro-badge-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.metro-title-wrap h2 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.metro-subtitle {
+    display: block;
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.metro-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 260px;
+    max-width: 380px;
+}
+
+.metro-search-input {
+    width: 100%;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #0b0f19;
+    color: #f8fafc;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.metro-search-input:focus {
+    border-color: #fb923c;
+    box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.2);
+}
+
+.metro-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.metro-tool-btn {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e2e8f0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.metro-tool-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.metro-zoom-badge {
+    min-width: 48px;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #00f0ff;
+    font-variant-numeric: tabular-nums;
+}
+
+.metro-close-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.metro-close-btn:hover {
+    background: rgba(239, 68, 68, 0.28);
+    color: #ffffff;
+}
+
+.metro-quick-jumps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    background: #0d1322;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.metro-jump-label {
+    font-size: 0.73rem;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.metro-jump-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-size: 0.74rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.metro-jump-pill:hover {
+    border-color: #fb923c;
+    color: #fb923c;
+    background: rgba(251, 146, 60, 0.12);
+}
+
+.metro-viewport {
+    position: relative;
+    flex: 1 1 auto;
+    overflow: hidden;
+    background: #141a29;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.metro-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.metro-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.metro-stage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    pointer-events: none;
+}
+
+.metro-station-pin {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.metro-station-pin.hidden {
+    display: none;
+}
+
+.metro-pin-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff4d00;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 16px rgba(255, 77, 0, 0.9);
+    transform: translate(-50%, -50%);
+}
+
+.metro-pin-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid #00f0ff;
+    transform: translate(-50%, -50%);
+    animation: metroPinPulse 1.5s infinite ease-out;
+}
+
+@keyframes metroPinPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.6);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.7);
+        opacity: 0;
+    }
+}
+
+.metro-pin-label {
+    position: absolute;
+    left: 16px;
+    top: -12px;
+    transform: translateY(-100%);
+    background: rgba(11, 15, 25, 0.95);
+    border: 1px solid #00f0ff;
+    border-radius: 8px;
+    padding: 5px 10px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.metro-pin-label strong {
+    display: block;
+    font-size: 0.85rem;
+    color: #ffffff;
+}
+
+.metro-pin-label span {
+    display: block;
+    font-size: 0.72rem;
+    color: #00f0ff;
+}
+
+.metro-footer-bar {
+    padding: 6px 16px;
+    background: #0d1322;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.73rem;
+    color: #94a3b8;
+    text-align: center;
 }
