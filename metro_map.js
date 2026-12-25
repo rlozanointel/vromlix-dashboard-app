@@ -1,26 +1,28 @@
 /**
  * Visor Interactivo de Movilidad Integrada & Metro CDMX (Vromlix OS)
- * Pan & Zoom al cursor + Pellizco táctil + Buscador compacto y preciso
+ * Lienzo optimizado para GPU móvil + Pellizco táctil + Buscador compacto + Calculador de rutas $5
  */
 (function () {
     'use strict';
 
+    // Tamaño base CSS optimizado (900px) para evitar cortes de textura en Android,
+    // manteniendo las imágenes de alta resolución (2440px / 2551px) al hacer zoom.
     const ASSETS = {
         red: {
             src: './assets/metro/mapa_mi_2025_red.webp',
-            width: 2440,
-            height: 2440,
-            label: 'Solo Red (2440×2440)'
+            width: 900,
+            height: 900,
+            label: 'Solo Red'
         },
         completo: {
             src: './assets/metro/mapa_mi_2025_completo.jpg',
-            width: 2551,
-            height: 3402,
+            width: 900,
+            height: 1200,
             label: 'Poster Completo + Horarios'
         }
     };
 
-    // Coordenadas (x%, y%) calibradas y verificadas sobre mapa_mi_2025_red.webp
+    // Coordenadas (x%, y%) calibradas sobre mapa_mi_2025_red.webp
     const STATIONS = [
         // Línea 1
         { name: 'Observatorio', lines: 'Línea 1 · L12 (en obra) · El Insurgente', x: 13.5, y: 56.2 },
@@ -222,10 +224,14 @@
         { name: 'Aeropuerto Int. Benito Juárez (AICM)', lines: 'MB4 · Terminal Aérea L5', x: 69.1, y: 37.6 }
     ];
 
+    const STATION_MAP = Object.create(null);
+    for (const st of STATIONS) STATION_MAP[st.name] = st;
+
     let dialog = null;
     let viewport = null;
     let stage = null;
     let img = null;
+    let routeSvg = null;
     let pinEl = null;
     let pinLabelEl = null;
     let zoomBadge = null;
@@ -233,14 +239,31 @@
     let searchResults = null;
     let modeBtn = null;
 
+    // Elementos del calculador de rutas
+    let routeToggleBtn = null;
+    let routePanel = null;
+    let originInput = null;
+    let destInput = null;
+    let originResults = null;
+    let destResults = null;
+    let routeSummary = null;
+    let routeTabs = null;
+    let routeSteps = null;
+    let routeNote = null;
+
     let currentMode = 'red';
     let scale = 1;
-    let minScale = 0.2;
-    let maxScale = 6;
+    let minScale = 0.4;
+    let maxScale = 8;
     let tx = 0;
     let ty = 0;
     let activePin = null;
     let pendingFocusStation = null;
+
+    let activeRoutes = [];
+    let selectedRouteIdx = 0;
+    let activeOrigin = '';
+    let activeDest = '';
 
     const activePointers = new Map();
     let prevPinchDist = 0;
@@ -263,10 +286,11 @@
 
     function applyTransform(animate) {
         if (!stage) return;
-        stage.style.transition = animate ? 'transform 0.30s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
-        stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+        stage.style.transition = animate ? 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
         if (zoomBadge) {
-            zoomBadge.textContent = `${Math.round(scale * 100)}%`;
+            const pct = Math.round((scale / (minScale || 1)) * 100);
+            zoomBadge.textContent = `${pct}%`;
         }
         updatePinScreenPosition();
     }
@@ -281,7 +305,7 @@
         const py = (activePin.y / 100) * asset.height;
         pinEl.style.left = `${px}px`;
         pinEl.style.top = `${py}px`;
-        pinEl.style.transform = `scale(${Math.max(0.45, Math.min(1.6, 1 / scale))})`;
+        pinEl.style.transform = `scale(${Math.max(0.28, Math.min(1.3, 0.85 / scale))})`;
         pinEl.classList.remove('hidden');
     }
 
@@ -296,14 +320,14 @@
         if (sw <= vw) {
             tx = (vw - sw) / 2;
         } else {
-            const margin = Math.min(140, vw * 0.25);
+            const margin = Math.min(120, vw * 0.22);
             tx = Math.min(margin, Math.max(vw - sw - margin, tx));
         }
 
         if (sh <= vh) {
             ty = (vh - sh) / 2;
         } else {
-            const margin = Math.min(140, vh * 0.25);
+            const margin = Math.min(120, vh * 0.22);
             ty = Math.min(margin, Math.max(vh - sh - margin, ty));
         }
     }
@@ -312,8 +336,8 @@
         if (!viewport) return;
         const asset = ASSETS[currentMode];
         const vw = viewport.clientWidth || window.innerWidth || 900;
-        const vh = viewport.clientHeight || window.innerHeight * 0.75 || 600;
-        minScale = Math.min((vw - 16) / asset.width, (vh - 16) / asset.height);
+        const vh = viewport.clientHeight || window.innerHeight * 0.72 || 600;
+        minScale = Math.min((vw - 12) / asset.width, (vh - 12) / asset.height);
         scale = minScale;
         tx = (vw - asset.width * scale) / 2;
         ty = (vh - asset.height * scale) / 2;
@@ -327,7 +351,7 @@
         const cy = clientY !== undefined ? clientY - rect.top : rect.height / 2;
 
         const prevScale = scale;
-        const nextScale = Math.min(maxScale, Math.max(minScale * 0.85, scale * factor));
+        const nextScale = Math.min(maxScale, Math.max(minScale * 0.95, scale * factor));
         if (Math.abs(nextScale - prevScale) < 0.0001) return;
 
         const imgX = (cx - tx) / prevScale;
@@ -342,7 +366,7 @@
 
     function focusStation(station) {
         if (!station || !viewport) return;
-        hideSearchResults();
+        hideAllDropdowns();
         if (currentMode !== 'red') {
             pendingFocusStation = station;
             setMode('red', false);
@@ -354,9 +378,9 @@
         }
         const asset = ASSETS.red;
         const vw = viewport.clientWidth || window.innerWidth || 900;
-        const vh = viewport.clientHeight || window.innerHeight * 0.75 || 600;
-        minScale = Math.min((vw - 16) / asset.width, (vh - 16) / asset.height);
-        const targetScale = Math.max(scale, Math.min(2.6, Math.max(1.25, minScale * 3.1)));
+        const vh = viewport.clientHeight || window.innerHeight * 0.72 || 600;
+        minScale = Math.min((vw - 12) / asset.width, (vh - 12) / asset.height);
+        const targetScale = Math.max(scale, Math.min(4.2, Math.max(2.6, minScale * 3.2)));
         scale = targetScale;
 
         const px = (station.x / 100) * asset.width;
@@ -367,22 +391,22 @@
         applyTransform(true);
     }
 
-    function findStation(query) {
+    function findStation(query, list = STATIONS) {
         const q = normalizeText(query);
         if (!q) return null;
         return (
-            STATIONS.find(s => normalizeText(s.name) === q) ||
-            STATIONS.find(s => normalizeText(s.name).startsWith(q)) ||
-            STATIONS.find(s => normalizeText(s.name).includes(q))
+            list.find(s => normalizeText(s.name) === q) ||
+            list.find(s => normalizeText(s.name).startsWith(q)) ||
+            list.find(s => normalizeText(s.name).includes(q))
         );
     }
 
-    function getMatchingStations(query) {
+    function getMatchingStations(query, list = STATIONS) {
         const q = normalizeText(query);
         if (!q) return [];
         const starts = [];
         const contains = [];
-        for (const s of STATIONS) {
+        for (const s of list) {
             const n = normalizeText(s.name);
             if (n.startsWith(q)) starts.push(s);
             else if (n.includes(q)) contains.push(s);
@@ -390,34 +414,221 @@
         return starts.concat(contains).slice(0, 6);
     }
 
-    function hideSearchResults() {
-        if (searchResults) {
-            searchResults.classList.add('hidden');
-            searchResults.innerHTML = '';
+    function hideDropdown(box) {
+        if (box) {
+            box.classList.add('hidden');
+            box.innerHTML = '';
         }
     }
 
-    function renderSearchResults(query) {
-        if (!searchResults) return;
-        const matches = getMatchingStations(query);
+    function hideAllDropdowns() {
+        hideDropdown(searchResults);
+        hideDropdown(originResults);
+        hideDropdown(destResults);
+    }
+
+    function renderDropdown(box, inputEl, query, stationList, onPick) {
+        if (!box) return;
+        const matches = getMatchingStations(query, stationList);
         if (!matches.length) {
-            hideSearchResults();
+            hideDropdown(box);
             return;
         }
-        searchResults.innerHTML = matches
+        box.innerHTML = matches
             .map((s, idx) => `<button type="button" class="metro-search-option" role="option" data-idx="${idx}"><strong>${s.name}</strong><span>${s.lines}</span></button>`)
             .join('');
-        searchResults.querySelectorAll('.metro-search-option').forEach((btn, idx) => {
+        box.querySelectorAll('.metro-search-option').forEach((btn, idx) => {
             btn.addEventListener('click', () => {
                 const chosen = matches[idx];
-                if (searchInput) {
-                    searchInput.value = chosen.name;
-                    searchInput.blur();
+                if (inputEl) {
+                    inputEl.value = chosen.name;
+                    inputEl.blur();
                 }
-                focusStation(chosen);
+                hideDropdown(box);
+                onPick(chosen);
             });
         });
-        searchResults.classList.remove('hidden');
+        box.classList.remove('hidden');
+    }
+
+    // --- CALCULADOR DE RUTAS ($5 UN SOLO ACCESO) ---
+    function getExternalNote(destName) {
+        const st = STATION_MAP[destName];
+        if (!st) return '';
+        const parts = st.lines.split('·').map(p => p.trim()).filter(p => !p.startsWith('Línea '));
+        return parts.length ? `Conexión externa en ${destName} (otro pasaje): ${parts.join(' · ')}` : '';
+    }
+
+    function drawRouteOnMap(route) {
+        if (!routeSvg) return;
+        if (!route || currentMode !== 'red') {
+            routeSvg.classList.add('hidden');
+            routeSvg.innerHTML = '';
+            return;
+        }
+
+        const svgParts = [];
+        const allPoints = [];
+
+        for (const leg of route.legs) {
+            const pts = leg.stations
+                .map(name => STATION_MAP[name])
+                .filter(Boolean);
+            if (pts.length < 2) continue;
+            pts.forEach(p => allPoints.push(p));
+            const polyStr = pts.map(p => `${p.x},${p.y}`).join(' ');
+            // Halo blanco debajo + línea de color brillante encima
+            svgParts.push(`<polyline points="${polyStr}" fill="none" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>`);
+            svgParts.push(`<polyline points="${polyStr}" fill="none" stroke="${leg.color}" stroke-width="0.78" stroke-linecap="round" stroke-linejoin="round"/>`);
+        }
+
+        // Puntos de inicio, transbordo y destino
+        const firstLeg = route.legs[0];
+        const lastLeg = route.legs[route.legs.length - 1];
+        const startPt = STATION_MAP[firstLeg.from];
+        const endPt = STATION_MAP[lastLeg.to];
+
+        for (let i = 1; i < route.legs.length; i++) {
+            const tr = route.legs[i].transferBefore;
+            const trPt = tr ? STATION_MAP[tr.station] : null;
+            if (trPt) {
+                svgParts.push(`<circle cx="${trPt.x}" cy="${trPt.y}" r="1.15" fill="#fbbf24" stroke="#0b0f19" stroke-width="0.45"/>`);
+            }
+        }
+        if (startPt) {
+            svgParts.push(`<circle cx="${startPt.x}" cy="${startPt.y}" r="1.35" fill="#22c55e" stroke="#ffffff" stroke-width="0.45"/>`);
+        }
+        if (endPt) {
+            svgParts.push(`<circle cx="${endPt.x}" cy="${endPt.y}" r="1.45" fill="#ef4444" stroke="#ffffff" stroke-width="0.45"/>`);
+        }
+
+        routeSvg.innerHTML = svgParts.join('');
+        routeSvg.classList.remove('hidden');
+
+        // Encuadrar el mapa automáticamente alrededor de toda la ruta
+        if (allPoints.length && viewport) {
+            const minX = Math.min(...allPoints.map(p => p.x));
+            const maxX = Math.max(...allPoints.map(p => p.x));
+            const minY = Math.min(...allPoints.map(p => p.y));
+            const maxY = Math.max(...allPoints.map(p => p.y));
+            const asset = ASSETS.red;
+            const vw = viewport.clientWidth || 900;
+            const vh = viewport.clientHeight || 600;
+            const pad = 8; // % extra de margen
+            const boxW = Math.max(18, (maxX - minX) + pad * 2) * asset.width / 100;
+            const boxH = Math.max(18, (maxY - minY) + pad * 2) * asset.height / 100;
+            minScale = Math.min((vw - 12) / asset.width, (vh - 12) / asset.height);
+            scale = Math.max(minScale, Math.min(3.4, Math.min(vw / boxW, vh / boxH)));
+            const cx = ((minX + maxX) / 2) * asset.width / 100;
+            const cy = ((minY + maxY) / 2) * asset.height / 100;
+            tx = vw / 2 - cx * scale;
+            ty = vh / 2 - cy * scale;
+            clampTranslation();
+            applyTransform(true);
+        }
+    }
+
+    function renderSelectedRoute() {
+        const route = activeRoutes[selectedRouteIdx];
+        if (!route || !routeSummary || !routeTabs || !routeSteps) return;
+
+        routeTabs.innerHTML = activeRoutes.map((r, i) => `
+            <button type="button" class="metro-route-tab ${i === selectedRouteIdx ? 'active' : ''}" data-ridx="${i}">
+                ${r.tag} · ~${r.totalMinutes} min · ${r.transfersCount} transb.
+            </button>
+        `).join('') + '<span class="metro-route-fare-pill">$5 · 1 pago</span>';
+
+        routeTabs.querySelectorAll('.metro-route-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedRouteIdx = Number(btn.getAttribute('data-ridx')) || 0;
+                renderSelectedRoute();
+            });
+        });
+
+        const stepsHtml = [];
+        for (const leg of route.legs) {
+            if (leg.transferBefore) {
+                const tr = leg.transferBefore;
+                const badgeCls = tr.isLong ? 'is-long' : (tr.isFast ? 'is-fast' : '');
+                const label = tr.isLong
+                    ? `⚠️ Transbordo largo en ${tr.station} (~${tr.walkMinutes} min caminando)`
+                    : (tr.isFast
+                        ? `⚡ Transbordo rápido en ${tr.station} (~${tr.walkMinutes} min)`
+                        : `🔁 Transborda en ${tr.station} (~${tr.walkMinutes} min)`);
+                stepsHtml.push(`<div class="metro-route-step"><span class="metro-transfer-tag ${badgeCls}">${label}</span></div>`);
+            }
+            const darkText = leg.line === '5' ? 'dark-text' : '';
+            stepsHtml.push(`
+                <div class="metro-route-step">
+                    <span class="metro-line-badge ${darkText}" style="background:${leg.color}">L${leg.line}</span>
+                    <span><strong>${leg.from}</strong> → dir. <strong>${leg.direction}</strong> hasta <strong>${leg.to}</strong> <em>(${leg.stops} est. · ~${leg.minutes} min)</em></span>
+                </div>
+            `);
+        }
+        routeSteps.innerHTML = stepsHtml.join('');
+
+        const note = getExternalNote(activeDest);
+        if (routeNote) {
+            if (note) {
+                routeNote.textContent = note;
+                routeNote.classList.remove('hidden');
+            } else {
+                routeNote.classList.add('hidden');
+            }
+        }
+
+        routeSummary.classList.remove('hidden');
+        if (currentMode !== 'red') {
+            setMode('red', false);
+        }
+        activePin = null;
+        if (pinEl) pinEl.classList.add('hidden');
+        drawRouteOnMap(route);
+    }
+
+    function tryComputeRoute() {
+        if (!window.VromlixMetroRouter || !activeOrigin || !activeDest || activeOrigin === activeDest) {
+            return;
+        }
+        const routes = window.VromlixMetroRouter.findRoutes(activeOrigin, activeDest);
+        if (!routes.length) return;
+        activeRoutes = routes;
+        selectedRouteIdx = 0;
+        renderSelectedRoute();
+    }
+
+    function clearRoute() {
+        activeRoutes = [];
+        activeOrigin = '';
+        activeDest = '';
+        if (originInput) originInput.value = '';
+        if (destInput) destInput.value = '';
+        if (routeSummary) routeSummary.classList.add('hidden');
+        if (routeSvg) {
+            routeSvg.classList.add('hidden');
+            routeSvg.innerHTML = '';
+        }
+        hideAllDropdowns();
+        fitToViewport(true);
+    }
+
+    function toggleRoutePanel(forceState) {
+        if (!routePanel || !routeToggleBtn) return;
+        const show = forceState !== undefined ? forceState : routePanel.classList.contains('hidden');
+        routePanel.classList.toggle('hidden', !show);
+        routeToggleBtn.classList.toggle('active', show);
+        if (!show) {
+            clearRoute();
+        } else if (originInput) {
+            setTimeout(() => originInput.focus(), 60);
+        }
+        requestAnimationFrame(() => {
+            if (activeRoutes.length && show) {
+                drawRouteOnMap(activeRoutes[selectedRouteIdx]);
+            } else {
+                fitToViewport(false);
+            }
+        });
     }
 
     function setMode(mode, resetView = true) {
@@ -434,6 +645,9 @@
         if (mode !== 'red') {
             activePin = null;
             if (pinEl) pinEl.classList.add('hidden');
+            if (routeSvg) routeSvg.classList.add('hidden');
+        } else if (activeRoutes.length && routePanel && !routePanel.classList.contains('hidden')) {
+            drawRouteOnMap(activeRoutes[selectedRouteIdx]);
         }
         if (img) {
             img.width = asset.width;
@@ -452,7 +666,7 @@
         if (!dialog.open) {
             dialog.showModal();
         }
-        hideSearchResults();
+        hideAllDropdowns();
         if (!img.getAttribute('src')) {
             setMode('red', false);
         }
@@ -469,7 +683,7 @@
     }
 
     function closeMetroModal() {
-        hideSearchResults();
+        hideAllDropdowns();
         if (dialog && dialog.open) {
             dialog.close();
         }
@@ -491,6 +705,7 @@
         viewport = document.getElementById('metro-viewport');
         stage = document.getElementById('metro-stage');
         img = document.getElementById('metro-map-img');
+        routeSvg = document.getElementById('metro-route-svg');
         pinEl = document.getElementById('metro-station-pin');
         pinLabelEl = document.getElementById('metro-station-pin-label');
         zoomBadge = document.getElementById('metro-zoom-badge');
@@ -498,7 +713,23 @@
         searchResults = document.getElementById('metro-search-results');
         modeBtn = document.getElementById('btn-metro-toggle-mode');
 
+        routeToggleBtn = document.getElementById('btn-metro-route-toggle');
+        routePanel = document.getElementById('metro-route-panel');
+        originInput = document.getElementById('metro-route-origin');
+        destInput = document.getElementById('metro-route-dest');
+        originResults = document.getElementById('metro-origin-results');
+        destResults = document.getElementById('metro-dest-results');
+        routeSummary = document.getElementById('metro-route-summary');
+        routeTabs = document.getElementById('metro-route-tabs');
+        routeSteps = document.getElementById('metro-route-steps');
+        routeNote = document.getElementById('metro-route-note');
+
         if (!dialog || !viewport || !stage || !img) return;
+
+        // Lista solo de estaciones de Metro STC para el calculador ($5 único pago)
+        const metroOnlyStations = window.VromlixMetroRouter
+            ? STATIONS.filter(s => window.VromlixMetroRouter.hasStation(s.name))
+            : STATIONS;
 
         img.addEventListener('load', () => {
             if (!dialog.open) return;
@@ -506,6 +737,8 @@
                 const target = pendingFocusStation;
                 pendingFocusStation = null;
                 focusStation(target);
+            } else if (activeRoutes.length && routePanel && !routePanel.classList.contains('hidden')) {
+                drawRouteOnMap(activeRoutes[selectedRouteIdx]);
             } else if (!activePin) {
                 fitToViewport(false);
             }
@@ -522,8 +755,8 @@
                 closeMetroModal();
                 return;
             }
-            if (searchResults && !e.target.closest('.metro-search-box')) {
-                hideSearchResults();
+            if (!e.target.closest('.metro-search-box')) {
+                hideAllDropdowns();
             }
         });
 
@@ -536,7 +769,7 @@
         if (btnZoomOut) btnZoomOut.addEventListener('click', () => zoomAt(1 / 1.42, undefined, undefined, true));
         if (btnFit) {
             btnFit.addEventListener('click', () => {
-                hideSearchResults();
+                hideAllDropdowns();
                 activePin = null;
                 if (pinEl) pinEl.classList.add('hidden');
                 fitToViewport(true);
@@ -544,14 +777,14 @@
         }
         if (modeBtn) {
             modeBtn.addEventListener('click', () => {
-                hideSearchResults();
+                hideAllDropdowns();
                 setMode(currentMode === 'red' ? 'completo' : 'red', true);
             });
         }
         if (btnClearPin && searchInput) {
             btnClearPin.addEventListener('click', () => {
                 searchInput.value = '';
-                hideSearchResults();
+                hideAllDropdowns();
                 activePin = null;
                 if (pinEl) pinEl.classList.add('hidden');
                 fitToViewport(true);
@@ -559,10 +792,55 @@
             });
         }
 
-        // Buscador compacto solo al escribir (sin tapar el mapa por defecto)
+        // Controles del calculador de rutas
+        if (routeToggleBtn) {
+            routeToggleBtn.addEventListener('click', () => toggleRoutePanel());
+        }
+        const btnSwap = document.getElementById('btn-metro-route-swap');
+        if (btnSwap) {
+            btnSwap.addEventListener('click', () => {
+                const tmp = activeOrigin;
+                activeOrigin = activeDest;
+                activeDest = tmp;
+                if (originInput) originInput.value = activeOrigin;
+                if (destInput) destInput.value = activeDest;
+                tryComputeRoute();
+            });
+        }
+        const btnRouteClear = document.getElementById('btn-metro-route-clear');
+        if (btnRouteClear) btnRouteClear.addEventListener('click', clearRoute);
+
+        function bindRouteField(inputEl, resultsEl, isOrigin) {
+            if (!inputEl) return;
+            inputEl.addEventListener('input', () => {
+                renderDropdown(resultsEl, inputEl, inputEl.value, metroOnlyStations, (chosen) => {
+                    if (isOrigin) activeOrigin = chosen.name;
+                    else activeDest = chosen.name;
+                    tryComputeRoute();
+                });
+            });
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const match = findStation(inputEl.value, metroOnlyStations);
+                    if (match) {
+                        inputEl.value = match.name;
+                        hideDropdown(resultsEl);
+                        if (isOrigin) activeOrigin = match.name;
+                        else activeDest = match.name;
+                        tryComputeRoute();
+                        inputEl.blur();
+                    }
+                }
+            });
+        }
+        bindRouteField(originInput, originResults, true);
+        bindRouteField(destInput, destResults, false);
+
+        // Buscador rápido de estación individual
         if (searchInput) {
             searchInput.addEventListener('input', () => {
-                renderSearchResults(searchInput.value);
+                renderDropdown(searchResults, searchInput, searchInput.value, STATIONS, focusStation);
             });
             searchInput.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
@@ -576,7 +854,7 @@
                 } else if (e.key === 'Escape') {
                     if (searchResults && !searchResults.classList.contains('hidden')) {
                         e.stopPropagation();
-                        hideSearchResults();
+                        hideDropdown(searchResults);
                     }
                 }
             });
@@ -596,12 +874,12 @@
         // Rueda del ratón (+40% por giro hacia el cursor)
         viewport.addEventListener('wheel', (e) => {
             e.preventDefault();
-            hideSearchResults();
+            hideAllDropdowns();
             const factor = e.deltaY < 0 ? 1.40 : 1 / 1.40;
             zoomAt(factor, e.clientX, e.clientY, false);
         }, { passive: false });
 
-        // Doble clic en escritorio (acerca 3.0x; ignora doble clic sintético del celular)
+        // Doble clic en escritorio (acerca 3.0x; ignora doble clic sintético táctil)
         viewport.addEventListener('dblclick', (e) => {
             if (Date.now() - lastTouchDoubleTapAt < 450) return;
             if (scale < minScale * 2.2) {
@@ -611,12 +889,13 @@
             }
         });
 
-        // Arrastrar con 1 dedo/ratón, pellizco con 2 dedos y doble toque en celular
+        // Arrastrar con 1 dedo/ratón, pellizco con 2 dedos y doble toque táctil
         viewport.addEventListener('pointerdown', (e) => {
             if (e.pointerType === 'mouse' && e.button !== 0) return;
-            hideSearchResults();
-            if (searchInput && document.activeElement === searchInput) {
-                searchInput.blur();
+            hideAllDropdowns();
+            const ae = document.activeElement;
+            if (ae && (ae === searchInput || ae === originInput || ae === destInput)) {
+                ae.blur();
             }
             activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
             try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
@@ -656,7 +935,7 @@
                 ty += stats.midY - prevMidY;
 
                 const prevScale = scale;
-                const nextScale = Math.min(maxScale, Math.max(minScale * 0.85, scale * ratio));
+                const nextScale = Math.min(maxScale, Math.max(minScale * 0.95, scale * ratio));
                 const imgX = (cx - tx) / prevScale;
                 const imgY = (cy - ty) / prevScale;
                 scale = nextScale;
@@ -718,7 +997,7 @@
         });
 
         window.addEventListener('resize', () => {
-            if (dialog.open && !activePin) fitToViewport(false);
+            if (dialog.open && !activePin && !activeRoutes.length) fitToViewport(false);
         });
 
         const params = new URLSearchParams(window.location.search);

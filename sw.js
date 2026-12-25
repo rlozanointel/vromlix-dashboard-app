@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vromlix-dashboard-v50';
+const CACHE_NAME = 'vromlix-dashboard-v51';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const ASSETS_TO_CACHE = [
   './pitch_view.js',
   './whatsapp_view.js',
   './agent_ops_view.js',
+  './metro_router.js',
   './metro_map.js',
   './assets/metro/mapa_mi_2025_red.webp'
 ];

@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261224_1905">
+    <link rel="stylesheet" href="style.css?v=20261224_1940">
 </head>
 <body>
     <div class="dashboard-container">
@@ -3241,8 +3241,29 @@
                     <span id="metro-zoom-badge" class="metro-zoom-badge">100%</span>
                     <button type="button" id="btn-metro-zoom-in" class="metro-tool-btn" title="Acercar">+</button>
                     <button type="button" id="btn-metro-fit" class="metro-tool-btn" title="Ver mapa completo">Ajustar</button>
+                    <button type="button" id="btn-metro-route-toggle" class="metro-tool-btn metro-route-toggle-btn" title="Calcular mejor ruta entre estaciones (un solo pago)">🧭 Ruta</button>
                     <button type="button" id="btn-metro-toggle-mode" class="metro-tool-btn metro-mode-btn" title="Alternar entre solo red y mapa completo con horarios">📋 Ver con Horarios</button>
                     <button type="button" id="btn-close-metro-map" class="metro-close-btn" title="Cerrar (Esc)">✕ Cerrar</button>
+                </div>
+            </div>
+
+            <div id="metro-route-panel" class="metro-route-panel hidden">
+                <div class="metro-route-inputs">
+                    <div class="metro-search-box metro-route-field">
+                        <input type="search" id="metro-route-origin" class="metro-search-input" placeholder="Origen (ej: Culhuacán)..." autocomplete="off">
+                        <div id="metro-origin-results" class="metro-search-results hidden" role="listbox"></div>
+                    </div>
+                    <button type="button" id="btn-metro-route-swap" class="metro-tool-btn" title="Invertir origen y destino">⇄</button>
+                    <div class="metro-search-box metro-route-field">
+                        <input type="search" id="metro-route-dest" class="metro-search-input" placeholder="Destino (ej: Pantitlán)..." autocomplete="off">
+                        <div id="metro-dest-results" class="metro-search-results hidden" role="listbox"></div>
+                    </div>
+                    <button type="button" id="btn-metro-route-clear" class="metro-tool-btn" title="Limpiar ruta">✕</button>
+                </div>
+                <div id="metro-route-summary" class="metro-route-summary hidden">
+                    <div id="metro-route-tabs" class="metro-route-tabs"></div>
+                    <div id="metro-route-steps" class="metro-route-steps"></div>
+                    <div id="metro-route-note" class="metro-route-note hidden"></div>
                 </div>
             </div>
 
@@ -3263,6 +3284,7 @@
             <div id="metro-viewport" class="metro-viewport">
                 <div id="metro-stage" class="metro-stage">
                     <img id="metro-map-img" alt="Mapa Oficial de Movilidad Integrada y Metro CDMX 2025" draggable="false">
+                    <svg id="metro-route-svg" class="metro-route-svg hidden" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
                     <div id="metro-station-pin" class="metro-station-pin hidden" aria-live="polite">
                         <div class="metro-pin-ring"></div>
                         <div class="metro-pin-dot"></div>
@@ -3286,7 +3308,8 @@
     <script src="church_classes_view.js?v=20261117_2145"></script>
     <script src="pitch_view.js"></script>
     <script src="whatsapp_view.js?v=20261117_1940"></script>
-    <script src="metro_map.js?v=20261224_1905"></script>
+    <script src="metro_router.js?v=20261224_1940"></script>
+    <script src="metro_map.js?v=20261224_1940"></script>
     <script>
         if ('serviceWorker' in navigator) {
             const hadSwController = Boolean(navigator.serviceWorker.controller);
