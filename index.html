@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261224_2005">
+    <link rel="stylesheet" href="style.css?v=20261224_2020">
 </head>
 <body>
     <div class="dashboard-container">
@@ -3253,13 +3253,15 @@
                         <input type="search" id="metro-route-origin" class="metro-search-input" placeholder="Origen (ej: Culhuacán)..." autocomplete="off">
                         <div id="metro-origin-results" class="metro-search-results hidden" role="listbox"></div>
                     </div>
+                    <button type="button" id="btn-metro-set-home" class="metro-tool-btn" title="Guardar estación de origen como Casa">🏠</button>
                     <button type="button" id="btn-metro-route-swap" class="metro-tool-btn" title="Invertir origen y destino">⇄</button>
                     <div class="metro-search-box metro-route-field">
-                        <input type="search" id="metro-route-dest" class="metro-search-input" placeholder="Destino (ej: Pantitlán)..." autocomplete="off">
+                        <input type="search" id="metro-route-dest" class="metro-search-input" placeholder="Destino (ej: Zócalo)..." autocomplete="off">
                         <div id="metro-dest-results" class="metro-search-results hidden" role="listbox"></div>
                     </div>
                     <button type="button" id="btn-metro-route-clear" class="metro-tool-btn" title="Limpiar ruta">✕</button>
                 </div>
+                <div id="metro-route-recents" class="metro-route-recents hidden"></div>
                 <div id="metro-route-summary" class="metro-route-summary hidden">
                     <div id="metro-route-tabs" class="metro-route-tabs"></div>
                     <div id="metro-route-steps" class="metro-route-steps"></div>
@@ -3308,8 +3310,8 @@
     <script src="church_classes_view.js?v=20261117_2145"></script>
     <script src="pitch_view.js"></script>
     <script src="whatsapp_view.js?v=20261117_1940"></script>
-    <script src="metro_router.js?v=20261224_2005"></script>
-    <script src="metro_map.js?v=20261224_2005"></script>
+    <script src="metro_router.js?v=20261224_2020"></script>
+    <script src="metro_map.js?v=20261224_2020"></script>
     <script>
         if ('serviceWorker' in navigator) {
             const hadSwController = Boolean(navigator.serviceWorker.controller);

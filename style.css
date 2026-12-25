@@ -12249,6 +12249,76 @@ summary {
     display: none;
 }
 
+.metro-route-recents {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.metro-route-recents.hidden {
+    display: none;
+}
+
+.metro-recent-label {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
+.metro-recent-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 240, 255, 0.28);
+    background: rgba(0, 240, 255, 0.08);
+    color: #e2e8f0;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+}
+
+.metro-recent-pill:hover {
+    background: rgba(0, 240, 255, 0.18);
+    border-color: #00f0ff;
+    color: #ffffff;
+}
+
+.metro-station-link {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: inherit;
+    font-family: inherit;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: rgba(0, 240, 255, 0.65);
+    text-underline-offset: 2px;
+    cursor: pointer;
+}
+
+.metro-station-link:hover {
+    color: #00f0ff;
+}
+
+.metro-transfer-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition: filter 0.15s ease;
+}
+
+.metro-transfer-btn:hover {
+    filter: brightness(1.18);
+}
+
 .metro-station-pin {
     position: absolute;
     width: 0;
