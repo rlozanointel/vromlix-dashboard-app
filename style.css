@@ -12034,8 +12034,11 @@ summary {
 
 .metro-station-pin {
     position: absolute;
+    width: 0;
+    height: 0;
     pointer-events: none;
     z-index: 10;
+    transform-origin: 0 0;
 }
 
 .metro-station-pin.hidden {
@@ -12043,6 +12046,9 @@ summary {
 }
 
 .metro-pin-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
     width: 18px;
     height: 18px;
     border-radius: 50%;
@@ -12100,11 +12106,40 @@ summary {
     color: #00f0ff;
 }
 
-.metro-footer-bar {
-    padding: 6px 16px;
-    background: #0d1322;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    font-size: 0.73rem;
-    color: #94a3b8;
-    text-align: center;
+@media (max-width: 768px) {
+    .metro-dialog {
+        width: 100vw;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+    }
+
+    .metro-toolbar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .metro-subtitle {
+        display: none;
+    }
+
+    .metro-search-wrap {
+        flex: 1 1 100%;
+        max-width: none;
+        order: 3;
+    }
+
+    .metro-controls {
+        gap: 4px;
+    }
+
+    .metro-tool-btn,
+    .metro-close-btn {
+        padding: 6px 8px;
+        font-size: 0.76rem;
+    }
+
+    .metro-quick-jumps {
+        padding: 6px 12px;
+    }
 }
