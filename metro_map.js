@@ -264,6 +264,7 @@
     let selectedRouteIdx = 0;
     let activeOrigin = '';
     let activeDest = '';
+    let routeStepsCollapsed = false;
 
     const activePointers = new Map();
     let prevPinchDist = 0;
@@ -539,7 +540,7 @@
             <button type="button" class="metro-route-tab ${i === selectedRouteIdx ? 'active' : ''}" data-ridx="${i}">
                 ${r.tag} · ~${r.totalMinutes} min · ${r.transfersCount} transb.
             </button>
-        `).join('') + '<span class="metro-route-fare-pill">$5 · 1 pago</span>';
+        `).join('') + `<span class="metro-route-fare-pill">$5 · 1 pago</span><button type="button" id="btn-metro-steps-toggle" class="metro-route-steps-toggle">${routeStepsCollapsed ? '▾ Ver pasos' : '▴ Ocultar pasos'}</button>`;
 
         routeTabs.querySelectorAll('.metro-route-tab').forEach(btn => {
             btn.addEventListener('click', () => {
@@ -547,6 +548,16 @@
                 renderSelectedRoute();
             });
         });
+
+        const stepsToggleBtn = document.getElementById('btn-metro-steps-toggle');
+        if (stepsToggleBtn) {
+            stepsToggleBtn.addEventListener('click', () => {
+                routeStepsCollapsed = !routeStepsCollapsed;
+                routeSummary.classList.toggle('is-collapsed', routeStepsCollapsed);
+                stepsToggleBtn.textContent = routeStepsCollapsed ? '▾ Ver pasos' : '▴ Ocultar pasos';
+                requestAnimationFrame(() => drawRouteOnMap(route));
+            });
+        }
 
         const stepsHtml = [];
         for (const leg of route.legs) {
@@ -580,6 +591,7 @@
             }
         }
 
+        routeSummary.classList.toggle('is-collapsed', routeStepsCollapsed);
         routeSummary.classList.remove('hidden');
         if (currentMode !== 'red') {
             setMode('red', false);
@@ -620,7 +632,9 @@
         const show = forceState !== undefined ? forceState : routePanel.classList.contains('hidden');
         routePanel.classList.toggle('hidden', !show);
         routeToggleBtn.classList.toggle('active', show);
+        if (dialog) dialog.classList.toggle('is-route-mode', show);
         if (!show) {
+            routeStepsCollapsed = false;
             clearRoute();
         } else if (originInput) {
             setTimeout(() => originInput.focus(), 60);

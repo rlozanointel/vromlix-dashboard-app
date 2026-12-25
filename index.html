@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261224_1950">
+    <link rel="stylesheet" href="style.css?v=20261224_2005">
 </head>
 <body>
     <div class="dashboard-container">
@@ -3229,7 +3229,7 @@
                         <span class="metro-subtitle">Metro · Metrobús · Cablebús L1–L3 · Trolebús · Tren Ligero · Suburbano · El Insurgente</span>
                     </div>
                 </div>
-                <div class="metro-search-wrap">
+                <div id="metro-search-wrap" class="metro-search-wrap">
                     <div class="metro-search-box">
                         <input type="search" id="metro-station-search" class="metro-search-input" placeholder="Buscar estación (ej: Balderas, Tasqueña)..." autocomplete="off">
                         <div id="metro-search-results" class="metro-search-results hidden" role="listbox"></div>
@@ -3243,7 +3243,7 @@
                     <button type="button" id="btn-metro-fit" class="metro-tool-btn" title="Ver mapa completo">Ajustar</button>
                     <button type="button" id="btn-metro-route-toggle" class="metro-tool-btn metro-route-toggle-btn" title="Calcular mejor ruta entre estaciones (un solo pago)">🧭 Ruta</button>
                     <button type="button" id="btn-metro-toggle-mode" class="metro-tool-btn metro-mode-btn" title="Alternar entre solo red y mapa completo con horarios">📋 Ver con Horarios</button>
-                    <button type="button" id="btn-close-metro-map" class="metro-close-btn" title="Cerrar (Esc)">✕ Cerrar</button>
+                    <button type="button" id="btn-close-metro-map" class="metro-close-btn" title="Cerrar (Esc)"><span class="close-x">✕</span><span class="close-label"> Cerrar</span></button>
                 </div>
             </div>
 
@@ -3267,7 +3267,7 @@
                 </div>
             </div>
 
-            <div class="metro-quick-jumps">
+            <div id="metro-quick-jumps" class="metro-quick-jumps">
                 <span class="metro-jump-label">Transbordos clave:</span>
                 <button type="button" class="metro-jump-pill" data-metro-jump="Pantitlán">Pantitlán</button>
                 <button type="button" class="metro-jump-pill" data-metro-jump="Tacubaya">Tacubaya</button>
@@ -3308,8 +3308,8 @@
     <script src="church_classes_view.js?v=20261117_2145"></script>
     <script src="pitch_view.js"></script>
     <script src="whatsapp_view.js?v=20261117_1940"></script>
-    <script src="metro_router.js?v=20261224_1950"></script>
-    <script src="metro_map.js?v=20261224_1950"></script>
+    <script src="metro_router.js?v=20261224_2005"></script>
+    <script src="metro_map.js?v=20261224_2005"></script>
     <script>
         if ('serviceWorker' in navigator) {
             const hadSwController = Boolean(navigator.serviceWorker.controller);
