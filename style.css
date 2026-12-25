@@ -11899,6 +11899,64 @@ summary {
     max-width: 380px;
 }
 
+.metro-search-box {
+    position: relative;
+    flex: 1 1 auto;
+}
+
+.metro-search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 230px;
+    overflow-y: auto;
+    background: #111827;
+    border: 1px solid rgba(251, 146, 60, 0.45);
+    border-radius: 10px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85);
+    z-index: 40;
+    padding: 4px;
+}
+
+.metro-search-results.hidden {
+    display: none;
+}
+
+.metro-search-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #f8fafc;
+    font-size: 0.83rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.metro-search-option:hover,
+.metro-search-option:focus-visible {
+    background: rgba(251, 146, 60, 0.18);
+    outline: none;
+}
+
+.metro-search-option strong {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.metro-search-option span {
+    font-size: 0.72rem;
+    color: #94a3b8;
+    white-space: nowrap;
+}
+
 .metro-search-input {
     width: 100%;
     padding: 7px 12px;
@@ -12006,6 +12064,7 @@ summary {
     flex: 1 1 auto;
     overflow: hidden;
     background: #141a29;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     cursor: grab;
     touch-action: none;
     user-select: none;
