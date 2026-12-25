@@ -455,7 +455,10 @@
     function getExternalNote(destName) {
         const st = STATION_MAP[destName];
         if (!st) return '';
-        const parts = st.lines.split('·').map(p => p.trim()).filter(p => !p.startsWith('Línea '));
+        const parts = st.lines
+            .split('·')
+            .map(p => p.trim())
+            .filter(p => p && !/^Línea\s+/i.test(p) && !/^L(\d+|A|B)$/i.test(p));
         return parts.length ? `Conexión externa en ${destName} (otro pasaje): ${parts.join(' · ')}` : '';
     }
 
