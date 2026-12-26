@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initTasks();
     initPrayers();
     initClasses();
+    initAudioPhoneSync();
     initMedia();
     initDownloads();
     initChats();
@@ -4722,3 +4723,141 @@ function copyTextFromElement(elementId) {
 // ==========================================
 // TRADUCTOR RÁPIDO & INTÉRPRETE EDUCATIVO (STT, TTS, FONÉTICA & EJEMPLOS)
 // ==========================================
+
+// =============================================================
+// SUBIDA DE AUDIOS POR FRAGMENTOS & SYNC USB (WHATSAPP TAB)
+// =============================================================
+function initAudioPhoneSync() {
+    window.handleAudioFileSelected = async function(fileInput) {
+        if (!fileInput.files || !fileInput.files[0]) return;
+        const file = fileInput.files[0];
+        const statusLabel = document.getElementById('audio-upload-status');
+
+        const CHUNK_SIZE = 5 * 1024 * 1024; // 5 MB por fragmento (compatible con Cloudflare y WebView)
+        const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
+        const uploadId = 'up_' + Date.now() + '_' + Math.random().toString(36).substring(2, 8);
+        const totalMB = (file.size / (1024 * 1024)).toFixed(1);
+
+        if (statusLabel) {
+            statusLabel.textContent = `⏳ Preparando "${file.name}" (${totalMB} MB)...`;
+            statusLabel.style.color = 'var(--accent-warning)';
+        }
+
+        try {
+            for (let i = 0; i < totalChunks; i++) {
+                const start = i * CHUNK_SIZE;
+                const end = Math.min(file.size, start + CHUNK_SIZE);
+                const chunkBlob = file.slice(start, end);
+
+                const percent = Math.round((i / totalChunks) * 100);
+                const currentMB = (start / (1024 * 1024)).toFixed(1);
+                if (statusLabel) {
+                    statusLabel.textContent = `⏳ Subiendo: ${percent}% (${currentMB}/${totalMB} MB) • Parte ${i + 1}/${totalChunks}...`;
+                }
+
+                const query = new URLSearchParams({
+                    upload_id: uploadId,
+                    filename: file.name,
+                    chunk_index: i.toString(),
+                    total_chunks: totalChunks.toString(),
+                    total_size: file.size.toString()
+                });
+
+                const res = await fetch(`/api/audio/upload_chunk?${query.toString()}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/octet-stream'
+                    },
+                    body: chunkBlob
+                });
+
+                if (!res.ok) {
+                    throw new Error(`Error en servidor (HTTP ${res.status}: ${res.statusText})`);
+                }
+
+                const data = await res.json();
+                if (!data.success) {
+                    throw new Error(data.error || 'Error procesando fragmento en servidor');
+                }
+            }
+
+            if (statusLabel) {
+                statusLabel.textContent = `✅ Audio recibido (${totalMB} MB). Transcribiendo en segundo plano con Gemini/Whisper...`;
+                statusLabel.style.color = 'var(--accent-success)';
+            }
+            showToast(`Grabación recibida (${totalMB} MB). Transcribiendo...`);
+        } catch (err) {
+            console.error('Error subiendo audio en fragmentos:', err);
+            if (statusLabel) {
+                statusLabel.textContent = `❌ Error al subir: ${err.message}`;
+                statusLabel.style.color = 'var(--accent-danger, #ef4444)';
+            }
+            showToast(`Error al subir: ${err.message}`, 'error');
+        } finally {
+            fileInput.value = '';
+        }
+    };
+
+    window.refreshPhoneSyncStatus = async function() {
+        const badge = document.getElementById('phone-sync-badge');
+        const btn = document.getElementById('btn-sync-phone-usb');
+        if (!badge || !btn) return;
+        try {
+            const res = await fetch('/api/audio/phone-status');
+            if (!res.ok) return;
+            const data = await res.json();
+            if (!data.connected) {
+                badge.textContent = data.state === 'unauthorized' ? 'Autorizar USB' : 'Sin USB';
+                btn.title = data.error || 'Conecta el celular por USB para mover audios de /sdcard/Graba/';
+            } else if (data.pending_count > 0) {
+                const mb = (data.total_bytes / (1024 * 1024)).toFixed(1);
+                badge.textContent = `${data.pending_count} (${mb} MB)`;
+                btn.title = `${data.pending_count} grabaciones listas en /sdcard/Graba/`;
+            } else {
+                badge.textContent = '0 nuevas';
+                btn.title = 'Celular conectado; sin audios pendientes en /sdcard/Graba/';
+            }
+        } catch (err) {
+            badge.textContent = 'USB';
+        }
+    };
+
+    window.syncPhoneRecordings = async function() {
+        const btn = document.getElementById('btn-sync-phone-usb');
+        const statusLabel = document.getElementById('audio-upload-status');
+        if (btn) btn.disabled = true;
+        if (statusLabel) {
+            statusLabel.textContent = '⏳ Revisando celular por USB y verificando SHA-256...';
+            statusLabel.style.color = 'var(--accent-warning)';
+        }
+        try {
+            const res = await fetch('/api/audio/sync-phone', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || `Error HTTP ${res.status}`);
+            }
+            if (statusLabel) {
+                statusLabel.textContent = `✅ ${data.message}`;
+                statusLabel.style.color = 'var(--accent-success)';
+            }
+            showToast(data.message);
+            if (typeof window.waRefreshCallRecorder === 'function') {
+                setTimeout(window.waRefreshCallRecorder, 1500);
+            }
+            await window.refreshPhoneSyncStatus();
+        } catch (err) {
+            if (statusLabel) {
+                statusLabel.textContent = `❌ ${err.message}`;
+                statusLabel.style.color = 'var(--accent-danger, #ef4444)';
+            }
+            showToast(`USB Sync: ${err.message}`, 'error');
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    };
+
+
+    if (typeof window.refreshPhoneSyncStatus === 'function') {
+        setTimeout(window.refreshPhoneSyncStatus, 1200);
+    }
+}
