@@ -239,16 +239,6 @@
 
                         <div class="card-content">
                             <!-- QUICK CAPTURE INTELIGENTE (VOZ + TEXTO) -->
-                            <div class="quick-capture-container" id="quick-capture-container">
-                                <div class="quick-capture-bar">
-                                    <input type="text" id="quick-capture-input" class="quick-capture-input" placeholder="💡 Captura rápida: Escribe un pendiente o meta (ej: Pedir pomada a Doña Isa, Revisar vacantes)..." autocomplete="off">
-                                    <button type="button" class="quick-send-btn" id="btn-quick-send" title="Guardar pendiente o meta (Enter)">
-                                        <span>Capturar</span>
-                                        <kbd>↵</kbd>
-                                    </button>
-                                </div>
-                            </div>
-
                             <!-- BENTO GRID DE PROYECTOS -->
                             <div class="projects-bento-grid" id="projects-bento-grid">
                                 <!-- Tarjetas Bento inyectadas dinámicamente -->
@@ -262,23 +252,6 @@
                         </div>
                     </div>
                 </section>
-                <!-- ACCESOS RÁPIDOS OBSIDIAN (1 CLIC) & ARCHIVO -->
-                <section class="main-quick-links-section" style="margin-top: 16px;">
-                    <div class="section-card" style="padding: 14px 18px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                            <span style="font-size:0.86rem; font-weight:600; color:var(--text-secondary); display:flex; align-items:center; gap:6px;">🧠 Notas Rápidas en Obsidian (1 clic)</span>
-                            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                                <a href="/api/open-note?path=%2Fmedia%2Frogerman%2F14befb81-4210-4134-a9a0-0ee76166e483%2FVROMLIX_CORE%2Fmemory-bank%2FNUCLEO_VIVO.md" target="_blank" class="btn-xs-toggle" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px;">⚡ Núcleo Vivo</a>
-                                <a href="/api/open-note?path=%2Fmedia%2Frogerman%2F14befb81-4210-4134-a9a0-0ee76166e483%2FVROMLIX_CORE%2Fmemory-bank%2Factive-context.md" target="_blank" class="btn-xs-toggle" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px;">📌 Contexto Activo</a>
-                                <a href="/api/open-note?path=%2Fmedia%2Frogerman%2F14befb81-4210-4134-a9a0-0ee76166e483%2FVault_Conocimiento%2F00_SISTEMA%2FPORTAFOLIO_MAESTRO_PROYECTOS_ROGERMAN.md" target="_blank" class="btn-xs-toggle" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px;">🚀 Portafolio</a>
-                                <a href="/api/open-note?path=%2Fmedia%2Frogerman%2F14befb81-4210-4134-a9a0-0ee76166e483%2FVault_Conocimiento%2F00_SISTEMA%2FGUIA_Logistica_Local_CDMX_Culhuacan.md" target="_blank" class="btn-xs-toggle" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px;">🗺️ Guía CDMX</a>
-                                <a href="/api/open-note?path=%2Fmedia%2Frogerman%2F14befb81-4210-4134-a9a0-0ee76166e483%2FVault_Conocimiento%2F00_SISTEMA%2FPerfil_Rogerman_Identidad.md" target="_blank" class="btn-xs-toggle" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px;">👤 Identidad</a>
-                                <a href="/pitch_archivo.html" target="_blank" class="btn-xs-toggle" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px; opacity:0.85;" title="Archivo de Pitch: Jorge Mares y Pedro Águila">🎯 Pitch Archivo</a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
                 <!-- CAJÓN COLAPSABLE DE ORATORIA: HAMLET (TO BE OR NOT TO BE) -->
                 <section class="pitch-main-drawer-section">
                     <details class="main-pitch-drawer" id="main-hamlet-drawer">
@@ -290,7 +263,8 @@
                                     <div class="main-pitch-summary-sub">4 Partes · Fonética, traducción, modo ocultar y video Branagh (1996)</div>
                                 </div>
                             </div>
-                            <div class="main-pitch-summary-right">
+                            <div class="main-pitch-summary-right" style="display:flex; align-items:center; gap:10px;">
+                                <a href="/pitch_archivo.html" target="_blank" onclick="event.stopPropagation();" class="summary-badge" style="text-decoration:none; opacity:0.85;" title="Ver Pitch Comercial archivado (Jorge Mares y Pedro Águila)">🎯 Pitch Archivo</a>
                                 <span class="summary-badge">Abrir Práctica</span>
                             </div>
                         </summary>
@@ -535,6 +509,7 @@
                         </div>
                     </details>
                 </section>
+            </div>
 
             <!-- VISTA: WHATSAPP & AUDIO (COMUNICACIÓN) -->
             <div id="view-comunicacion" class="dashboard-view">
@@ -1046,6 +1021,7 @@
                 </div> <!-- FIN SUB-PANEL 2: CONFERENCIA -->
             </div>
 
+            <div id="view-multimedia" class="dashboard-view">
                 <!-- PELÍCULAS Y SERIES -->
                 <div class="section-card media-card">
                     <div class="card-header">
@@ -1109,17 +1085,6 @@
 
             <!-- VISTA 4: HERRAMIENTAS Y ARCHIVOS -->
             <div id="view-herramientas" class="dashboard-view">
-                <div class="mormon-subnav-bar adaptive-subnav-bar">
-                    <button class="mormon-subnav-btn active" id="btn-subview-tools-chats" onclick="window.switchHerramientasSubview('chats')">
-                        <span>💬 Chats Antigravity</span>
-                        <span class="subnav-pill-badge">Buscador + ID</span>
-                    </button>
-                    <button class="mormon-subnav-btn" id="btn-subview-tools-prompts" onclick="window.switchHerramientasSubview('prompts')">
-                        <span>📋 Prompts (Pausado)</span>
-                        <span class="subnav-pill-badge">Archivo</span>
-                    </button>
-                </div>
-
                 <div id="subview-tools-chats" class="subview-panel-box">
                 <!-- CHATS DE ANTIGRAVITY -->
                 <div class="section-card chats-card">
@@ -1162,31 +1127,6 @@
                     <div id="chats-rename-banner" class="chats-rename-banner hidden"></div>
                     <div class="card-content scrollable-content" style="max-height: 480px;">
                         <div id="chats-container" class="chats-list">
-                            <!-- Loaded dynamically -->
-                        </div>
-                    </div>
-                </div>
-                </div>
-
-                <div id="subview-tools-prompts" class="subview-panel-box" style="display: none;">
-                <!-- PROMPTS DE INICIALIZACIÓN DEL SISTEMA (10 DOMINIOS) -->
-                <div class="section-card prompts-card">
-                    <div class="card-header">
-                        <div class="header-title-group">
-                            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                            <div>
-                                <h2>Prompts Maestros (Archivo / En Pausa)</h2>
-                                <p class="subtitle-text">Se conservan intactos como referencia; tu flujo activo hoy es abrir chats nuevos por tema y compartir ID.</p>
-                            </div>
-                        </div>
-                        <div class="header-action-group" style="display: flex; gap: 8px; align-items: center;">
-                            <div class="search-box">
-                                <input type="text" id="prompt-search-input" placeholder="Buscar en los 10 dominios (ej: Capital One, Resiliencia, Cine)...">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <div id="prompts-container" class="prompts-list">
                             <!-- Loaded dynamically -->
                         </div>
                     </div>
@@ -1655,36 +1595,6 @@
         </div>
     </div>
 
-    <!-- WIDGET FLOTANTE DE CAPTURA RÁPIDA (ACCESIBLE DESDE CUALQUIER PESTAÑA / ALT+N) -->
-    <div class="floating-widget-wrapper" id="floating-widget-wrapper">
-        <button type="button" class="floating-capture-fab" id="btn-floating-capture-fab" title="Widget de Captura Rápida (Alt+N)">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            <span class="fab-pulse"></span>
-        </button>
-
-        <div class="floating-widget-modal hidden" id="floating-widget-modal">
-            <div class="floating-widget-header">
-                <div class="floating-widget-title">
-                    <span class="widget-icon">💡</span>
-                    <span>WIDGET DE NOTAS & METAS</span>
-                </div>
-                <div class="floating-widget-actions">
-                    <span class="widget-shortcut-badge">Alt + N</span>
-                    <button type="button" class="widget-close-btn" id="btn-close-floating-widget" title="Cerrar widget (Esc)">✕</button>
-                </div>
-            </div>
-            <div class="floating-widget-body">
-                <div class="widget-input-row">
-                    <input type="text" id="floating-widget-input" class="widget-input" placeholder="Escribe un pendiente o meta (ej: Pedir pomada a Doña Isa)..." autocomplete="off">
-                    <button type="button" class="widget-submit-btn" id="btn-floating-send">Capturar ↵</button>
-                </div>
-                <div class="widget-tips">
-                    <span>⚡ Clasifica en automático a tarjetas existentes o crea una nueva con su categoría.</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- DIALOG: VISOR INTERACTIVO METRO & MOVILIDAD INTEGRADA CDMX (ALT+M) -->
     <dialog id="metro-map-dialog" class="metro-dialog" aria-labelledby="metro-dialog-title">
         <div class="metro-dialog-shell">
@@ -1768,7 +1678,7 @@
 
     <script src="initial_data.js"></script>
     <script src="auth_gate.js"></script>
-    <script src="app.js?v=20261225_2100"></script>
+    <script src="app.js?v=20261226_1435"></script>
     <script src="agent_ops_view.js?v=20261224_1400"></script>
     <script src="youtube_view.js?v=20261121_0925"></script>
     <script src="mormon_view.js?v=20261117_1830"></script>

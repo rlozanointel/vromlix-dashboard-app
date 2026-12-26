@@ -18,8 +18,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initMedia();
     initDownloads();
     initChats();
-    initPrompts();
-    initSubnavTabs();
 });
 
 // ==========================================
@@ -962,7 +960,6 @@ function initTasks() {
     }
 
     // Llamar al inicializador de Quick Capture al cargar
-    setTimeout(initQuickCaptureWidget, 100);
 
     window.toggleExtraActions = function(index) {
         const el = document.getElementById(`proj-extra-${index}`);
@@ -4285,6 +4282,21 @@ function activateSubtabGroup(config, activeKey, saveState = true) {
     if (saveState) localStorage.setItem(config.storageKey, activeKey);
 }
 
+const INGLES_SUBTABS = {
+    storageKey: 'vromlix_ingles_subview',
+    defaultKey: 'hamlet',
+    panels: {
+        traductor: 'subview-ingles-traductor',
+        clases: 'subview-ingles-clases',
+        hamlet: 'subview-ingles-hamlet'
+    },
+    buttons: {
+        traductor: 'btn-subview-ingles-traductor',
+        clases: 'btn-subview-ingles-clases',
+        hamlet: 'btn-subview-ingles-hamlet'
+    }
+};
+
 const HERRAMIENTAS_SUBTABS = {
     storageKey: 'vromlix_tools_subview',
     defaultKey: 'chats',
@@ -4298,12 +4310,18 @@ const HERRAMIENTAS_SUBTABS = {
     }
 };
 
+window.switchInglesSubview = function(subKey, saveState = true) {
+    const key = INGLES_SUBTABS.panels[subKey] ? subKey : INGLES_SUBTABS.defaultKey;
+    activateSubtabGroup(INGLES_SUBTABS, key, saveState);
+};
+
 window.switchHerramientasSubview = function(subKey, saveState = true) {
     const key = HERRAMIENTAS_SUBTABS.panels[subKey] ? subKey : HERRAMIENTAS_SUBTABS.defaultKey;
     activateSubtabGroup(HERRAMIENTAS_SUBTABS, key, saveState);
 };
 
 function initSubnavTabs() {
+    window.switchInglesSubview(localStorage.getItem(INGLES_SUBTABS.storageKey) || INGLES_SUBTABS.defaultKey, false);
     window.switchHerramientasSubview(localStorage.getItem(HERRAMIENTAS_SUBTABS.storageKey) || HERRAMIENTAS_SUBTABS.defaultKey, false);
 }
 
@@ -4606,144 +4624,6 @@ function initClasses() {
 // ==========================================
 // SYSTEM PROMPTS ENGINE (10 DOMAIN PROMPTS)
 // ==========================================
-function initPrompts() {
-    const container = document.getElementById('prompts-container');
-    const searchInput = document.getElementById('prompt-search-input');
-    let promptsList = [];
-
-    function renderPrompts(filter = '') {
-        container.innerHTML = '';
-        const q = filter.toLowerCase().trim();
-        const filtered = promptsList.filter(p => 
-            p.title.toLowerCase().includes(q) || p.body.toLowerCase().includes(q)
-        );
-
-        if (filtered.length === 0) {
-            container.innerHTML = '<div style="color: hsl(220, 15%, 50%); font-size: 0.85rem; padding: 10px;">Ningún prompt coincide con la búsqueda.</div>';
-            return;
-        }
-
-        filtered.forEach((prompt) => {
-            const card = document.createElement('div');
-            card.className = 'prompt-group-card';
-            card.style.cssText = 'padding: 0; overflow: hidden; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border-color); background: var(--bg-card);';
-
-            const isIndexCard = (prompt.title || '').includes('ÍNDICE');
-            const cleanBody = (prompt.body || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-            const previewText = isIndexCard 
-                ? 'Despliega para ver la lista interactiva de los 10 dominios y chats absorbidos.'
-                : (cleanBody.substring(0, 90) + (cleanBody.length > 90 ? '...' : ''));
-
-            const header = document.createElement('div');
-            header.style.cssText = 'padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; background: var(--bg-subtle); transition: background 0.2s;';
-            header.innerHTML = `
-                <div style="display: flex; flex-direction: column; gap: 2px; flex: 1; padding-right: 12px;">
-                    <span style="font-size: 0.95rem; font-weight: 600; color: var(--text-primary);">${prompt.title}</span>
-                    <span style="font-size: 0.78rem; color: var(--text-muted); font-family: monospace;">${previewText}</span>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    ${!isIndexCard ? `
-                    <button class="btn-copy-prompt" style="padding: 4px 10px; font-size: 0.8rem; display: flex; align-items: center; gap: 4px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-card); color: var(--text-primary); cursor: pointer;">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-                        <span>Copiar Prompt</span>
-                    </button>` : ''}
-                    <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.3s; color: var(--text-muted);"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </div>
-            `;
-
-            const copyBtn = header.querySelector('.btn-copy-prompt');
-            if (copyBtn) {
-                copyBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    navigator.clipboard.writeText(prompt.body)
-                        .then(() => {
-                            copyBtn.style.borderColor = 'var(--accent-success)';
-                            copyBtn.style.color = 'var(--accent-success)';
-                            copyBtn.querySelector('span').textContent = '¡Copiado!';
-                            showToast(`Prompt copiado: "${prompt.title}"`);
-                            setTimeout(() => {
-                                copyBtn.style.borderColor = 'var(--border-color)';
-                                copyBtn.style.color = 'var(--text-primary)';
-                                copyBtn.querySelector('span').textContent = 'Copiar Prompt';
-                            }, 2000);
-                        });
-                });
-            }
-
-            const body = document.createElement('div');
-            body.className = 'card-body';
-            body.style.cssText = 'max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1); background: var(--bg-page);';
-
-            const content = document.createElement('div');
-            content.style.cssText = 'padding: 16px; border-top: 1px solid var(--border-color); font-family: sans-serif; font-size: 0.88rem; color: var(--text-primary); line-height: 1.5; word-break: break-word;';
-            if (prompt.body && (prompt.body.includes('<details') || prompt.body.includes('<summary') || prompt.body.includes('<ul') || prompt.body.includes('<div'))) {
-                content.style.whiteSpace = 'normal';
-                content.innerHTML = prompt.body;
-            } else {
-                content.style.fontFamily = 'monospace';
-                content.style.fontSize = '0.85rem';
-                content.style.whiteSpace = 'pre-wrap';
-                content.innerHTML = escapeHTML(prompt.body);
-            }
-
-            body.appendChild(content);
-            card.appendChild(header);
-            card.appendChild(body);
-            container.appendChild(card);
-
-            header.addEventListener('click', (e) => {
-                if (e.target.closest('.btn-copy-prompt')) return;
-                const chevron = header.querySelector('.chevron');
-                const isExpanded = card.classList.toggle('expanded');
-                
-                if (isExpanded) {
-                    chevron.style.transform = 'rotate(180deg)';
-                    chevron.style.color = 'var(--accent-primary)';
-                    body.style.maxHeight = body.scrollHeight + "px";
-                    
-                    const onTransitionEnd = () => {
-                        if (card.classList.contains('expanded')) {
-                            body.style.maxHeight = 'none';
-                        }
-                        body.removeEventListener('transitionend', onTransitionEnd);
-                    };
-                    body.addEventListener('transitionend', onTransitionEnd);
-                } else {
-                    body.style.maxHeight = body.scrollHeight + "px";
-                    body.offsetHeight; 
-                    chevron.style.transform = '';
-                    chevron.style.color = '';
-                    body.style.maxHeight = '0';
-                }
-            });
-        });
-    }
-
-    fetch('/api/prompts')
-        .then(res => res.json())
-        .then(data => {
-            promptsList = data.prompts || [];
-            renderPrompts();
-        })
-        .catch(err => {
-            console.warn("API de prompts no disponible, usando respaldo PWA:", err);
-            if (window.INITIAL_DASHBOARD_DATA && window.INITIAL_DASHBOARD_DATA.prompts) {
-                promptsList = window.INITIAL_DASHBOARD_DATA.prompts;
-                renderPrompts();
-            } else {
-                container.innerHTML = '<div style="color: var(--accent-danger); font-size: 0.85rem; padding: 10px;">Error al cargar los prompts de sistema desde prompts_sistema_chats_especializados.md</div>';
-            }
-        });
-
-    if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-            renderPrompts(e.target.value);
-        });
-    }
-}
-
-
-// Carisma & Música/Focus migrados a Obsidian: 05_docs/41_Psicologia_y_Mente/GUIA_Carisma_y_Comunicacion_Vanessa_Van_Edwards.md
 
 
 
