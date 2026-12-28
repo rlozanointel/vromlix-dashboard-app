@@ -1219,30 +1219,5 @@ async function copyYouTubeLink(videoId, btnEl) {
     }
 }
 
-async function openObsidianNote(evt, vaultPath) {
-    if (evt) {
-        if (evt.preventDefault) evt.preventDefault();
-        if (evt.stopPropagation) evt.stopPropagation();
-    }
-    if (!vaultPath) {
-        if (typeof showToast === 'function') showToast('No hay nota asociada a este video', 'error');
-        return;
-    }
-    try {
-        if (typeof showToast === 'function') {
-            showToast('🧠 Abriendo nota en Obsidian...', 'info', 2000);
-        }
-        const res = await fetch(`/api/open-note?path=${encodeURIComponent(vaultPath)}&format=json`);
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-            throw new Error(data.error || 'No se pudo abrir la nota');
-        }
-        if (typeof showToast === 'function') {
-            showToast('✅ Nota abierta en Obsidian', 'success', 3000);
-        }
-    } catch (err) {
-        console.warn('Fallback abriendo nota:', err);
-        window.open(`/api/open-note?path=${encodeURIComponent(vaultPath)}`, '_blank');
-    }
-}
+// openObsidianNote se provee globalmente desde app.js (window.openObsidianNote)
 

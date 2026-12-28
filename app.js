@@ -126,6 +126,37 @@ function escapeHTML(str) {
         .replace(/'/g, "&#039;");
 }
 
+/**
+ * Abre una nota de Obsidian en segundo plano usando format=json
+ * para evitar dejar una pestaña vacía abierta en Firefox/navegador.
+ */
+window.openObsidianNote = async function(evt, vaultPath) {
+    if (evt) {
+        if (evt.preventDefault) evt.preventDefault();
+        if (evt.stopPropagation) evt.stopPropagation();
+    }
+    if (!vaultPath) {
+        if (typeof showToast === 'function') showToast('No hay nota asociada', 'error');
+        return;
+    }
+    try {
+        if (typeof showToast === 'function') {
+            showToast('🧠 Abriendo nota en Obsidian...', 'info');
+        }
+        const res = await fetch(`/api/open-note?path=${encodeURIComponent(vaultPath)}&format=json`);
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+            throw new Error(data.error || 'No se pudo abrir la nota');
+        }
+        if (typeof showToast === 'function') {
+            showToast('✅ Nota abierta en Obsidian', 'success');
+        }
+    } catch (err) {
+        console.warn('Fallback abriendo nota:', err);
+        window.open(`/api/open-note?path=${encodeURIComponent(vaultPath)}`, '_blank');
+    }
+};
+
 // ==========================================
 // BINARY CLOCK (Puebla / CDMX Timezone - 6 bits Aligned)
 // Drift-Free Epoch Sync & Android Lock/Suspend Wakeup Fix

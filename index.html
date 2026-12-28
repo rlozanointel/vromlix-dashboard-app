@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261224_2020">
+    <link rel="stylesheet" href="style.css?v=20261228_1620">
 </head>
 <body>
     <div class="dashboard-container">
@@ -79,9 +79,13 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                         <span>Main</span>
                     </button>
-                    <button class="nav-tab-btn" data-view="view-comunicacion" title="WhatsApp Monitor, Llamadas Linux y Grabaciones del Celular">
+                    <button class="nav-tab-btn" data-view="view-comunicacion" title="WhatsApp Monitor y Grabación de Llamadas Linux">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                         <span>WhatsApp</span>
+                    </button>
+                    <button class="nav-tab-btn" data-view="view-audios" title="Sincronizar Celular USB, Subir Audios, Grabaciones y Glosario">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        <span>Audios</span>
                     </button>
                 </div>
             </div>
@@ -557,8 +561,51 @@
                                     </button>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- VISTA: AUDIOS, USB CELULAR Y GLOSARIO -->
+            <div id="view-audios" class="dashboard-view">
+                <!-- SUBIDA DIRECTA Y SINCRONIZACIÓN USB DE AUDIOS DEL CELULAR -->
+                <section class="fossify-comms-section">
+                    <div class="section-card">
+                        <div class="card-header">
+                            <div class="header-title-group">
+                                <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                <div>
+                                    <h2>Subir Audios del Celular (Voice Recorder)</h2>
+                                    <p class="subtitle-text">Sincroniza /sdcard/Graba/ por USB o sube archivos para transcripción automática</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="recorder-guide-box">
+                                <div class="upload-audio-zone" id="upload-audio-zone">
+                                    <input type="file" id="audio-file-input" accept="audio/*" style="display: none;" onchange="window.handleAudioFileSelected(this)">
+                                    <button class="btn-primary" style="padding: 10px 20px; font-size: 0.95rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;" onclick="document.getElementById('audio-file-input').click()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                        Subir Audio (.m4a / .opus / .wav)
+                                    </button>
+                                    <button type="button" id="btn-sync-phone-usb" class="btn-secondary" style="padding: 10px 18px; font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;" onclick="window.syncPhoneRecordings()" title="Mover audios de /sdcard/Graba/ por USB con verificación SHA-256">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                        <span>Sincronizar Celular USB</span>
+                                        <span id="phone-sync-badge" class="subnav-pill-badge" style="margin-left: 2px;">USB</span>
+                                    </button>
+                                    <span id="audio-upload-status" class="audio-status-label" style="margin-top: 6px;">Listo para procesar grabaciones de cualquier duración</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HISTORIAL DE GRABACIONES Y GLOSARIO DINÁMICO -->
+                <section class="audios-archive-section">
+                    <div class="section-card">
+                        <div class="card-content" style="padding: 0;">
                             <!-- CAJÓN DE LLAMADAS GRABADAS Y TRANSCRIPCIONES -->
-                            <details class="wa-recordings-drawer" id="wa-recordings-drawer">
+                            <details class="wa-recordings-drawer" id="wa-recordings-drawer" open>
                                 <summary class="wa-recordings-summary">
                                     <span>🎙️ Grabaciones & Transcripciones (Celular + Linux)</span>
                                     <span class="wa-recordings-count" id="wa-recordings-count">0</span>
@@ -570,7 +617,7 @@
                                             <button type="button" class="wa-rec-chip" data-rec-filter="calls" onclick="window.waFilterRecordings('calls')">📞 Llamadas Linux</button>
                                             <button type="button" class="wa-rec-chip" data-rec-filter="uploads" onclick="window.waFilterRecordings('uploads')">🎙️ Celular</button>
                                         </div>
-                                        <input type="text" id="wa-rec-search" class="wa-rec-search" placeholder="🔍 Filtrar por nombre o fecha..." oninput="window.waSearchRecordings(this.value)">
+                                        <input type="text" id="wa-rec-search" class="wa-rec-search" placeholder="Filtrar por nombre o fecha..." oninput="window.waSearchRecordings(this.value)">
                                     </div>
                                     <div id="wa-recordings-list" class="wa-recordings-list">
                                         <div class="wa-loading-msg">Cargando grabaciones...</div>
@@ -606,37 +653,6 @@
                                     </div>
                                 </div>
                             </details>
-                        </div>
-                    </div>
-                </section>
-                <!-- SUBIDA DIRECTA DE AUDIOS DEL CELULAR (VOICE RECORDER) -->
-                <section class="fossify-comms-section">
-                    <div class="section-card">
-                        <div class="card-header">
-                            <div class="header-title-group">
-                                <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                                <div>
-                                    <h2>Subir Audios del Celular (Voice Recorder)</h2>
-                                    <p class="subtitle-text">Se guardan junto a las grabaciones de Linux para transcripción automática con Gemini/Whisper</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                <div class="recorder-guide-box">
-                    <div class="upload-audio-zone" id="upload-audio-zone">
-                        <input type="file" id="audio-file-input" accept="audio/*" style="display: none;" onchange="window.handleAudioFileSelected(this)">
-                        <button class="btn-primary" style="padding: 10px 20px; font-size: 0.95rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;" onclick="document.getElementById('audio-file-input').click()">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            Subir Audio (.m4a / .opus / .wav)
-                        </button>
-                        <button type="button" id="btn-sync-phone-usb" class="btn-secondary" style="padding: 10px 18px; font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;" onclick="window.syncPhoneRecordings()" title="Mover audios de /sdcard/Graba/ por USB con verificación SHA-256">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                            <span>Sincronizar Celular USB</span>
-                            <span id="phone-sync-badge" class="subnav-pill-badge" style="margin-left: 2px;">USB</span>
-                        </button>
-                        <span id="audio-upload-status" class="audio-status-label" style="margin-top: 6px;">Listo para procesar grabaciones de cualquier duración</span>
-                    </div>
-                </div>
                         </div>
                     </div>
                 </section>
@@ -693,7 +709,7 @@
                                 <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
                                 <div>
                                     <h2>Clases Dominicales (Auto-WhatsApp)</h2>
-                                    <p class="subtitle-text">Fichas semanales estilo YouTube · <span id="church-target-sunday">Próximo domingo</span> · Se archivan en Obsidian al pasar el domingo</p>
+                                    <p class="subtitle-text"><span id="church-target-sunday">Próximo domingo</span></p>
                                 </div>
                             </div>
                             <div class="header-action-group">
@@ -737,7 +753,7 @@
                                     <button type="button" class="yt-filter-chip church-filter-chip" data-church-filter="escuela_dominical">📖 Esc. Dominical</button>
                                 </div>
                                 <div style="position: relative; flex: 1; min-width: 220px; max-width: 360px;">
-                                    <input type="text" id="church-search-input" placeholder="🔍 Filtrar clase, tema o escritura..." style="width: 100%; padding: 8px 14px 8px 32px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem;">
+                                    <input type="text" id="church-search-input" placeholder="Filtrar clase, tema o escritura..." style="width: 100%; padding: 8px 14px 8px 32px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem;">
                                     <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: 0.5; pointer-events: none; font-size: 0.85rem;">🔍</span>
                                 </div>
                             </div>
@@ -746,23 +762,6 @@
                             <div id="church-cards-container">
                                 <!-- Inyectado dinámicamente por church_classes_view.js -->
                             </div>
-
-                            <!-- RESPALDO HISTÓRICO EN CLASES_IGLESIA.MD -->
-                            <details class="executive-accordion" style="margin-top: 22px;">
-                                <summary class="executive-accordion-summary">
-                                    <div class="summary-left">
-                                        <span class="summary-icon">📜</span>
-                                        <span class="summary-title">Bitácora Histórica Anterior (clases_iglesia.md)</span>
-                                    </div>
-                                    <span class="summary-badge">Archivo</span>
-                                </summary>
-                                <div class="executive-accordion-content">
-                                    <div class="tab-selectors-container">
-                                        <div class="tab-selectors" id="dashboard-class-tabs"></div>
-                                    </div>
-                                    <div id="class-notes-container" class="class-notes-grid"></div>
-                                </div>
-                            </details>
                         </div>
                     </div>
                 </div>
@@ -1317,7 +1316,7 @@
 
                         <!-- Buscador en vivo integrado en la misma fila -->
                         <div style="position: relative; flex: 1; min-width: 220px; max-width: 380px;">
-                            <input type="text" id="yt-search-input" placeholder="🔍 Filtrar por título, canal o concepto..." style="width: 100%; padding: 8px 14px 8px 32px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem;">
+                            <input type="text" id="yt-search-input" placeholder="Filtrar por título, canal o concepto..." style="width: 100%; padding: 8px 14px 8px 32px; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-size: 0.85rem;">
                             <span style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: 0.5; pointer-events: none; font-size: 0.85rem;">🔍</span>
                         </div>
 
@@ -1678,14 +1677,14 @@
 
     <script src="initial_data.js"></script>
     <script src="auth_gate.js"></script>
-    <script src="app.js?v=20261226_1435"></script>
+    <script src="app.js?v=20261228_1620"></script>
     <script src="agent_ops_view.js?v=20261224_1400"></script>
-    <script src="youtube_view.js?v=20261121_0925"></script>
+    <script src="youtube_view.js?v=20261228_1620"></script>
     <script src="mormon_view.js?v=20261117_1830"></script>
     <script src="conferencia_data.js?v=20261024_1400"></script>
     <script src="conferencia_view.js?v=20261117_1940"></script>
-    <script src="church_classes_view.js?v=20261117_2145"></script>
-    <script src="whatsapp_view.js?v=20261117_1940"></script>
+    <script src="church_classes_view.js?v=20261228_1620"></script>
+    <script src="whatsapp_view.js?v=20261228_1620"></script>
     <script src="metro_router.js?v=20261224_2020"></script>
     <script src="metro_map.js?v=20261224_2020"></script>
     <script>

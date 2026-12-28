@@ -336,7 +336,7 @@
           : '<span class="wa-rec-badge wa-rec-pending">⏳ En proceso / Sin nota</span>';
       const sourceLabel = rec.is_call ? 'Llamada Linux' : 'Celular / Subido';
       const obsLink = rec.note_path
-        ? `<a class="wa-rec-action-btn" href="/api/open-note?path=${encodeURIComponent(rec.note_path)}" target="_blank" title="Abrir nota en Obsidian">🧠 Obsidian</a>`
+        ? `<a class="wa-rec-action-btn" href="/api/open-note?path=${encodeURIComponent(rec.note_path)}" data-obsidian-path="${escHtml(rec.note_path)}" target="_blank" rel="noopener" onclick="window.openObsidianNote(event, this.dataset.obsidianPath)" title="Abrir nota en Obsidian">🧠 Obsidian</a>`
         : '';
       return `
         <div class="wa-rec-item">
@@ -465,6 +465,7 @@
         textEl.textContent = d.content || '(Nota vacía)';
         if (obsEl && d.note_path) {
           obsEl.href = `/api/open-note?path=${encodeURIComponent(d.note_path)}`;
+          obsEl.onclick = (evt) => window.openObsidianNote(evt, d.note_path);
           obsEl.style.display = '';
         }
       } else {
