@@ -347,11 +347,30 @@
           <div class="wa-rec-controls">
             <audio class="wa-rec-audio" controls preload="none" src="/api/whatsapp/call-audio?file=${fnEnc}"></audio>
             <button type="button" class="wa-rec-action-btn" onclick="window.waViewTranscript('${fnEnc}')">📝 Texto</button>
+            <button type="button" class="wa-rec-action-btn" onclick="window.waRetranscribeRecording('${fnEnc}')" title="Re-transcribir audio con filtro anti-alucinaciones">🔄</button>
             ${obsLink}
           </div>
         </div>`;
     }).join('');
   }
+
+  window.waRetranscribeRecording = async function (fnEncoded) {
+    const filename = decodeURIComponent(fnEncoded || '');
+    if (!filename) return;
+    try {
+      showWaToast(`🔄 Re-transcribiendo "${filename}" en segundo plano...`);
+      const r = await fetch('/api/audio/retranscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename })
+      });
+      const d = await r.json();
+      if (!r.ok || !d.success) throw new Error(d.error || 'Error al re-transcribir');
+      setTimeout(window.waRefreshCallRecorder, 12000);
+    } catch (e) {
+      showWaToast(`Error: ${e.message}`);
+    }
+  };
 
   window.waFilterRecordings = function (filterType) {
     waRecFilterType = filterType || 'all';

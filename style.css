@@ -1025,13 +1025,15 @@ summary {
 }
 
 .media-imdb-icon-btn {
-    font-size: 0.85rem;
-    width: 26px;
-    height: 26px;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    height: 24px;
+    padding: 0 7px;
     border-radius: 4px;
-    background: rgba(245, 197, 24, 0.15);
-    border: 1px solid rgba(245, 197, 24, 0.4);
-    color: #f5c518;
+    background: #f5c518;
+    border: 1px solid #d4a60a;
+    color: #000000;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -1042,8 +1044,9 @@ summary {
 }
 
 .media-imdb-icon-btn:hover {
-    background: #f5c518;
-    color: #000;
+    background: #ffd43b;
+    color: #000000;
+    transform: translateY(-1px);
 }
 
 .media-score {
@@ -10894,6 +10897,92 @@ summary {
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+/* LÍDERES & PROFETAS */
+.leaders-toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.leaders-accordion {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+.leaders-accordion-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    background: var(--bg-subtle);
+}
+.leaders-accordion-body {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-color);
+}
+.leaders-location-box {
+    display: grid;
+    gap: 6px;
+    font-size: 0.82rem;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border-left: 3px solid var(--accent-primary);
+}
+.leaders-note-banner {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+}
+.leaders-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+}
+.leader-row-item {
+    padding: 9px 11px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+}
+.leader-row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.leader-row-name {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--text-primary);
+}
+.leader-row-role {
+    font-size: 0.78rem;
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+.leader-row-spouse, .leader-row-detail {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+}
+.main-note-editor-textarea {
+    font-family: 'Inter', system-ui, monospace;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    min-height: 280px;
 }
 
 /* Cajón Ejecutivo de Pitch en Main */

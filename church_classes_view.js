@@ -37,7 +37,7 @@ function initChurchClassesView() {
     }
     if (cardHistory) {
         cardHistory.addEventListener('click', () => {
-            churchViewMode = 'history';
+            churchViewMode = churchViewMode === 'history' ? 'unread' : 'history';
             updateChurchMetricsUI();
             renderChurchClassesView();
         });
@@ -49,6 +49,8 @@ function initChurchClassesView() {
             renderChurchClassesView();
         });
     }
+
+    populateChurchTalkSelect();
 
     const searchInput = document.getElementById('church-search-input');
     if (searchInput) {
@@ -109,7 +111,8 @@ async function loadChurchClasses() {
         }
         if (clasesNavPill) {
             const cnt = churchStatsCache.unread_count ?? churchUnreadCache.length;
-            clasesNavPill.textContent = cnt > 0 ? `${cnt} Lista${cnt === 1 ? '' : 's'}` : 'Capilla';
+            clasesNavPill.textContent = String(cnt);
+            clasesNavPill.style.display = cnt > 0 ? 'inline-flex' : 'none';
         }
 
         updateChurchMetricsUI();
@@ -436,5 +439,60 @@ window.deleteChurchGroup = async function (jid, name) {
         loadChurchClasses();
     } catch (e) {
         console.error(e);
+    }
+};
+
+function populateChurchTalkSelect() {
+    const sel = document.getElementById('church-prep-talk-select');
+    if (!sel) return;
+    const talks = window.CONFERENCIA_DATA || [];
+    if (!talks.length) return;
+    sel.innerHTML = '<option value="">-- Elegir discurso de Conferencia Oct 2026 --</option>' +
+        talks.map(t => `<option value="${t.num}">${t.speaker} — ${escChurchHtml(t.topic || t.theme)}</option>`).join('');
+}
+
+window.prepareChurchClassFromUI = async function () {
+    const talkSel = document.getElementById('church-prep-talk-select');
+    const urlInput = document.getElementById('church-prep-url-input');
+    const typeSel = document.getElementById('church-prep-type-select');
+    const btn = document.getElementById('church-prep-submit-btn');
+
+    const talk_num = talkSel ? talkSel.value : '';
+    const url_source = urlInput ? urlInput.value.trim() : '';
+    const class_type = typeSel ? typeSel.value : 'quorum';
+
+    if (!talk_num && !url_source) {
+        if (typeof showToast === 'function') showToast('Elige un discurso o pega un enlace oficial', 'warning');
+        return;
+    }
+
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ Preparando...';
+    }
+    try {
+        const res = await fetch('/api/church/prepare', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ talk_num, url_source, class_type, teaching_mode: true })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+            throw new Error(data.error || 'No se pudo generar la ficha');
+        }
+        if (urlInput) urlInput.value = '';
+        if (talkSel) talkSel.value = '';
+        const prepDrawer = document.getElementById('church-prep-drawer');
+        if (prepDrawer) prepDrawer.open = false;
+        churchViewMode = 'unread';
+        await loadChurchClasses();
+        if (typeof showToast === 'function') showToast('🎓 Ficha de clase lista y guardada en Obsidian', 'success');
+    } catch (e) {
+        if (typeof showToast === 'function') showToast(`Error: ${e.message}`, 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = '✨ Generar Guía para Enseñar';
+        }
     }
 };

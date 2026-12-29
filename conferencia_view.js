@@ -27,7 +27,7 @@
     }
 
     // -------------------------------------------------------------
-    // 1. SELECTOR DE SUB-PESTAÑA (Oraciones / Clases / Escrituras / Conferencia)
+    // 1. SELECTOR DE SUB-PESTAÑA (Oraciones / Clases / Escrituras / Conferencia / Líderes)
     // -------------------------------------------------------------
     function initSubnavSwitcher() {
         const hasOracionesPanel = Boolean(document.getElementById('subview-iglesia-oraciones'));
@@ -43,18 +43,22 @@
         const iglesiaPanel = document.getElementById('subview-iglesia-clases');
         const escriturasPanel = document.getElementById('subview-escrituras');
         const conferenciaPanel = document.getElementById('subview-conferencia');
+        const lideresPanel = document.getElementById('subview-iglesia-lideres');
         const btnOraciones = document.getElementById('btn-subview-iglesia-oraciones');
         const btnIglesia = document.getElementById('btn-subview-iglesia-clases');
         const btnEscrituras = document.getElementById('btn-subview-escrituras');
         const btnConferencia = document.getElementById('btn-subview-conferencia');
+        const btnLideres = document.getElementById('btn-subview-iglesia-lideres');
 
         if (!escriturasPanel || !conferenciaPanel) return;
 
         const hasOraciones = Boolean(oracionesPanel);
         const hasIglesia = Boolean(iglesiaPanel);
+        const hasLideres = Boolean(lideresPanel);
         const validTabs = ['escrituras', 'conferencia'];
         if (hasOraciones) validTabs.push('oraciones');
         if (hasIglesia) validTabs.push('clases');
+        if (hasLideres) validTabs.push('lideres');
 
         let activeTab = validTabs.includes(subviewId)
             ? subviewId
@@ -64,11 +68,19 @@
         if (iglesiaPanel) iglesiaPanel.style.display = activeTab === 'clases' ? 'block' : 'none';
         escriturasPanel.style.display = activeTab === 'escrituras' ? 'block' : 'none';
         conferenciaPanel.style.display = activeTab === 'conferencia' ? 'block' : 'none';
+        if (lideresPanel) lideresPanel.style.display = activeTab === 'lideres' ? 'block' : 'none';
 
         if (btnOraciones) btnOraciones.classList.toggle('active', activeTab === 'oraciones');
         if (btnIglesia) btnIglesia.classList.toggle('active', activeTab === 'clases');
         if (btnEscrituras) btnEscrituras.classList.toggle('active', activeTab === 'escrituras');
         if (btnConferencia) btnConferencia.classList.toggle('active', activeTab === 'conferencia');
+        if (btnLideres) btnLideres.classList.toggle('active', activeTab === 'lideres');
+
+        if (localStorage.getItem('activeDashboardView') === 'view-iglesia') {
+            document.querySelectorAll('.nav-tab-btn[data-view="view-iglesia"]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-subview') === activeTab);
+            });
+        }
 
         if (saveState) {
             const storageKey = (hasOraciones || hasIglesia) ? 'vromlix_iglesia_subview' : 'vromlix_mormon_subview';

@@ -29,21 +29,29 @@ function initMainNavigation() {
     const views = document.querySelectorAll('.dashboard-view');
     const savedView = localStorage.getItem('activeDashboardView') || 'view-principal';
 
-    function switchView(viewId) {
+    function switchView(viewId, subviewId) {
+        const targetSub = subviewId || (viewId === 'view-iglesia' ? (localStorage.getItem('vromlix_iglesia_subview') || 'oraciones') : '');
         navButtons.forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
+            const matchesView = btn.getAttribute('data-view') === viewId;
+            const btnSub = btn.getAttribute('data-subview') || '';
+            const isActive = matchesView && (!btnSub || btnSub === targetSub);
+            btn.classList.toggle('active', isActive);
         });
         views.forEach(v => {
             v.classList.toggle('active', v.id === viewId);
         });
         localStorage.setItem('activeDashboardView', viewId);
+        if (viewId === 'view-iglesia' && targetSub && typeof window.switchMormonSubview === 'function') {
+            window.switchMormonSubview(targetSub);
+        }
     }
 
     navButtons.forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             const targetView = btn.getAttribute('data-view');
-            switchView(targetView);
+            const targetSub = btn.getAttribute('data-subview') || '';
+            switchView(targetView, targetSub);
             // Actualizar URL sin provocar scroll brusco hacia abajo
             if (history.replaceState) {
                 history.replaceState(null, null, '#' + targetView);
@@ -1001,32 +1009,176 @@ function initTasks() {
         if (btn) btn.textContent = isHidden ? btn.getAttribute('data-show-text') : 'Ocultar tareas ▴';
     };
 
+    let mainNotesCache = [];
+    let currentEditingMainNote = null;
+
+    function isLocalDesktopMode() {
+        const host = window.location.hostname;
+        return (host === 'localhost' || host === '127.0.0.1') && window.innerWidth > 900;
+    }
+
+    function handleOpenMainNote(evt, note) {
+        if (!note) return;
+        if (isLocalDesktopMode() && note.vault_path && typeof window.openObsidianNote === 'function') {
+            window.openObsidianNote(evt, note.vault_path);
+            return;
+        }
+        window.openMainNoteModal(note);
+    }
+
+    async function loadMainNotes() {
+        const savedNotes = localStorage.getItem('vromlix_main_notes');
+        if (savedNotes && mainNotesCache.length === 0) {
+            try {
+                mainNotesCache = JSON.parse(savedNotes);
+                renderProjects();
+            } catch (e) {}
+        }
+        try {
+            const res = await fetch('/api/main-notes');
+            const data = await res.json();
+            if (res.ok && data.success && Array.isArray(data.notes)) {
+                mainNotesCache = data.notes;
+                localStorage.setItem('vromlix_main_notes', JSON.stringify(mainNotesCache));
+                renderProjects();
+            }
+        } catch (err) {
+            console.warn('Usando caché local de notas Main:', err);
+        }
+    }
+
+    async function saveMainNotePatch(patchPayload, toastMsg) {
+        try {
+            const res = await fetch('/api/main-notes/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(patchPayload)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) throw new Error(data.error || 'Error guardando nota');
+            mainNotesCache = data.notes || mainNotesCache;
+            localStorage.setItem('vromlix_main_notes', JSON.stringify(mainNotesCache));
+            renderProjects();
+            if (toastMsg) showToast(toastMsg, 'success');
+            return data.note;
+        } catch (err) {
+            showToast(`Error: ${err.message}`, 'error');
+            return null;
+        }
+    }
+
+    window.createMainObsidianNote = async function(titleOpt, catOpt) {
+        const topInput = document.getElementById('main-new-note-input');
+        const title = (typeof titleOpt === 'string' ? titleOpt : (topInput ? topInput.value : '')).trim();
+        if (!title) {
+            if (topInput) topInput.focus();
+            return;
+        }
+        const category = catOpt || (currentProjectCat !== 'all' ? currentProjectCat : 'tech');
+        const createdNote = await saveMainNotePatch({
+            title,
+            category,
+            is_focus: currentProjectScope === 'focus'
+        }, `Nota "${title}" creada en Obsidian`);
+        if (topInput && typeof titleOpt !== 'string') topInput.value = '';
+        if (createdNote) {
+            handleOpenMainNote(null, createdNote);
+        }
+    };
+
+    window.openMainNoteModal = function(note) {
+        const modal = document.getElementById('main-note-modal');
+        if (!modal || !note) return;
+        currentEditingMainNote = note;
+        const heading = document.getElementById('main-note-modal-heading');
+        const tInput = document.getElementById('main-note-title-input');
+        const cSelect = document.getElementById('main-note-cat-select');
+        const bInput = document.getElementById('main-note-body-input');
+        const openObsBtn = document.getElementById('open-obsidian-main-note-btn');
+        if (heading) heading.textContent = note.title || 'Editar Nota';
+        if (tInput) tInput.value = note.title || '';
+        if (cSelect) cSelect.value = note.category || 'tech';
+        if (bInput) bInput.value = note.body || '';
+        if (openObsBtn) {
+            openObsBtn.style.display = isLocalDesktopMode() && note.vault_path ? '' : 'none';
+            openObsBtn.onclick = (e) => window.openObsidianNote(e, note.vault_path);
+        }
+        modal.classList.remove('hidden');
+        setTimeout(() => { if (bInput) bInput.focus(); }, 60);
+    };
+
+    (function bindMainNoteModalEvents() {
+        const modal = document.getElementById('main-note-modal');
+        const closeBtn = document.getElementById('close-main-note-modal-btn');
+        const saveBtn = document.getElementById('save-main-note-btn');
+        const archiveBtn = document.getElementById('archive-main-note-btn');
+        if (!modal || modal.dataset.bound) return;
+        modal.dataset.bound = 'true';
+
+        const closeMainModal = () => {
+            modal.classList.add('hidden');
+            currentEditingMainNote = null;
+        };
+        if (closeBtn) closeBtn.addEventListener('click', closeMainModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeMainModal();
+        });
+        if (saveBtn) {
+            saveBtn.addEventListener('click', async () => {
+                if (!currentEditingMainNote) return;
+                const tInput = document.getElementById('main-note-title-input');
+                const cSelect = document.getElementById('main-note-cat-select');
+                const bInput = document.getElementById('main-note-body-input');
+                const updated = await saveMainNotePatch({
+                    slug: currentEditingMainNote.slug,
+                    title: tInput ? tInput.value.trim() : currentEditingMainNote.title,
+                    category: cSelect ? cSelect.value : currentEditingMainNote.category,
+                    body: bInput ? bInput.value : currentEditingMainNote.body
+                }, '✅ Nota guardada en Vault_Conocimiento/01_NOTAS_MAIN');
+                if (updated) closeMainModal();
+            });
+        }
+        if (archiveBtn) {
+            archiveBtn.addEventListener('click', async () => {
+                if (!currentEditingMainNote) return;
+                if (!confirm(`¿Archivar la nota "${currentEditingMainNote.title}" en 99_Archivo_Historico?`)) return;
+                try {
+                    const res = await fetch('/api/main-notes/delete', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ slug: currentEditingMainNote.slug })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        mainNotesCache = data.notes || [];
+                        localStorage.setItem('vromlix_main_notes', JSON.stringify(mainNotesCache));
+                        renderProjects();
+                        closeMainModal();
+                        showToast('📦 Nota archivada en Obsidian', 'success');
+                    }
+                } catch (err) {
+                    showToast(`Error archivando: ${err.message}`, 'error');
+                }
+            });
+        }
+    })();
+
     function renderProjects() {
         initQuickCaptureWidget();
         const grid = document.getElementById("projects-bento-grid");
         if (!grid) return;
         grid.innerHTML = "";
 
-        const allProjects = tasksState.weekly.antigravity || [];
-
-        // Ensure default is_focus on initial load
-        allProjects.forEach(p => {
-            if (p.is_focus === undefined) {
-                const t = (p.title || "").toLowerCase();
-                if (t.includes("mera kirai") || t.includes("postula") || t.includes("nexo")) {
-                    p.is_focus = true;
-                } else {
-                    p.is_focus = false;
-                }
-            }
-        });
+        const allProjects = mainNotesCache.length > 0
+            ? mainNotesCache
+            : (tasksState.weekly.antigravity || []).map(p => ({ ...p, body: p.action_items || p.details || '', preview: p.details || p.action_items || '' }));
 
         // Update counters
         const totalCount = allProjects.length;
         const focusCount = allProjects.filter(p => p.is_focus && !p.completed).length;
 
         const totalCounterEl = document.getElementById("projects-total-counter");
-        if (totalCounterEl) totalCounterEl.textContent = `${totalCount} proyectos`;
+        if (totalCounterEl) totalCounterEl.textContent = `${totalCount} notas`;
 
         const countAllEl = document.getElementById("count-proj-all");
         if (countAllEl) countAllEl.textContent = totalCount;
@@ -1046,10 +1198,10 @@ function initTasks() {
 
         // Define 4 Macro-Area Categories
         const CATEGORIES = [
-            { id: "negocios", label: "Marcas & Difusión", icon: "🚀", class: "cat-biz", placeholder: "+ Añadir a Marcas..." },
-            { id: "carrera", label: "Software & Nuevos Negocios", icon: "💼", class: "cat-career", placeholder: "+ Añadir a Software..." },
-            { id: "tech", label: "Sistemas & Ecosistema Tech", icon: "🛠️", class: "cat-tech", placeholder: "+ Añadir a Tech..." },
-            { id: "fe", label: "Personas, Hogar & Fe", icon: "🏛️", class: "cat-faith", placeholder: "+ Añadir a Personas..." }
+            { id: "negocios", label: "Marcas & Difusión", icon: "🚀", class: "cat-biz", placeholder: "+ Nueva nota en Marcas..." },
+            { id: "carrera", label: "Software & Nuevos Negocios", icon: "💼", class: "cat-career", placeholder: "+ Nueva nota en Software..." },
+            { id: "tech", label: "Sistemas & Ecosistema Tech", icon: "🛠️", class: "cat-tech", placeholder: "+ Nueva nota en Tech..." },
+            { id: "fe", label: "Personas, Hogar & Fe", icon: "🏛️", class: "cat-faith", placeholder: "+ Nueva nota en Personas..." }
         ];
 
         // Categories to display based on pill filter
@@ -1202,46 +1354,9 @@ function initTasks() {
                 if (e.key === "Enter") {
                     const title = quickInput.value.trim();
                     if (title !== "") {
-                        // 1. Create card
-                        if (!tasksState.weekly.antigravity) tasksState.weekly.antigravity = [];
-                        const newProj = {
-                            time: "",
-                            title: title,
-                            details: "",
-                            action_items: "",
-                            completed: false,
-                            category: cat.id,
-                            is_focus: currentProjectScope === "focus"
-                        };
-                        tasksState.weekly.antigravity.unshift(newProj);
-                        pendingEditProject = { catId: cat.id, projectRef: newProj };
+                        e.preventDefault();
                         quickInput.value = "";
-                        saveTasks();
-                        renderWeeklyTasks();
-                        showToast(`"${title}" añadido. Presiona Enter para abrir y editar 📝`, "success");
-                    } else {
-                        // 2. Empty input + Enter pressed -> Open card if pending
-                        if (pendingEditProject && pendingEditProject.catId === cat.id) {
-                            e.preventDefault();
-                            const targetRef = pendingEditProject.projectRef;
-                            pendingEditProject = null;
-                            const origIdx = tasksState.weekly.antigravity.indexOf(targetRef);
-                            if (origIdx !== -1) {
-                                openTaskModal("antigravity", origIdx);
-                            }
-                        }
-                    }
-                } else if (e.key === "Escape") {
-                    pendingEditProject = null;
-                    quickInput.classList.remove("awaiting-edit-enter");
-                    quickInput.placeholder = cat.placeholder;
-                    quickInput.blur();
-                } else {
-                    // Typing any other key resets pendingEditProject
-                    if (pendingEditProject && pendingEditProject.catId === cat.id) {
-                        pendingEditProject = null;
-                        quickInput.classList.remove("awaiting-edit-enter");
-                        quickInput.placeholder = cat.placeholder;
+                        window.createMainObsidianNote(title, cat.id);
                     }
                 }
             });
@@ -1256,27 +1371,20 @@ function initTasks() {
         const cat = getProjectCategory(proj);
         const catMeta = getCategoryMeta(cat);
 
-        // Parse action items
-        const rawLines = (proj.action_items || "")
-            .split("\n")
-            .map(l => l.trim())
-            .filter(l => l.length > 0);
-
         const card = document.createElement("div");
         card.className = `project-bento-card ${catMeta.class} ${proj.completed ? "completed" : ""} ${proj.is_focus ? "is-focus" : ""}`;
         card.tabIndex = 0;
         card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `Abrir proyecto ${proj.title || ''}`);
+        card.setAttribute("aria-label", `Abrir nota ${proj.title || ''} en Obsidian`);
         card.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
                 if (e.target === card || e.target.classList.contains("proj-card-title") || e.target.classList.contains("proj-card-body")) {
                     e.preventDefault();
-                    openTaskModal("antigravity", origIdx);
+                    handleOpenMainNote(e, proj);
                 }
             }
         });
 
-        // Top Header: Tag + Controls (Star, Delete)
         const cardHeader = document.createElement("div");
         cardHeader.className = "proj-card-header";
 
@@ -1289,41 +1397,34 @@ function initTasks() {
 
         const starBtn = document.createElement("button");
         starBtn.className = `btn-proj-star ${proj.is_focus ? "active" : ""}`;
-        starBtn.title = proj.is_focus ? "Quitar de Foco Semanal" : "Marcar como Foco Semanal ⭐";
+        starBtn.title = proj.is_focus ? "Quitar de Foco" : "Marcar como Foco ⭐";
         starBtn.innerHTML = proj.is_focus ? "⭐" : "☆";
         starBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            proj.is_focus = !proj.is_focus;
-            saveTasks();
-            renderWeeklyTasks();
-            showToast(proj.is_focus ? `"${proj.title}" añadido al Foco Semanal ⭐` : `Quitado del Foco`, "success");
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "btn-proj-delete";
-        delBtn.title = "Eliminar proyecto";
-        delBtn.textContent = "×";
-        delBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (confirm(`¿Eliminar el proyecto "${proj.title}"?`)) {
-                tasksState.weekly.antigravity.splice(origIdx, 1);
-                saveTasks();
-                renderWeeklyTasks();
-                showToast("Proyecto eliminado", "success");
+            if (proj.slug) {
+                saveMainNotePatch({ slug: proj.slug, is_focus: !proj.is_focus }, !proj.is_focus ? `"${proj.title}" en Foco ⭐` : `Quitado del Foco`);
             }
         });
 
+        const editBtn = document.createElement("button");
+        editBtn.className = "btn-compact-edit";
+        editBtn.title = "Editar aquí (web/móvil)";
+        editBtn.textContent = "✏️";
+        editBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (proj.slug) window.openMainNoteModal(proj);
+            else openTaskModal("antigravity", origIdx);
+        });
+
         headerActions.appendChild(starBtn);
-        headerActions.appendChild(delBtn);
+        headerActions.appendChild(editBtn);
         cardHeader.appendChild(tag);
         cardHeader.appendChild(headerActions);
         card.appendChild(cardHeader);
 
-        // Card Body
         const cardBody = document.createElement("div");
         cardBody.className = "proj-card-body";
 
-        // Title & Checkbox
         const titleRow = document.createElement("div");
         titleRow.className = "proj-title-row";
 
@@ -1333,9 +1434,9 @@ function initTasks() {
         chk.checked = !!proj.completed;
         chk.addEventListener("click", (e) => {
             e.stopPropagation();
-            proj.completed = !proj.completed;
-            saveTasks();
-            renderWeeklyTasks();
+            if (proj.slug) {
+                saveMainNotePatch({ slug: proj.slug, completed: !proj.completed });
+            }
         });
 
         const titleText = document.createElement("h3");
@@ -1346,101 +1447,19 @@ function initTasks() {
         titleRow.appendChild(titleText);
         cardBody.appendChild(titleRow);
 
-        if (proj.details && proj.details.trim() !== "") {
+        const snippet = (proj.preview || proj.details || "").trim();
+        if (snippet) {
             const detailsP = document.createElement("p");
             detailsP.className = "proj-card-details";
-            detailsP.textContent = proj.details;
+            detailsP.style.marginTop = "4px";
+            detailsP.textContent = snippet.length > 140 ? snippet.slice(0, 140) + "…" : snippet;
             cardBody.appendChild(detailsP);
         }
 
-        // Action Items Box & Next Action
-        if (rawLines.length > 0) {
-            const nextActionBox = document.createElement("div");
-            nextActionBox.className = "proj-next-action-box";
-
-            const cleanFirstLine = rawLines[0].replace(/^[\*\•\-\s]+/, "");
-            nextActionBox.innerHTML = `
-                <div class="next-action-header">
-                    <span class="next-action-label">👉 PRÓXIMA ACCIÓN:</span>
-                    <span class="proj-task-count-badge">${rawLines.length} pendientes</span>
-                </div>
-                <div class="next-action-text">${escapeHTML(cleanFirstLine)}</div>
-            `;
-            cardBody.appendChild(nextActionBox);
-
-            // Reclamo visual banner if present in action_items
-            if ((proj.action_items || "").includes("⚠️ RECLAMO")) {
-                const reclamoBox = document.createElement("div");
-                reclamoBox.className = "proj-reclamo-banner";
-                reclamoBox.innerHTML = `<span>⚠️ Reclamo al Chat registrado (Toca para leer)</span>`;
-                reclamoBox.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    openTaskModal("antigravity", origIdx);
-                });
-                cardBody.appendChild(reclamoBox);
-            }
-
-            if (rawLines.length > 1) {
-                const extraBox = document.createElement("div");
-                extraBox.className = "proj-extra-actions-box hidden";
-                extraBox.id = `proj-extra-${origIdx}`;
-
-                const extraList = document.createElement("ul");
-                extraList.className = "proj-extra-list";
-                rawLines.slice(1).forEach(itemLine => {
-                    const li = document.createElement("li");
-                    const cleanText = itemLine.replace(/^[\*\•\-\s]+/, "");
-                    if (cleanText.includes("⚠️ RECLAMO")) {
-                        li.className = "item-reclamo-highlight";
-                        li.innerHTML = `<strong>${escapeHTML(cleanText)}</strong>`;
-                    } else if (cleanText.includes("📋 MENSAJE")) {
-                        li.className = "item-msg-highlight";
-                        li.innerHTML = `<strong>${escapeHTML(cleanText)}</strong>`;
-                    } else {
-                        li.textContent = cleanText;
-                    }
-                    extraList.appendChild(li);
-                });
-                extraBox.appendChild(extraList);
-                cardBody.appendChild(extraBox);
-
-                const toggleBtn = document.createElement("button");
-                toggleBtn.className = "proj-toggle-btn";
-                toggleBtn.id = `proj-btn-toggle-${origIdx}`;
-                toggleBtn.setAttribute("data-show-text", `Ver ${rawLines.length - 1} pendientes más ▾`);
-                toggleBtn.textContent = `Ver ${rawLines.length - 1} pendientes más ▾`;
-                toggleBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    window.toggleExtraActions(origIdx);
-                });
-                cardBody.appendChild(toggleBtn);
-            }
-        } else {
-            const emptyAction = document.createElement("div");
-            emptyAction.className = "proj-empty-action";
-            emptyAction.textContent = "Sin tareas pendientes. Toca para redactar.";
-            cardBody.appendChild(emptyAction);
-        }
-
         card.appendChild(cardBody);
-
-        // Card Footer / Edit Button
-        const cardFooter = document.createElement("div");
-        cardFooter.className = "proj-card-footer";
-        const editBtn = document.createElement("button");
-        editBtn.className = "btn-edit-proj";
-        editBtn.innerHTML = `📝 Editar / Ver todo`;
-        editBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            openTaskModal("antigravity", origIdx);
-        });
-        cardFooter.appendChild(editBtn);
-        card.appendChild(cardFooter);
-
-        // Clicking card also opens modal
         card.addEventListener("click", (e) => {
             if (e.target.closest("button") || e.target.classList.contains("task-checkbox")) return;
-            openTaskModal("antigravity", origIdx);
+            handleOpenMainNote(e, proj);
         });
 
         return card;
@@ -1451,23 +1470,16 @@ function initTasks() {
         strip.className = `proj-compact-strip ${proj.completed ? "completed" : ""}`;
         strip.tabIndex = 0;
         strip.setAttribute("role", "button");
-        strip.setAttribute("aria-label", `Abrir proyecto ${proj.title || ''}`);
+        strip.setAttribute("aria-label", `Abrir nota ${proj.title || ''} en Obsidian`);
         strip.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
                 if (e.target === strip || e.target.classList.contains("compact-title") || e.target.classList.contains("compact-left")) {
                     e.preventDefault();
-                    openTaskModal("antigravity", origIdx);
+                    handleOpenMainNote(e, proj);
                 }
             }
         });
 
-        // Parse action items count
-        const rawLines = (proj.action_items || "")
-            .split("\n")
-            .map(l => l.trim())
-            .filter(l => l.length > 0);
-
-        // Left: checkbox + dot + title
         const leftBox = document.createElement("div");
         leftBox.className = "compact-left";
 
@@ -1477,9 +1489,9 @@ function initTasks() {
         chk.checked = !!proj.completed;
         chk.addEventListener("click", (e) => {
             e.stopPropagation();
-            proj.completed = !proj.completed;
-            saveTasks();
-            renderWeeklyTasks();
+            if (proj.slug) {
+                saveMainNotePatch({ slug: proj.slug, completed: !proj.completed });
+            }
         });
 
         const dot = document.createElement("span");
@@ -1493,70 +1505,39 @@ function initTasks() {
         leftBox.appendChild(dot);
         leftBox.appendChild(titleSpan);
 
-        // Right: count pill + Star + Edit + Delete
         const rightBox = document.createElement("div");
         rightBox.className = "compact-right";
 
-        if (rawLines.length > 0) {
-            const countPill = document.createElement("span");
-            countPill.className = "compact-count-pill";
-            countPill.textContent = `${rawLines.length} pend.`;
-            rightBox.appendChild(countPill);
-        }
-
-        if ((proj.action_items || "").includes("⚠️ RECLAMO")) {
-            const reclamoPill = document.createElement("span");
-            reclamoPill.className = "compact-reclamo-pill";
-            reclamoPill.textContent = "⚠️ Reclamo";
-            rightBox.appendChild(reclamoPill);
-        }
-
         const starBtn = document.createElement("button");
         starBtn.className = `btn-compact-star ${proj.is_focus ? "active" : ""}`;
-        starBtn.title = proj.is_focus ? "Quitar de Foco" : "Poner en Marcha ⭐";
+        starBtn.title = proj.is_focus ? "Quitar de Foco" : "Poner en Foco ⭐";
         starBtn.textContent = proj.is_focus ? "⭐" : "☆";
         starBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            proj.is_focus = !proj.is_focus;
-            saveTasks();
-            renderWeeklyTasks();
-            showToast(proj.is_focus ? `"${proj.title}" puesto En Marcha ⭐` : `Movido a Reserva`, "success");
+            if (proj.slug) {
+                saveMainNotePatch({ slug: proj.slug, is_focus: !proj.is_focus }, !proj.is_focus ? `"${proj.title}" en Foco ⭐` : `Quitado del Foco`);
+            }
         });
 
         const editBtn = document.createElement("button");
         editBtn.className = "btn-compact-edit";
-        editBtn.title = "Editar / Ver detalles";
+        editBtn.title = "Editar aquí (web/móvil)";
         editBtn.textContent = "✏️";
         editBtn.addEventListener("click", (e) => {
             e.stopPropagation();
-            openTaskModal("antigravity", origIdx);
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "btn-compact-del";
-        delBtn.title = "Eliminar";
-        delBtn.textContent = "×";
-        delBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (confirm(`¿Eliminar el proyecto "${proj.title}"?`)) {
-                tasksState.weekly.antigravity.splice(origIdx, 1);
-                saveTasks();
-                renderWeeklyTasks();
-                showToast("Proyecto eliminado", "success");
-            }
+            if (proj.slug) window.openMainNoteModal(proj);
+            else openTaskModal("antigravity", origIdx);
         });
 
         rightBox.appendChild(starBtn);
         rightBox.appendChild(editBtn);
-        rightBox.appendChild(delBtn);
 
         strip.appendChild(leftBox);
         strip.appendChild(rightBox);
 
-        // Clicking strip body opens modal
         strip.addEventListener("click", (e) => {
             if (e.target.closest("button") || e.target.classList.contains("task-checkbox")) return;
-            openTaskModal("antigravity", origIdx);
+            handleOpenMainNote(e, proj);
         });
 
         return strip;
@@ -1572,6 +1553,7 @@ function initTasks() {
     }
 
     loadTasks();
+    loadMainNotes();
 }
 
 // ==========================================
@@ -3054,7 +3036,7 @@ function initMedia() {
             imdbBtn.rel = 'noopener';
             imdbBtn.className = 'media-imdb-icon-btn';
             imdbBtn.title = 'Abrir en IMDb (póster y detalles)';
-            imdbBtn.innerHTML = '🌐';
+            imdbBtn.textContent = 'IMDb';
             imdbBtn.addEventListener('click', (e) => e.stopPropagation());
             topActions.appendChild(imdbBtn);
         }

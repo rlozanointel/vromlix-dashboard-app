@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261228_1620">
+    <link rel="stylesheet" href="style.css?v=20261229_1530">
 </head>
 <body>
     <div class="dashboard-container">
@@ -90,13 +90,30 @@
                 </div>
             </div>
 
-            <!-- ÁREA 2: 📚 FE & ESTUDIO -->
+            <!-- ÁREA 2: ⛪ IGLESIA (PROMOVIDA AL NIVEL 1 CON 5 PESTAÑAS DIRECTAS) -->
             <div class="nav-macro-cluster">
-                <span class="nav-cluster-label">📚 Fe</span>
+                <span class="nav-cluster-label">⛪ Iglesia</span>
                 <div class="nav-cluster-buttons">
-                    <button class="nav-tab-btn" data-view="view-iglesia" title="Clases, Oraciones, Libro de Mormón y Conferencia General">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
-                        <span>Iglesia</span>
+                    <button class="nav-tab-btn" data-view="view-iglesia" data-subview="oraciones" id="btn-subview-iglesia-oraciones" title="Oraciones SUD (clic para copiar o púlpito)">
+                        <span>🙏</span>
+                        <span>Oraciones</span>
+                    </button>
+                    <button class="nav-tab-btn" data-view="view-iglesia" data-subview="clases" id="btn-subview-iglesia-clases" title="Clases Dominicales (Barrio Estrella CDMX)">
+                        <span>📚</span>
+                        <span>Clases</span>
+                        <span id="iglesia-clases-badge" class="nav-badge-pill" style="display: none;">0</span>
+                    </button>
+                    <button class="nav-tab-btn" data-view="view-iglesia" data-subview="escrituras" id="btn-subview-escrituras" title="Libro de Mormón (239 capítulos y 106 temas)">
+                        <span>📖</span>
+                        <span>Escrituras</span>
+                    </button>
+                    <button class="nav-tab-btn" data-view="view-iglesia" data-subview="conferencia" id="btn-subview-conferencia" title="Conferencia General (37 discursos)">
+                        <span>🏛️</span>
+                        <span>Conferencias</span>
+                    </button>
+                    <button class="nav-tab-btn" data-view="view-iglesia" data-subview="lideres" id="btn-subview-iglesia-lideres" title="Organigrama de Líderes y Profetas Históricos">
+                        <span>👥</span>
+                        <span>Líderes</span>
                     </button>
                 </div>
             </div>
@@ -215,19 +232,23 @@
                             <div class="header-title-group">
                                 <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                                 <div class="projects-title-box">
-                                    <h2>Deck de Proyectos & Metas</h2>
-                                    <span class="projects-count-pill" id="projects-total-counter">13 proyectos</span>
+                                    <h2>Notas & Proyectos (Obsidian)</h2>
+                                    <span class="projects-count-pill" id="projects-total-counter">0 notas</span>
                                 </div>
                             </div>
                             
                             <!-- SCOPE TABS & CATEGORY FILTERS -->
                             <div class="projects-toolbar">
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <input type="text" id="main-new-note-input" class="proj-col-input" style="max-width:210px; padding:6px 10px;" placeholder="+ Nueva nota en Obsidian..." onkeydown="if(event.key==='Enter'){event.preventDefault(); window.createMainObsidianNote();}">
+                                    <button type="button" class="btn-primary" style="padding:6px 12px; font-size:0.82rem; font-weight:600; border-radius:var(--radius-sm);" onclick="window.createMainObsidianNote()">+ Nota</button>
+                                </div>
                                 <div class="projects-scope-group">
                                     <button class="proj-scope-btn active" id="btn-proj-scope-all" onclick="window.setProjectScope('all')">
-                                        📂 Todos (<span id="count-proj-all">13</span>)
+                                        📂 Todas (<span id="count-proj-all">0</span>)
                                     </button>
                                     <button class="proj-scope-btn" id="btn-proj-scope-focus" onclick="window.setProjectScope('focus')">
-                                        ⭐ Foco Semanal (<span id="count-proj-focus">3</span>)
+                                        ⭐ Foco (<span id="count-proj-focus">0</span>)
                                     </button>
                                 </div>
 
@@ -568,56 +589,46 @@
 
             <!-- VISTA: AUDIOS, USB CELULAR Y GLOSARIO -->
             <div id="view-audios" class="dashboard-view">
-                <!-- SUBIDA DIRECTA Y SINCRONIZACIÓN USB DE AUDIOS DEL CELULAR -->
+                <!-- SUBIDA DIRECTA Y SINCRONIZACIÓN USB DE AUDIOS DEL CELULAR (MINIMALISTA) -->
                 <section class="fossify-comms-section">
                     <div class="section-card">
-                        <div class="card-header">
-                            <div class="header-title-group">
-                                <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                                <div>
-                                    <h2>Subir Audios del Celular (Voice Recorder)</h2>
-                                    <p class="subtitle-text">Sincroniza /sdcard/Graba/ por USB o sube archivos para transcripción automática</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-content">
-                            <div class="recorder-guide-box">
-                                <div class="upload-audio-zone" id="upload-audio-zone">
-                                    <input type="file" id="audio-file-input" accept="audio/*" style="display: none;" onchange="window.handleAudioFileSelected(this)">
-                                    <button class="btn-primary" style="padding: 10px 20px; font-size: 0.95rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;" onclick="document.getElementById('audio-file-input').click()">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                                        Subir Audio (.m4a / .opus / .wav)
-                                    </button>
-                                    <button type="button" id="btn-sync-phone-usb" class="btn-secondary" style="padding: 10px 18px; font-size: 0.92rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;" onclick="window.syncPhoneRecordings()" title="Mover audios de /sdcard/Graba/ por USB con verificación SHA-256">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                                        <span>Sincronizar Celular USB</span>
-                                        <span id="phone-sync-badge" class="subnav-pill-badge" style="margin-left: 2px;">USB</span>
-                                    </button>
-                                    <span id="audio-upload-status" class="audio-status-label" style="margin-top: 6px;">Listo para procesar grabaciones de cualquier duración</span>
-                                </div>
+                        <div class="card-content" style="padding: 14px 18px;">
+                            <div class="upload-audio-zone" id="upload-audio-zone" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                <input type="file" id="audio-file-input" accept="audio/*" style="display: none;" onchange="window.handleAudioFileSelected(this)">
+                                <button class="btn-primary" style="padding: 9px 16px; font-size: 0.9rem; font-weight: 700; display: inline-flex; align-items: center; gap: 7px;" onclick="document.getElementById('audio-file-input').click()" title="Subir archivo de audio para transcripción automática">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    Subir Audio
+                                </button>
+                                <button type="button" id="btn-sync-phone-usb" class="btn-secondary" style="padding: 9px 15px; font-size: 0.88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 7px;" onclick="window.syncPhoneRecordings()" title="Mover grabaciones de /sdcard/Graba/ por USB (verificación SHA-256)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                                    <span>Sync USB</span>
+                                    <span id="phone-sync-badge" class="subnav-pill-badge" style="margin-left: 2px;">USB</span>
+                                </button>
+                                <button type="button" class="wa-rec-action-btn" title="Info del flujo: Sync USB mueve /sdcard/Graba/ con SHA-256; Auto-Firefox graba llamadas de navegador en Linux; las transcripciones se guardan en Vault_Conocimiento/02_GRABACIONES/" onclick="window.showToast && window.showToast('Sync USB mueve /sdcard/Graba/ con SHA-256 · Auto-Firefox graba llamadas web en Linux', 'info')">?</button>
+                                <span id="audio-upload-status" class="audio-status-label" style="margin-top: 0; font-size:0.82rem;"></span>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- HISTORIAL DE GRABACIONES Y GLOSARIO DINÁMICO -->
+                <!-- HISTORIAL DE GRABACIONES Y GLOSARIO (SISTEMA) -->
                 <section class="audios-archive-section">
                     <div class="section-card">
                         <div class="card-content" style="padding: 0;">
                             <!-- CAJÓN DE LLAMADAS GRABADAS Y TRANSCRIPCIONES -->
                             <details class="wa-recordings-drawer" id="wa-recordings-drawer" open>
                                 <summary class="wa-recordings-summary">
-                                    <span>🎙️ Grabaciones & Transcripciones (Celular + Linux)</span>
+                                    <span>🎙️ Grabaciones & Transcripciones</span>
                                     <span class="wa-recordings-count" id="wa-recordings-count">0</span>
                                 </summary>
                                 <div class="wa-recordings-body">
                                     <div class="wa-rec-toolbar">
                                         <div class="wa-rec-chips">
                                             <button type="button" class="wa-rec-chip active" data-rec-filter="all" onclick="window.waFilterRecordings('all')">Todas</button>
-                                            <button type="button" class="wa-rec-chip" data-rec-filter="calls" onclick="window.waFilterRecordings('calls')">📞 Llamadas Linux</button>
+                                            <button type="button" class="wa-rec-chip" data-rec-filter="calls" onclick="window.waFilterRecordings('calls')">📞 Linux</button>
                                             <button type="button" class="wa-rec-chip" data-rec-filter="uploads" onclick="window.waFilterRecordings('uploads')">🎙️ Celular</button>
                                         </div>
-                                        <input type="text" id="wa-rec-search" class="wa-rec-search" placeholder="Filtrar por nombre o fecha..." oninput="window.waSearchRecordings(this.value)">
+                                        <input type="text" id="wa-rec-search" class="wa-rec-search" placeholder="Filtrar..." oninput="window.waSearchRecordings(this.value)">
                                     </div>
                                     <div id="wa-recordings-list" class="wa-recordings-list">
                                         <div class="wa-loading-msg">Cargando grabaciones...</div>
@@ -634,22 +645,22 @@
                                     </div>
                                 </div>
                             </details>
-                            <!-- GLOSARIO DINÁMICO DE AUDIO (SIN TERMINAL NI JSON) -->
-                            <details class="wa-recordings-drawer" id="wa-glossary-drawer" ontoggle="if(this.open) window.waLoadGlossary()">
-                                <summary class="wa-recordings-summary">
-                                    <span>📖 Glosario Dinámico de Audio (Correcciones sin Terminal)</span>
+                            <!-- GLOSARIO IA DE SISTEMA (DISCRETO) -->
+                            <details class="wa-recordings-drawer" id="wa-glossary-drawer" style="opacity:0.86;" ontoggle="if(this.open) window.waLoadGlossary()">
+                                <summary class="wa-recordings-summary" style="font-size:0.78rem; color:var(--text-muted);">
+                                    <span>⚙️ Glosario IA & Auditoría Interna (Sistema)</span>
                                     <span class="wa-recordings-count" id="wa-glossary-count">0</span>
                                 </summary>
                                 <div class="wa-recordings-body">
                                     <div style="display:grid; grid-template-columns: 1fr 1fr auto auto; gap:8px; margin-bottom:10px;">
-                                        <input type="text" id="wa-glossary-wrong" class="wa-rec-search" placeholder="Lo que entendió mal (ej: ser man, artiz)">
-                                        <input type="text" id="wa-glossary-right" class="wa-rec-search" placeholder="Palabra correcta (ej: SEMARNAT, Archi)">
+                                        <input type="text" id="wa-glossary-wrong" class="wa-rec-search" placeholder="Confusión (ej: artiz)">
+                                        <input type="text" id="wa-glossary-right" class="wa-rec-search" placeholder="Correcta (ej: Archi)">
                                         <button type="button" class="wa-rec-action-btn" onclick="window.waSaveGlossaryAlias()">➕ Guardar</button>
-                                        <button type="button" class="wa-rec-action-btn" onclick="window.waAuditTranscripts()">🕵️ Auditar Chats</button>
+                                        <button type="button" class="wa-rec-action-btn" onclick="window.waAuditTranscripts()">🕵️ Auditar</button>
                                     </div>
                                     <div id="wa-glossary-audit" class="wa-recordings-list" style="display:none; max-height:200px; margin-bottom:10px;"></div>
                                     <div id="wa-glossary-list" class="wa-recordings-list" style="max-height:220px;">
-                                        <div class="wa-loading-msg">Cargando reglas del glosario...</div>
+                                        <div class="wa-loading-msg">Cargando reglas...</div>
                                     </div>
                                 </div>
                             </details>
@@ -658,27 +669,8 @@
                 </section>
             </div>
 
-            <!-- VISTA 2: IGLESIA (ORACIONES, CLASES, LIBRO DE MORMÓN & CONFERENCIA) -->
+            <!-- VISTA 2: IGLESIA (ORACIONES, CLASES, ESCRITURAS, CONFERENCIA, LÍDERES) -->
             <div id="view-iglesia" class="dashboard-view">
-                <!-- BARRA SELECTORA DE SUB-PESTAÑAS DE IGLESIA -->
-                <div class="mormon-subnav-bar adaptive-subnav-bar">
-                    <button class="mormon-subnav-btn active" id="btn-subview-iglesia-oraciones" onclick="window.switchMormonSubview('oraciones')">
-                        <span>🙏 Oraciones</span>
-                        <span class="subnav-pill-badge">Copiar</span>
-                    </button>
-                    <button class="mormon-subnav-btn" id="btn-subview-iglesia-clases" onclick="window.switchMormonSubview('clases')">
-                        <span>📚 Clases</span>
-                        <span class="subnav-pill-badge" id="iglesia-clases-badge">Capilla</span>
-                    </button>
-                    <button class="mormon-subnav-btn" id="btn-subview-escrituras" onclick="window.switchMormonSubview('escrituras')">
-                        <span>📖 Libro de Mormón</span>
-                        <span class="subnav-pill-badge">239 Capítulos</span>
-                    </button>
-                    <button class="mormon-subnav-btn" id="btn-subview-conferencia" onclick="window.switchMormonSubview('conferencia')">
-                        <span>🏛️ Conferencia General</span>
-                        <span class="subnav-pill-badge">37 Discursos</span>
-                    </button>
-                </div>
 
                 <!-- SUB-PANEL 0A: ORACIONES SUD -->
                 <div id="subview-iglesia-oraciones" class="subview-panel-box">
@@ -712,38 +704,35 @@
                                     <p class="subtitle-text"><span id="church-target-sunday">Próximo domingo</span></p>
                                 </div>
                             </div>
-                            <div class="header-action-group">
-                                <button type="button" id="church-trigger-scan-btn" class="btn-primary" style="padding: 7px 14px; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; font-size: 0.84rem;" title="Leer grupos de WhatsApp ahora">
-                                    🔄 Escanear WhatsApp
+                            <div class="header-action-group" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                                <button type="button" class="btn-secondary" id="church-metric-card-unread" style="padding: 6px 11px; font-size: 0.82rem; font-weight:600; cursor:pointer;">📥 Pendientes (<span id="church-metric-unread">0</span>)</button>
+                                <button type="button" class="btn-secondary" id="church-metric-card-archived" style="padding: 6px 11px; font-size: 0.82rem; cursor:pointer;" title="Clases pasadas en Obsidian">✅ Historial (<span id="church-metric-archived">0</span>)</button>
+                                <button type="button" class="btn-secondary" id="church-metric-card-groups" style="padding: 6px 11px; font-size: 0.82rem; cursor:pointer;" title="Grupos monitoreados">📡 Grupos (<span id="church-metric-groups">2</span>)</button>
+                                <button type="button" id="church-trigger-scan-btn" class="btn-primary" style="padding: 6px 13px; border-radius: var(--radius-md); font-weight: 600; cursor: pointer; font-size: 0.82rem;" title="Leer grupos de Barrio Estrella ahora">
+                                    🔄 Escanear
                                 </button>
                             </div>
                         </div>
 
                         <div class="card-content">
-                            <!-- MÉTRICAS INTERACTIVAS ESTILO YOUTUBE -->
-                            <div class="agent-metrics-row" style="margin-bottom: 16px;">
-                                <div class="agent-metric-card interactive-metric active-metric-card" id="church-metric-card-unread" title="Clases activas para preparar este domingo">
-                                    <div class="agent-metric-icon">📥</div>
-                                    <div class="agent-metric-info">
-                                        <span class="agent-metric-val" id="church-metric-unread">0</span>
-                                        <span class="agent-metric-lbl">Para este Domingo</span>
-                                    </div>
+                            <!-- PREPARADOR RÁPIDO DE CLASE (MODO MAESTRO / QUÓRUM) -->
+                            <details id="church-prep-drawer" class="wa-recordings-drawer" style="margin-bottom: 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                                <summary class="wa-recordings-summary">
+                                    <span>🎓 Preparar Mi Clase (Modo Maestro — Conferencia o Link)</span>
+                                    <span class="subnav-pill-badge">Quórum / Esc. Dom.</span>
+                                </summary>
+                                <div class="wa-recordings-body" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                                    <select id="church-prep-type-select" class="translator-select" style="padding:7px 10px; font-size:0.84rem; height:36px;">
+                                        <option value="quorum">👔 Cuórum de Élderes</option>
+                                        <option value="escuela_dominical">📖 Escuela Dominical</option>
+                                    </select>
+                                    <select id="church-prep-talk-select" class="translator-select" style="flex:1; min-width:220px; padding:7px 10px; font-size:0.84rem; height:36px;">
+                                        <option value="">-- Elegir discurso de Conferencia Oct 2026 --</option>
+                                    </select>
+                                    <input type="text" id="church-prep-url-input" class="wa-rec-search" style="flex:1; min-width:200px;" placeholder="O pegar link oficial (churchofjesuschrist.org)...">
+                                    <button type="button" id="church-prep-submit-btn" class="btn-primary" style="padding:8px 14px; font-size:0.84rem; font-weight:600;" onclick="window.prepareChurchClassFromUI()">✨ Generar Guía para Enseñar</button>
                                 </div>
-                                <div class="agent-metric-card interactive-metric" id="church-metric-card-archived" title="Clases pasadas respaldadas en Obsidian">
-                                    <div class="agent-metric-icon">✅</div>
-                                    <div class="agent-metric-info">
-                                        <span class="agent-metric-val" id="church-metric-archived">0</span>
-                                        <span class="agent-metric-lbl">Vistas / Archivadas</span>
-                                    </div>
-                                </div>
-                                <div class="agent-metric-card interactive-metric" id="church-metric-card-groups" title="Agregar o pausar grupos de WhatsApp">
-                                    <div class="agent-metric-icon">📡</div>
-                                    <div class="agent-metric-info">
-                                        <span class="agent-metric-val" id="church-metric-groups">4</span>
-                                        <span class="agent-metric-lbl">Grupos Monitoreados</span>
-                                    </div>
-                                </div>
-                            </div>
+                            </details>
 
                             <!-- FILTROS POR CLASE + BUSCADOR -->
                             <div class="yt-toolbar-row" style="margin-bottom: 16px;">
@@ -820,7 +809,7 @@
                                     <span>⭐ Guardados</span>
                                     <span class="fav-count-badge" id="mormon-fav-count-badge">0</span>
                                 </button>
-                                <button id="mormon-toggle-drawer-btn" class="btn-mormon-action btn-mormon-drawer active" onclick="window.toggleMinisterioDrawer()" title="Abrir/Cerrar índice de 106 temas de ministración">
+                                <button id="mormon-toggle-drawer-btn" class="btn-mormon-action btn-mormon-drawer" onclick="window.toggleMinisterioDrawer()" title="Abrir/Cerrar índice de 106 temas de ministración (incluye Salud Mental)">
                                     📑 Temas (106)
                                 </button>
                                 <button id="mormon-random-btn" class="btn-mormon-action" title="Capítulo aleatorio de inspiración">
@@ -835,8 +824,8 @@
                             </div>
                         </div>
 
-                        <!-- DRAWER DE PESTAÑAS DE MINISTRACIÓN ESTRUCTURADO (106 TEMAS EN 8 ÁREAS) -->
-                        <div id="mormon-ministerio-drawer" class="mormon-ministerio-drawer">
+                        <!-- DRAWER DE PESTAÑAS DE MINISTRACIÓN ESTRUCTURADO (COLAPSADO POR DEFECTO EN MÓVIL) -->
+                        <div id="mormon-ministerio-drawer" class="mormon-ministerio-drawer" style="display: none;">
                             <!-- Fila 1: Título, Badge de Filtro Activo y Selector de Modo de Vista -->
                             <div class="drawer-header-row">
                                 <div class="drawer-title-group">
@@ -1018,6 +1007,32 @@
                         <!-- Renderizado dinámicamente desde conferencia_data.js -->
                     </div>
                 </div> <!-- FIN SUB-PANEL 2: CONFERENCIA -->
+
+                <!-- SUB-PANEL 3: LÍDERES ACTUALES Y PROFETAS HISTÓRICOS -->
+                <div id="subview-iglesia-lideres" class="subview-panel-box" style="display: none;">
+                    <div class="section-card">
+                        <div class="card-header">
+                            <div class="header-title-group">
+                                <span style="font-size: 1.35rem;">👥</span>
+                                <div>
+                                    <h2>Líderes Actuales y Profetas Históricos</h2>
+                                    <p class="subtitle-text">Mundial · Área México · Estaca Churubusco · Barrio Estrella · Actualización semestral (Abr/Oct)</p>
+                                </div>
+                            </div>
+                            <a href="https://www.churchofjesuschrist.org/learn/general-authorities?lang=spa" target="_blank" rel="noopener" class="btn-secondary" style="padding: 6px 12px; font-size: 0.82rem; text-decoration:none;">🌐 Directorio Oficial</a>
+                        </div>
+                        <div class="card-content">
+                            <div class="leaders-toolbar-row">
+                                <div class="yt-filter-chips">
+                                    <button type="button" class="yt-filter-chip active" id="btn-leaders-org" onclick="window.switchChurchLeadersSection('org')">⛪ Organigrama Actual</button>
+                                    <button type="button" class="yt-filter-chip" id="btn-leaders-profetas" onclick="window.switchChurchLeadersSection('profetas')">📜 Profetas (Mayores y Menores)</button>
+                                </div>
+                                <input type="text" id="leaders-search-input" class="wa-rec-search" style="max-width: 280px;" placeholder="Filtrar líder, profeta o barrio..." oninput="window.filterChurchLeaders(this.value)">
+                            </div>
+                            <div id="church-leaders-container"></div>
+                        </div>
+                    </div>
+                </div> <!-- FIN SUB-PANEL 3: LÍDERES -->
             </div>
 
             <div id="view-multimedia" class="dashboard-view">
@@ -1395,6 +1410,47 @@
         </div>
     </div>
 
+    <!-- MODAL EDITOR DE NOTA RÁPIDA EN OBSIDIAN (MÓVIL / TÚNEL) -->
+    <div id="main-note-modal" class="modal-overlay hidden">
+        <div class="modal-card" style="max-width: 680px; width: 94vw;">
+            <div class="modal-header">
+                <div class="modal-title-container">
+                    <span class="modal-category-badge">Obsidian .md</span>
+                    <h3 id="main-note-modal-heading">Editar Nota</h3>
+                </div>
+                <button type="button" id="close-main-note-modal-btn" class="modal-close-btn" title="Cerrar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-grid-2col" style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label class="modal-label">Título</label>
+                        <input type="text" id="main-note-title-input" class="modal-input" placeholder="Título de la nota...">
+                    </div>
+                    <div class="form-group">
+                        <label class="modal-label">Área</label>
+                        <select id="main-note-cat-select" class="modal-input">
+                            <option value="negocios">🚀 Marcas & Difusión</option>
+                            <option value="carrera">💼 Software & Negocios</option>
+                            <option value="tech">🛠️ Tech</option>
+                            <option value="fe">🏛️ Personas & Fe</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="modal-label">Contenido Markdown</label>
+                    <textarea id="main-note-body-input" class="modal-textarea main-note-editor-textarea" rows="12" placeholder="Escribe libremente en Markdown..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer" style="justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                <button type="button" id="archive-main-note-btn" class="btn-danger-light">📦 Archivar</button>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" id="open-obsidian-main-note-btn" class="btn-secondary">🧠 Abrir en Obsidian</button>
+                    <button type="button" id="save-main-note-btn" class="btn-primary">💾 Guardar .md</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL COMPACTO DE EDICIÓN DE PELÍCULA / SERIE -->
     <div id="media-edit-modal" class="modal-overlay hidden">
         <div class="modal-card media-modal-card">
@@ -1677,14 +1733,15 @@
 
     <script src="initial_data.js"></script>
     <script src="auth_gate.js"></script>
-    <script src="app.js?v=20261228_1620"></script>
+    <script src="app.js?v=20261229_1530"></script>
     <script src="agent_ops_view.js?v=20261224_1400"></script>
     <script src="youtube_view.js?v=20261228_1620"></script>
-    <script src="mormon_view.js?v=20261117_1830"></script>
+    <script src="mormon_view.js?v=20261229_1530"></script>
     <script src="conferencia_data.js?v=20261024_1400"></script>
-    <script src="conferencia_view.js?v=20261117_1940"></script>
-    <script src="church_classes_view.js?v=20261228_1620"></script>
-    <script src="whatsapp_view.js?v=20261228_1620"></script>
+    <script src="conferencia_view.js?v=20261229_1530"></script>
+    <script src="church_classes_view.js?v=20261229_1530"></script>
+    <script src="church_leaders_view.js?v=20261229_1530"></script>
+    <script src="whatsapp_view.js?v=20261229_1530"></script>
     <script src="metro_router.js?v=20261224_2020"></script>
     <script src="metro_map.js?v=20261224_2020"></script>
     <script>

@@ -7163,7 +7163,7 @@
 
     let activeCategoryFilter = 'all';
     let searchQuery = '';
-    let isDrawerOpen = true;
+    let isDrawerOpen = false;
     let activeTopicFilterId = null;
     let drawerViewMode = 'cards'; // 'cards' | 'az'
     let drawerSearchQuery = '';
