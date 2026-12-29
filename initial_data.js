@@ -301,6 +301,27 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt21285562"
     },
     {
+      "Official Title": "The Man from Earth: Holocene",
+      "Spanish Title": "El Hombre de la Tierra: Holocene",
+      "Genres": "Drama, Science Fiction",
+      "Release Year": "2017",
+      "Release Date": "2017-10-13",
+      "IMDb Rating": 5.2,
+      "Vromlix Score": 51,
+      "Plot Summary": "14,000-year-old \"Man from Earth\" John Oldman, now teaching in northern California, realizes that not only is he finally starting to age, but four students have discovered his deepest secret, putting his life in grave danger and potentially destroying the world's most popular religion.",
+      "IMDb Link": "https://www.imdb.com/title/tt5770864/",
+      "Future Release Info": null,
+      "Notas De Seguimiento": null,
+      "Media Category": "Movie",
+      "Watch Status": "Unstarted",
+      "Completion Date": null,
+      "Country": "US",
+      "Directors": "Richard Schenkman",
+      "Actors": "David Lee Smith, Vanessa Williams, Michael Dorn, William Katt, Sterling Knight",
+      "Original Language": "en",
+      "imdb_id": "tt5770864"
+    },
+    {
       "Official Title": "Hershey",
       "Spanish Title": "Hershey",
       "Genres": "Drama, History, Romance",
@@ -12484,5 +12505,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2026-12-29 14:12:34"
+  "last_updated": "2026-12-29 14:18:00"
 };
