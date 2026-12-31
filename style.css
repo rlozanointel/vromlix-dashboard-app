@@ -10555,7 +10555,6 @@ summary {
 .wa-zip-badge-ok { background: rgba(37, 211, 102, 0.14); color: #4ade80; }
 .wa-zip-badge-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
 .wa-zip-dialog-footer { display: flex; justify-content: flex-end; gap: 8px; }
-}
 .wa-recordings-body { padding: 0 20px 14px 20px; }
 .wa-recordings-list {
     display: flex; flex-direction: column; gap: 8px;
