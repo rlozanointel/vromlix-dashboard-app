@@ -133,14 +133,51 @@
             ]
         },
         {
-            id: 'bofm_y_restauracion',
+            id: 'bofm',
             icon: '🌎',
-            title: 'Libro de Mormón y Dispensación de la Restauración',
-            badge: 'Testigos clave SUD',
-            note: 'En la doctrina SUD la línea profética continúa sin interrupción en las Américas y en nuestra época.',
+            title: 'Profetas del Libro de Mormón (Orden Cronológico)',
+            badge: '12 testigos principales',
+            note: 'En el Libro de Mormón NO existe división de "Mayores y Menores". Todos son testigos de Cristo organizados aquí en orden cronológico (~600 a.C. a 421 d.C.).',
             items: [
-                { name: 'Libro de Mormón (600 a.C. – 421 d.C.)', period: 'América antigua', focus: 'Lehi, Nefi, Jacob, Rey Benjamín, Abinadí, Alma (padre e hijo), Helamán, Nefi (hijo de Helamán), Samuel el Lamanita, Mormón, Éter y Moroni.' },
-                { name: 'Restauración (1830 – 2026)', period: 'Últimos días', focus: '1. José Smith · 2. Brigham Young · 3. John Taylor · 4. Wilford Woodruff · 5. Lorenzo Snow · 6. Joseph F. Smith · 7. Heber J. Grant · 8. George Albert Smith · 9. David O. McKay · 10. Joseph Fielding Smith · 11. Harold B. Lee · 12. Spencer W. Kimball · 13. Ezra Taft Benson · 14. Howard W. Hunter · 15. Gordon B. Hinckley · 16. Thomas S. Monson · 17. Russell M. Nelson · 18. Dallin H. Oaks (actual).' }
+                { name: '1. Lehi', period: '~600 a.C. (Jerusalén → América)', focus: 'Patriarca del éxodo; visión del Árbol de la Vida y profecía del Mesías.' },
+                { name: '2. Nefi', period: '~600–544 a.C.', focus: 'Autor de 1 y 2 Nefi; planchas menores y principio de obediencia («Iré y haré»).' },
+                { name: '3. Jacob', period: '~544–420 a.C.', focus: 'Hermano de Nefi; Alegoría del Olivo (Jacob 5) y pureza moral.' },
+                { name: '4. Rey Benjamín', period: '~130–124 a.C.', focus: 'Discurso desde la torre (Mosíah 2–5): servicio al prójimo y tomar el nombre de Cristo.' },
+                { name: '5. Abinadí', period: '~148 a.C.', focus: 'Mártir ante el rey Noé; profetizó la Expiación (Isaías 53 / Mosíah 15).' },
+                { name: '6. Alma (padre)', period: '~147–91 a.C.', focus: 'Converso por Abinadí; bautismos en Aguas de Mormón y primer sumo sacerdote.' },
+                { name: '7. Alma (hijo)', period: '~91–73 a.C.', focus: 'De perseguidor a profeta; fe como semilla (Alma 32) y renacer espiritual (Alma 36).' },
+                { name: '8. Helamán y Nefi', period: '~73–1 a.C.', focus: 'Líder de los 2,000 jóvenes guerreros y el fundamento firme en Cristo (Helamán 5:12).' },
+                { name: '9. Samuel el Lamanita', period: '~6 a.C.', focus: 'Profetizó sobre el muro señales del nacimiento y muerte de Jesucristo.' },
+                { name: '10. Mormón', period: '~322–385 d.C.', focus: 'Historiador, general y compilador principal de las planchas; doctrina de la caridad (Moroni 7).' },
+                { name: '11. Éter (Jareditas)', period: 'Época jaredita (~2200–600 a.C.)', focus: 'Último profeta jaredita; compendio de Moroni sobre la fe antes del milagro (Éter 12).' },
+                { name: '12. Moroni', period: '~385–421 d.C.', focus: 'Hijo de Mormón; cerró el registro, dejó la promesa de Moroni 10:3-5 y sepultó las planchas.' }
+            ]
+        },
+        {
+            id: 'restauracion',
+            icon: '✨',
+            title: 'Presidentes de la Iglesia (Restauración 1830 – 2026)',
+            badge: '18 profetas modernos',
+            note: 'Sucesión apostólica ininterrumpida desde José Smith hasta Dallin H. Oaks (años de presidencia y duración aproximada).',
+            items: [
+                { name: '1. José Smith', period: '1830/1832–1844 (12–14 años)', focus: 'Profeta de la Restauración; traducción del Libro de Mormón y organización de la Iglesia.' },
+                { name: '2. Brigham Young', period: '1847–1877 (30 años)', focus: 'Éxodo al oeste, fundación de asentamientos y templos en Utah.' },
+                { name: '3. John Taylor', period: '1880–1887 (7 años)', focus: 'Testigo en Cartago; canonización de la Perla de Gran Precio.' },
+                { name: '4. Wilford Woodruff', period: '1889–1898 (9 años)', focus: 'Dedicación del Templo de Salt Lake y Manifiesto (DO 1).' },
+                { name: '5. Lorenzo Snow', period: '1898–1901 (3 años)', focus: 'Renovación espiritual mediante la ley del diezmo (St. George).' },
+                { name: '6. Joseph F. Smith', period: '1901–1918 (17 años)', focus: 'Visión de la redención de los muertos (DyC 138).' },
+                { name: '7. Heber J. Grant', period: '1918–1945 (27 años)', focus: 'Plan de Bienestar, Palabra de Sabiduría y expansión financiera.' },
+                { name: '8. George Albert Smith', period: '1945–1951 (6 años)', focus: 'Ayuda humanitaria en Europa tras la posguerra y unidad.' },
+                { name: '9. David O. McKay', period: '1951–1970 (19 años)', focus: 'Globalización («Cada miembro un misionero») y primer templo en Europa.' },
+                { name: '10. Joseph Fielding Smith', period: '1970–1972 (2 años)', focus: 'Enseñanza doctrinal, historia familiar e instrucción de escrituras.' },
+                { name: '11. Harold B. Lee', period: '1972–1973 (1 año)', focus: 'Correlación de manuales y organización administrativa moderna.' },
+                { name: '12. Spencer W. Kimball', period: '1973–1985 (12 años)', focus: 'Revelación sobre el sacerdocio para todo varón digno (DO 2).' },
+                { name: '13. Ezra Taft Benson', period: '1985–1994 (9 años)', focus: 'Énfasis central en estudiar diariamente el Libro de Mormón.' },
+                { name: '14. Howard W. Hunter', period: '1994–1995 (<1 año)', focus: 'Llamado a vivir con Cristo y hacer del templo símbolo de membrecía.' },
+                { name: '15. Gordon B. Hinckley', period: '1995–2008 (13 años)', focus: 'Construcción histórica de templos pequeños y Fondo Perpetuo para la Educación.' },
+                { name: '16. Thomas S. Monson', period: '2008–2018 (10 años)', focus: 'Ministración personal («al rescate») y cambio de edad misional.' },
+                { name: '17. Russell M. Nelson', period: '2018–2025 (7 años)', focus: '«Escúchalo», ministración, «Pensemos celestialmente» y aceleración mundial de templos.' },
+                { name: '18. Dallin H. Oaks', period: '2025–act. (1+ año)', focus: 'Presidente actual de la Iglesia (apartado en octubre de 2025).' }
             ]
         }
     ];

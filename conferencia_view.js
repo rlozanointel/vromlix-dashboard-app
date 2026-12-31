@@ -70,15 +70,13 @@
         conferenciaPanel.style.display = activeTab === 'conferencia' ? 'block' : 'none';
         if (lideresPanel) lideresPanel.style.display = activeTab === 'lideres' ? 'block' : 'none';
 
-        if (btnOraciones) btnOraciones.classList.toggle('active', activeTab === 'oraciones');
-        if (btnIglesia) btnIglesia.classList.toggle('active', activeTab === 'clases');
-        if (btnEscrituras) btnEscrituras.classList.toggle('active', activeTab === 'escrituras');
-        if (btnConferencia) btnConferencia.classList.toggle('active', activeTab === 'conferencia');
-        if (btnLideres) btnLideres.classList.toggle('active', activeTab === 'lideres');
-
         if (localStorage.getItem('activeDashboardView') === 'view-iglesia') {
             document.querySelectorAll('.nav-tab-btn[data-view="view-iglesia"]').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-subview') === activeTab);
+            });
+        } else {
+            document.querySelectorAll('.nav-tab-btn[data-view="view-iglesia"]').forEach(btn => {
+                btn.classList.remove('active');
             });
         }
 

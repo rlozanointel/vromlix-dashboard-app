@@ -1112,6 +1112,7 @@ function initTasks() {
         const closeBtn = document.getElementById('close-main-note-modal-btn');
         const saveBtn = document.getElementById('save-main-note-btn');
         const archiveBtn = document.getElementById('archive-main-note-btn');
+        const deleteBtn = document.getElementById('delete-main-note-btn');
         if (!modal || modal.dataset.bound) return;
         modal.dataset.bound = 'true';
 
@@ -1138,29 +1139,32 @@ function initTasks() {
                 if (updated) closeMainModal();
             });
         }
-        if (archiveBtn) {
-            archiveBtn.addEventListener('click', async () => {
-                if (!currentEditingMainNote) return;
-                if (!confirm(`¿Archivar la nota "${currentEditingMainNote.title}" en 99_Archivo_Historico?`)) return;
-                try {
-                    const res = await fetch('/api/main-notes/delete', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ slug: currentEditingMainNote.slug })
-                    });
-                    const data = await res.json();
-                    if (data.success) {
-                        mainNotesCache = data.notes || [];
-                        localStorage.setItem('vromlix_main_notes', JSON.stringify(mainNotesCache));
-                        renderProjects();
-                        closeMainModal();
-                        showToast('📦 Nota archivada en Obsidian', 'success');
-                    }
-                } catch (err) {
-                    showToast(`Error archivando: ${err.message}`, 'error');
+        async function removeMainNote(permanent) {
+            if (!currentEditingMainNote) return;
+            const confirmMsg = permanent
+                ? `¿Eliminar PERMANENTEMENTE "${currentEditingMainNote.title}" de tu disco?`
+                : `¿Mover "${currentEditingMainNote.title}" a 99_Archivo_Historico?`;
+            if (!confirm(confirmMsg)) return;
+            try {
+                const res = await fetch('/api/main-notes/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ slug: currentEditingMainNote.slug, permanent: !!permanent })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    mainNotesCache = data.notes || [];
+                    localStorage.setItem('vromlix_main_notes', JSON.stringify(mainNotesCache));
+                    renderProjects();
+                    closeMainModal();
+                    showToast(permanent ? '🗑️ Nota eliminada' : '📦 Nota archivada en Obsidian', 'success');
                 }
-            });
+            } catch (err) {
+                showToast(`Error: ${err.message}`, 'error');
+            }
         }
+        if (archiveBtn) archiveBtn.addEventListener('click', () => removeMainNote(false));
+        if (deleteBtn) deleteBtn.addEventListener('click', () => removeMainNote(true));
     })();
 
     function renderProjects() {

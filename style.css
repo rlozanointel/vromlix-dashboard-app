@@ -9913,8 +9913,19 @@ summary {
    ========================================== */
 @media (max-width: 900px) {
     .main-nav-bar {
-        mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
-        -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+        mask-image: none;
+        -webkit-mask-image: none;
+        padding: 6px;
+        gap: 6px;
+    }
+    .nav-macro-cluster {
+        flex-shrink: 1;
+        max-width: 100%;
+        width: 100%;
+    }
+    .nav-cluster-buttons {
+        flex-wrap: wrap;
+        gap: 4px;
     }
 }
 
@@ -12514,8 +12525,13 @@ summary {
 
 @media (max-width: 768px) {
     .metro-dialog {
-        width: 100vw;
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        width: 100%;
+        max-width: 100vw;
         height: 100dvh;
+        max-height: 100dvh;
         border-radius: 0;
         border: none;
     }
