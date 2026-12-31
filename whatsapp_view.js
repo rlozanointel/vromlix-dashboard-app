@@ -632,6 +632,122 @@
     }
   };
 
+  /* -------- Forensic WhatsApp ZIP Ingest Modal -------- */
+  let waZipLastUploadPayload = null;
+
+  window.waOpenZipIngestDialog = function () {
+    const dlg = document.getElementById('wa-zip-dialog');
+    if (!dlg) return;
+    waZipLastUploadPayload = null;
+    if (typeof dlg.showModal === 'function') {
+      dlg.showModal();
+    } else {
+      dlg.setAttribute('open', 'open');
+    }
+    window.waScanZipIngest();
+  };
+
+  window.waScanZipIngest = async function (uploadPayload = null) {
+    const list = document.getElementById('wa-zip-preview-list');
+    const confirmBtn = document.getElementById('btn-wa-zip-confirm');
+    if (!list) return;
+    if (uploadPayload) waZipLastUploadPayload = uploadPayload;
+    list.innerHTML = '<div class="wa-loading-msg">🔍 Auditando archivos .zip (simulación segura sin cambios)...</div>';
+    if (confirmBtn) confirmBtn.disabled = true;
+
+    try {
+      const body = Object.assign({ mode: 'dry_run' }, waZipLastUploadPayload || {});
+      const r = await fetch('/api/whatsapp/ingest-zips', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const d = await r.json();
+      if (!d.success) {
+        list.innerHTML = `<div class="wa-loading-msg">⚠️ ${escHtml(d.error || 'Error analizando .zip')}</div>`;
+        return;
+      }
+      const items = d.results || [];
+      if (items.length === 0) {
+        list.innerHTML = '<div class="wa-loading-msg">✅ No hay archivos .zip nuevos de WhatsApp pendientes en Descargas ni en Notas.</div>';
+        return;
+      }
+      let readyCount = 0;
+      list.innerHTML = items.map(it => {
+        const isBlocked = it.status === 'blocked_ambiguous';
+        if (!isBlocked) readyCount += 1;
+        const badgeCls = isBlocked ? 'wa-zip-badge-warn' : 'wa-zip-badge-ok';
+        const badgeTxt = isBlocked ? '⚠️ Conflicto de carpeta' : '🟢 Listo para fusionar';
+        const tzTxt = it.timezone_shift_hours ? ` · ajuste horario ${it.timezone_shift_hours}h CST` : '';
+        return `
+          <div class="wa-zip-row">
+            <div class="wa-zip-row-top">
+              <strong>${escHtml(it.chat_name || it.zip)}</strong>
+              <span class="wa-zip-badge ${badgeCls}">${badgeTxt}</span>
+            </div>
+            <div class="wa-zip-row-sub">Archivo: <code>${escHtml(it.zip)}</code> → Carpeta: <code>${escHtml(it.target_dir || it.reason || '?')}</code></div>
+            <div class="wa-zip-row-stats">+${it.added_messages || 0} mensajes nuevos · ${it.skipped_duplicates || 0} duplicados omitidos · +${it.new_media || 0} adjuntos (+${it.new_audios || 0} audios)${escHtml(tzTxt)}</div>
+          </div>`;
+      }).join('');
+      if (confirmBtn) confirmBtn.disabled = (readyCount === 0);
+    } catch (e) {
+      list.innerHTML = `<div class="wa-loading-msg">Error de red: ${escHtml(e.message)}</div>`;
+    }
+  };
+
+  window.waUploadZipFile = function (input) {
+    const file = input?.files?.[0];
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.zip')) {
+      showWaToast('Selecciona un archivo .zip válido.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function () {
+      window.waScanZipIngest({ filename: file.name, zip_base64: reader.result });
+      input.value = '';
+    };
+    reader.readAsDataURL(file);
+  };
+
+  window.waExecuteZipIngest = async function () {
+    const list = document.getElementById('wa-zip-preview-list');
+    const confirmBtn = document.getElementById('btn-wa-zip-confirm');
+    if (confirmBtn) confirmBtn.disabled = true;
+    if (list) list.innerHTML = '<div class="wa-loading-msg">⚙️ Creando respaldo previo, fusionando chats y transcribiendo audios nuevos...</div>';
+
+    try {
+      const body = Object.assign({ mode: 'execute' }, waZipLastUploadPayload || {});
+      const r = await fetch('/api/whatsapp/ingest-zips', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const d = await r.json();
+      if (!d.success) {
+        if (list) list.innerHTML = `<div class="wa-loading-msg">❌ Error: ${escHtml(d.error || 'falló la fusión')}</div>`;
+        return;
+      }
+      waZipLastUploadPayload = null;
+      const items = d.results || [];
+      if (list) {
+        list.innerHTML = `<div class="wa-zip-row" style="border-color:#25D366;">
+          <div class="wa-zip-row-top"><strong>✅ Fusión completada (${items.length} ZIP)</strong></div>
+          <div class="wa-zip-row-sub">Respaldo previo: <code>${escHtml(d.backup_dir || 'guardado')}</code></div>
+          <div class="wa-zip-row-stats">Los .zip de Descargas se movieron a <code>Descargas/WhatsApp_Procesados</code>. ${d.sweep_ran ? 'Audios nuevos transcritos y sincronizados.' : ''}</div>
+        </div>` + items.map(it => `
+          <div class="wa-zip-row">
+            <div class="wa-zip-row-top"><strong>${escHtml(it.chat_name || it.zip)}</strong><span>${escHtml(it.status)}</span></div>
+            <div class="wa-zip-row-stats">+${it.added_messages || 0} mensajes sumados · ${it.skipped_duplicates || 0} duplicados filtrados · +${it.new_media || 0} adjuntos</div>
+          </div>`).join('');
+      }
+      showWaToast(`ZIPs fusionados con respaldo (${items.length})`);
+      window.waLoadChats();
+    } catch (e) {
+      if (list) list.innerHTML = `<div class="wa-loading-msg">Error: ${escHtml(e.message)}</div>`;
+    }
+  };
+
   /* -------- Init on DOMContentLoaded -------- */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {

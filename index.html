@@ -557,6 +557,9 @@
                                     🤖 Auto-Firefox: OFF
                                 </button>
                                 <button class="btn-wa-back" id="btn-wa-back" onclick="window.waGoBack()" style="display:none;">← Chats</button>
+                                <button class="btn-wa-refresh" id="btn-wa-ingest-zips" onclick="window.waOpenZipIngestDialog()" title="Analizar y fusionar respaldos .zip de WhatsApp de forma segura">
+                                    📦 Procesar ZIPs
+                                </button>
                                 <button class="btn-wa-refresh" onclick="window.waLoadChats()" title="Actualizar">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
                                     Actualizar
@@ -585,6 +588,29 @@
                         </div>
                     </div>
                 </section>
+                <dialog id="wa-zip-dialog" class="wa-zip-dialog" closedby="any" aria-labelledby="wa-zip-dialog-title">
+                    <div class="wa-zip-dialog-header">
+                        <h3 id="wa-zip-dialog-title">📦 Fusión Forense de Respaldos WhatsApp (.zip)</h3>
+                        <button type="button" class="btn-wa-refresh" onclick="document.getElementById('wa-zip-dialog').close()" aria-label="Cerrar">✕</button>
+                    </div>
+                    <p class="wa-zip-desc">
+                        Compara tus exportaciones <code>.zip</code> contra el historial vivo antes de tocar nada: detecta duplicados (inglés/español, cambio horario y fotos/audios repetidos), conserva tus notas de voz transcritas, guarda respaldo previo y mueve los <code>.zip</code> listos a <code>Descargas/WhatsApp_Procesados</code> (nunca los borra en automático).
+                    </p>
+                    <div class="wa-zip-toolbar">
+                        <button type="button" class="btn-wa-refresh" id="btn-wa-zip-rescan" onclick="window.waScanZipIngest()">🔍 Escanear Descargas</button>
+                        <label class="btn-wa-refresh wa-zip-upload-label" for="wa-zip-file-input">
+                            📤 Subir .zip manual
+                            <input type="file" id="wa-zip-file-input" accept=".zip" onchange="window.waUploadZipFile(this)" hidden>
+                        </label>
+                    </div>
+                    <div id="wa-zip-preview-list" class="wa-zip-preview-list">
+                        <div class="wa-loading-msg">Buscando archivos .zip de WhatsApp...</div>
+                    </div>
+                    <div class="wa-zip-dialog-footer">
+                        <button type="button" class="btn-wa-refresh" onclick="document.getElementById('wa-zip-dialog').close()">Cerrar</button>
+                        <button type="button" class="btn-wa-open-web" id="btn-wa-zip-confirm" onclick="window.waExecuteZipIngest()" disabled>✅ Confirmar fusión segura</button>
+                    </div>
+                </dialog>
             </div>
 
             <!-- VISTA: AUDIOS, USB CELULAR Y GLOSARIO -->
