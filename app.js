@@ -1856,6 +1856,7 @@ function initMedia() {
     const modalDateLabel = document.getElementById('media-modal-date-label');
     const modalDate = document.getElementById('media-modal-date');
     const modalDatePills = document.querySelectorAll('#media-edit-modal .media-date-pill');
+    const modalReleaseSatPill = document.getElementById('media-modal-release-sat-pill');
     const modalNotes = document.getElementById('media-modal-notes');
     const modalFuture = document.getElementById('media-modal-future');
     const modalShowStatusWrap = document.getElementById('media-modal-showstatus-wrap');
@@ -1867,6 +1868,7 @@ function initMedia() {
     const closeConfirmBtn = document.getElementById('close-media-confirm-btn');
     const cancelConfirmBtn = document.getElementById('cancel-media-confirm-btn');
     const otherDateConfirmBtn = document.getElementById('other-date-media-confirm-btn');
+    const releaseSatConfirmBtn = document.getElementById('release-sat-media-confirm-btn');
     const yesterdayConfirmBtn = document.getElementById('yesterday-media-confirm-btn');
     const okConfirmBtn = document.getElementById('ok-media-confirm-btn');
 
@@ -1893,11 +1895,13 @@ function initMedia() {
     let canWriteMedia = false;
     let mediaData = { movies: [], series: [], history: [] };
     let currentEditItem = null;
+    let currentSuggestedSatDate = null;
     let datePresetNull = false;
     let currentMovieStatus = 'Unstarted';
     let currentSeriesIntent = 'unstarted';
     let advancedStatusTouched = false;
     let smartCheckSeq = 0;
+    const suggestedReleaseSatCache = new Map();
 
     function getLocalISODate(offsetDays = 0) {
         const d = new Date();
@@ -2136,6 +2140,7 @@ function initMedia() {
     }
 
     let pendingConfirmItem = null;
+    let pendingSuggestedSatDate = null;
 
     function formatShortSpanishDate(offsetDays = 0) {
         const d = new Date();
@@ -2144,9 +2149,42 @@ function initMedia() {
         return `${d.getDate()} ${months[d.getMonth()]}`;
     }
 
+    function formatShortSpanishISO(isoStr) {
+        if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return '';
+        const [y, m, d] = isoStr.split('-').map(Number);
+        const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+        return `${d} ${months[m - 1]} ${String(y).slice(2)}`;
+    }
+
+    function fetchSuggestedReleaseSat(item) {
+        if (!item || !item.imdb_id) return Promise.resolve(null);
+        if (suggestedReleaseSatCache.has(item.imdb_id)) {
+            return Promise.resolve(suggestedReleaseSatCache.get(item.imdb_id));
+        }
+        return fetch('/api/movies/suggested-date', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                imdb_id: item.imdb_id,
+                imdb_link: item['IMDb Link'] || '',
+                release_date: item['Release Date'] || ''
+            })
+        })
+            .then(r => r.json())
+            .then(res => {
+                if (res && res.success && res.suggested_date) {
+                    suggestedReleaseSatCache.set(item.imdb_id, res);
+                    return res;
+                }
+                return null;
+            })
+            .catch(() => null);
+    }
+
     function closeConfirmModal() {
         if (confirmModal) confirmModal.classList.add('hidden');
         pendingConfirmItem = null;
+        pendingSuggestedSatDate = null;
     }
 
     function commitMarkWatched(item, dateMode = 'today') {
@@ -2168,7 +2206,10 @@ function initMedia() {
             }
             const prevState = res.previous_state;
             fetchMedia();
-            const labelDate = dateMode === 'yesterday' ? 'ayer' : 'hoy';
+            const savedDate = (res.item && res.item['Completion Date']) || '';
+            const labelDate = dateMode === 'yesterday'
+                ? 'ayer'
+                : (dateMode === 'today' ? 'hoy' : `el ${formatShortSpanishISO(savedDate) || savedDate}`);
             showMediaToast(`Vista ${labelDate}: "${title}"`, [
                 {
                     label: 'Deshacer',
@@ -2201,12 +2242,29 @@ function initMedia() {
             return;
         }
         pendingConfirmItem = item;
+        pendingSuggestedSatDate = null;
         const display = item['Spanish Title'] && item['Spanish Title'] !== item['Official Title']
             ? `${item['Official Title']} (${item['Spanish Title']})`
             : (item['Official Title'] || 'Título');
         confirmText.textContent = `¿Quieres marcar que viste "${display}" hoy (${formatShortSpanishDate(0)})?`;
         if (yesterdayConfirmBtn) yesterdayConfirmBtn.textContent = `Ayer (${formatShortSpanishDate(-1)})`;
         if (okConfirmBtn) okConfirmBtn.textContent = `Sí, hoy (${formatShortSpanishDate(0)})`;
+        if (releaseSatConfirmBtn) {
+            const isSeries = (item['Media Category'] === 'Series');
+            releaseSatConfirmBtn.style.display = isSeries ? 'none' : '';
+            releaseSatConfirmBtn.textContent = 'Estreno +7d (Sáb)';
+            releaseSatConfirmBtn.title = 'Estreno en México + 7 días → siguiente sábado';
+            if (!isSeries) {
+                fetchSuggestedReleaseSat(item).then(res => {
+                    if (!pendingConfirmItem || pendingConfirmItem.imdb_id !== item.imdb_id) return;
+                    if (res && res.suggested_date) {
+                        pendingSuggestedSatDate = res.suggested_date;
+                        releaseSatConfirmBtn.textContent = `Sáb ${formatShortSpanishISO(res.suggested_date)}`;
+                        releaseSatConfirmBtn.title = `Estreno ${res.region}: ${res.base_release_date} + 7d → Sábado ${res.suggested_date}`;
+                    }
+                });
+            }
+        }
         confirmModal.classList.remove('hidden');
     }
 
@@ -2229,6 +2287,14 @@ function initMedia() {
             const item = pendingConfirmItem;
             closeConfirmModal();
             if (item) commitMarkWatched(item, 'yesterday');
+        });
+    }
+    if (releaseSatConfirmBtn) {
+        releaseSatConfirmBtn.addEventListener('click', () => {
+            const item = pendingConfirmItem;
+            const dMode = pendingSuggestedSatDate || 'mx_release_sat';
+            closeConfirmModal();
+            if (item) commitMarkWatched(item, dMode);
         });
     }
     if (otherDateConfirmBtn) {
@@ -2257,6 +2323,7 @@ function initMedia() {
             const p = pill.getAttribute('data-date-preset');
             const isActive = (p === 'today' && !datePresetNull && val === today)
                 || (p === 'yesterday' && !datePresetNull && val === yesterday)
+                || (p === 'release_sat' && !datePresetNull && currentSuggestedSatDate && val === currentSuggestedSatDate)
                 || (p === 'null' && datePresetNull);
             pill.classList.toggle('active', isActive);
         });
@@ -2390,6 +2457,24 @@ function initMedia() {
             if (modalTotalSeasons) modalTotalSeasons.textContent = '';
         }
 
+        currentSuggestedSatDate = null;
+        if (modalReleaseSatPill) {
+            modalReleaseSatPill.style.display = isSeries ? 'none' : '';
+            modalReleaseSatPill.textContent = 'Estreno +7d (Sáb)';
+            modalReleaseSatPill.title = 'Estreno en México + 7 días → siguiente sábado';
+            if (!isSeries) {
+                fetchSuggestedReleaseSat(item).then(res => {
+                    if (!currentEditItem || currentEditItem.imdb_id !== item.imdb_id) return;
+                    if (res && res.suggested_date) {
+                        currentSuggestedSatDate = res.suggested_date;
+                        modalReleaseSatPill.textContent = `Sáb ${formatShortSpanishISO(res.suggested_date)}`;
+                        modalReleaseSatPill.title = `Estreno ${res.region}: ${res.base_release_date} + 7d → Sábado ${res.suggested_date}`;
+                        syncDatePills();
+                    }
+                });
+            }
+        }
+
         const cDate = (item['Completion Date'] || '').trim();
         if (cDate) {
             datePresetNull = false;
@@ -2521,6 +2606,24 @@ function initMedia() {
             } else if (p === 'yesterday') {
                 datePresetNull = false;
                 modalDate.value = getLocalISODate(-1);
+            } else if (p === 'release_sat') {
+                if (currentSuggestedSatDate) {
+                    datePresetNull = false;
+                    modalDate.value = currentSuggestedSatDate;
+                    syncDatePills();
+                } else if (currentEditItem) {
+                    fetchSuggestedReleaseSat(currentEditItem).then(res => {
+                        if (res && res.suggested_date) {
+                            currentSuggestedSatDate = res.suggested_date;
+                            datePresetNull = false;
+                            modalDate.value = res.suggested_date;
+                            syncDatePills();
+                        } else {
+                            showToast('Sin fecha de estreno disponible', 'error');
+                        }
+                    });
+                }
+                return;
             } else if (p === 'null') {
                 datePresetNull = true;
                 modalDate.value = '';
