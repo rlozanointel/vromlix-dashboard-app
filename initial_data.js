@@ -5425,27 +5425,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0102926"
     },
     {
-      "Official Title": "Marriage Story",
-      "Spanish Title": "Historia de un matrimonio",
-      "Genres": "Drama",
-      "Release Year": "2019",
-      "Release Date": "2019-09-28",
-      "IMDb Rating": 7.9,
-      "Vromlix Score": 89.3,
-      "Plot Summary": "A stage director and an actress struggle through a grueling, coast-to-coast divorce that pushes them to their personal extremes.",
-      "IMDb Link": "https://www.imdb.com/title/tt7653254/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2019 (Top #2)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "GB",
-      "Directors": "Noah Baumbach",
-      "Actors": "Adam Driver, Scarlett Johansson, Laura Dern, Alan Alda, Ray Liotta",
-      "Original Language": "en",
-      "imdb_id": "tt7653254"
-    },
-    {
       "Official Title": "Spider-Man: Into the Spider-Verse",
       "Spanish Title": "Spider-Man: Un nuevo universo",
       "Genres": "Animation, Action, Adventure, Science Fiction",
@@ -6554,7 +6533,7 @@ window.INITIAL_DASHBOARD_DATA = {
       "Current Season": 7,
       "Current Episode": 8,
       "Total Seasons": 11,
-      "Show Status": "Returning Series",
+      "Show Status": "Ended",
       "Watch Status": "On Hold",
       "Vromlix Score": 85,
       "Plot Summary": "The adventures of a late-20th-century New York City pizza delivery boy, Philip J. Fry, who, after being unwittingly cryogenically frozen for one thousand years, finds employment at Planet Express, an interplanetary delivery company in the retro-futuristic 31st century.",
@@ -16254,12 +16233,12 @@ window.INITIAL_DASHBOARD_DATA = {
       "Vromlix Score": 64,
       "IMDb Rating": 6.4,
       "IMDb Link": "https://www.imdb.com/title/tt9863788/",
-      "Plot Summary": "A casual encounter between Adriana and Sergio, two former high school friends, triggers the beginning of the game of the keys where four couples generate new sexual and emotional combinations in a dangerous and lustful game.\n\nThe game consists of everyone putting their keys in a bowl. At random, each one chooses some keys and he must go to spend the night with the owner of the keys. This game will revolutionize the group of friends and their lives. It will make them discover who they are and what they really want.",
+      "Plot Summary": "\"El juego de las llaves\" follows four couples, longtime friends, whose romantic lives take a radical turn when they decide to participate in a risky game of random partner-swapping. What begins as a night of curiosity, desire, and sexual exploration outside of monogamy soon triggers a series of comic entanglements and emotional tensions that will put the stability of their marriages, their true feelings, and the limits of their friendship to the test.",
       "Future Release Info": null,
       "Notas De Seguimiento": "Posiblemente terminada, aunque IMDB marca continua.",
       "Next Episode Date": null,
       "Country": "MX",
-      "Directors": "Javier Colinas, Emiliano Arenales Osorio",
+      "Directors": "Emiliano Arenales Osorio, Javier Colinas",
       "Actors": "Gaby Espino, Fabiola Campomanes, Humberto Busto, Horacio Pancheri, Alejandro de la Madrid",
       "Original Language": "es",
       "imdb_id": "tt9863788"
@@ -17173,6 +17152,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "Actors": "Rami Malek, Christian Slater, Carly Chaikin",
       "Original Language": "en",
       "imdb_id": "tt4158110"
+    },
+    {
+      "Official Title": "Marriage Story",
+      "Spanish Title": "Historia de un matrimonio",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2019-12-14",
+      "Release Year": "2019",
+      "Release Date": "2019-09-28",
+      "Genres": "Drama",
+      "Vromlix Score": 89.3,
+      "IMDb Rating": 7.9,
+      "IMDb Link": "https://www.imdb.com/title/tt7653254/",
+      "Plot Summary": "A stage director and an actress struggle through a grueling, coast-to-coast divorce that pushes them to their personal extremes.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2019 (Top #2)",
+      "Next Episode Date": null,
+      "Country": "GB",
+      "Directors": "Noah Baumbach",
+      "Actors": "Adam Driver, Scarlett Johansson, Laura Dern, Alan Alda, Ray Liotta",
+      "Original Language": "en",
+      "imdb_id": "tt7653254"
     },
     {
       "Official Title": "Ford v Ferrari",
@@ -19067,5 +19072,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:54:38"
+  "last_updated": "2027-01-01 02:01:29"
 };
