@@ -763,27 +763,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0359950"
     },
     {
-      "Official Title": "Pirates of the Caribbean: Dead Man's Chest",
-      "Spanish Title": "Piratas del Caribe 2: El Cofre de la Muerte",
-      "Genres": "Adventure, Fantasy, Action",
-      "Release Year": "2006",
-      "Release Date": "2006-07-06",
-      "IMDb Rating": 7.4,
-      "Vromlix Score": 60,
-      "Plot Summary": "Captain Jack Sparrow’s got a blood debt to pay: he owes his soul to the legendary Davy Jones, ghastly Ruler of the Ocean Depths. To escape eternal servitude aboard the Flying Dutchman, ever-crafty Jack must track down the still-beating heart of Jones. But he won’t do it alone: Will Turner and Elizabeth Swann are drawn back into another one of his perilous quests—assuming they can evade execution for aiding a pirate.",
-      "IMDb Link": "https://www.imdb.com/title/tt0383574/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (#TAG - 18 FAVORITAS EN CINE (TERROR, COMEDIA, CULPOSA Y MÁS))",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Gore Verbinski",
-      "Actors": "Johnny Depp, Orlando Bloom, Keira Knightley, Jack Davenport, Bill Nighy",
-      "Original Language": "en",
-      "imdb_id": "tt0383574"
-    },
-    {
       "Official Title": "Perfect Sense",
       "Spanish Title": "Al Final de los Sentidos",
       "Genres": "Drama, Science Fiction, Romance",
@@ -18512,6 +18491,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1130981"
     },
     {
+      "Official Title": "Pirates of the Caribbean: Dead Man's Chest",
+      "Spanish Title": "Piratas del Caribe 2: El Cofre de la Muerte",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2006-07-29",
+      "Release Year": "2006",
+      "Release Date": "2006-07-06",
+      "Genres": "Adventure, Fantasy, Action",
+      "Vromlix Score": 60,
+      "IMDb Rating": 7.4,
+      "IMDb Link": "https://www.imdb.com/title/tt0383574/",
+      "Plot Summary": "Captain Jack Sparrow’s got a blood debt to pay: he owes his soul to the legendary Davy Jones, ghastly Ruler of the Ocean Depths. To escape eternal servitude aboard the Flying Dutchman, ever-crafty Jack must track down the still-beating heart of Jones. But he won’t do it alone: Will Turner and Elizabeth Swann are drawn back into another one of his perilous quests—assuming they can evade execution for aiding a pirate.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (#TAG - 18 FAVORITAS EN CINE (TERROR, COMEDIA, CULPOSA Y MÁS))",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Gore Verbinski",
+      "Actors": "Johnny Depp, Orlando Bloom, Keira Knightley, Jack Davenport, Bill Nighy",
+      "Original Language": "en",
+      "imdb_id": "tt0383574"
+    },
+    {
       "Official Title": "Friends",
       "Spanish Title": "Friends",
       "Media Category": "Series",
@@ -18792,5 +18797,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 00:59:37"
+  "last_updated": "2027-01-01 01:00:00"
 };
