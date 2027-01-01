@@ -1162,27 +1162,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt22408160"
     },
     {
-      "Official Title": "World War Z",
-      "Spanish Title": "Guerra mundial Z",
-      "Genres": "Action, Horror, Science Fiction",
-      "Release Year": "2013",
-      "Release Date": "2013-06-19",
-      "IMDb Rating": 7.0,
-      "Vromlix Score": 66.7,
-      "Plot Summary": "Life for former United Nations investigator Gerry Lane and his family seems content. Suddenly, the world is plagued by a mysterious infection turning whole human populations into rampaging mindless zombies. After barely escaping the chaos, Lane is persuaded to go on a mission to investigate this disease. What follows is a perilous trek around the world where Lane must brave horrific dangers and long odds to find answers before human civilization falls.",
-      "IMDb Link": "https://www.imdb.com/title/tt0816711/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (TAG DEL TERROR | Mis preferidas y odiadas.)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Marc Forster",
-      "Actors": "Brad Pitt, Mireille Enos, Daniella Kertesz, James Badge Dale, Ludi Boeken",
-      "Original Language": "en",
-      "imdb_id": "tt0816711"
-    },
-    {
       "Official Title": "Bram Stoker's Dracula",
       "Spanish Title": "Drácula de Bram Stoker",
       "Genres": "Romance, Horror",
@@ -18355,6 +18334,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0903747"
     },
     {
+      "Official Title": "World War Z",
+      "Spanish Title": "Guerra mundial Z",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2013-07-06",
+      "Release Year": "2013",
+      "Release Date": "2013-06-19",
+      "Genres": "Action, Horror, Science Fiction",
+      "Vromlix Score": 66.7,
+      "IMDb Rating": 7.0,
+      "IMDb Link": "https://www.imdb.com/title/tt0816711/",
+      "Plot Summary": "Life for former United Nations investigator Gerry Lane and his family seems content. Suddenly, the world is plagued by a mysterious infection turning whole human populations into rampaging mindless zombies. After barely escaping the chaos, Lane is persuaded to go on a mission to investigate this disease. What follows is a perilous trek around the world where Lane must brave horrific dangers and long odds to find answers before human civilization falls.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (TAG DEL TERROR | Mis preferidas y odiadas.)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Marc Forster",
+      "Actors": "Brad Pitt, Mireille Enos, Daniella Kertesz, James Badge Dale, Ludi Boeken",
+      "Original Language": "en",
+      "imdb_id": "tt0816711"
+    },
+    {
       "Official Title": "Prometheus",
       "Spanish Title": "Prometeo",
       "Media Category": "Movie",
@@ -18817,5 +18822,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:04:12"
+  "last_updated": "2027-01-01 01:04:44"
 };
