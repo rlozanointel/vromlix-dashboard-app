@@ -2837,6 +2837,126 @@ function initMedia() {
         btnWatched.addEventListener('click', () => submitNew(true));
     }
 
+    function renderManualFallbackImdbForm(tid) {
+        if (!smartPanel) return;
+        let selectedDateMode = 'today';
+
+        smartPanel.classList.remove('hidden');
+        smartPanel.innerHTML = `
+            <div class="media-smart-row">
+                <div class="media-smart-info" style="flex-wrap: wrap; gap: 8px;">
+                    <span class="media-tag" style="background: rgba(245, 158, 11, 0.14); color: var(--accent-warning); border-color: rgba(245, 158, 11, 0.35);">Sin vínculo TMDB/OMDB (${escapeHTML(tid)})</span>
+                    <input type="text" id="smart-manual-title" placeholder="Título de la película o serie..." style="min-width: 210px; flex: 1; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.85rem;">
+                    <input type="text" id="smart-manual-year" maxlength="4" placeholder="Año (opc)" style="width: 82px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.85rem;">
+                    <select id="smart-manual-cat" style="padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 0.85rem;">
+                        <option value="Movie">Película</option>
+                        <option value="Series">Serie</option>
+                    </select>
+                </div>
+                <div class="media-smart-actions">
+                    <button type="button" class="media-pill-btn primary" id="smart-manual-unstarted">+ Para ver</button>
+                    <button type="button" class="media-pill-btn success" id="smart-manual-watched">✓ Ya la vi</button>
+                </div>
+            </div>
+            <div class="media-smart-row" style="font-size: 0.78rem; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
+                <div class="media-smart-actions">
+                    <span>Si ya la viste:</span>
+                    <button type="button" class="media-pill-btn active" data-manual-date="today">Hoy</button>
+                    <button type="button" class="media-pill-btn" data-manual-date="yesterday">Ayer</button>
+                    <button type="button" class="media-pill-btn" data-manual-date="null">Sin fecha</button>
+                    <input type="date" id="smart-manual-custom-date" class="media-inline-date">
+                </div>
+                <div class="media-smart-actions hidden" id="smart-manual-series-row">
+                    <label>T <input type="number" min="1" id="smart-manual-s" class="media-inline-num" value="1"></label>
+                    <label>E <input type="number" min="1" id="smart-manual-e" class="media-inline-num" value="1"></label>
+                </div>
+            </div>
+        `;
+
+        const titleEl = document.getElementById('smart-manual-title');
+        const yearEl = document.getElementById('smart-manual-year');
+        const catEl = document.getElementById('smart-manual-cat');
+        const seriesRow = document.getElementById('smart-manual-series-row');
+        const customDateEl = document.getElementById('smart-manual-custom-date');
+        const dateBtns = smartPanel.querySelectorAll('[data-manual-date]');
+        const btnUnstarted = document.getElementById('smart-manual-unstarted');
+        const btnWatched = document.getElementById('smart-manual-watched');
+
+        if (catEl && seriesRow) {
+            catEl.addEventListener('change', () => {
+                seriesRow.classList.toggle('hidden', catEl.value !== 'Series');
+            });
+        }
+        dateBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedDateMode = btn.getAttribute('data-manual-date');
+                if (customDateEl) customDateEl.value = '';
+                dateBtns.forEach(b => b.classList.toggle('active', b === btn));
+            });
+        });
+        if (customDateEl) {
+            customDateEl.addEventListener('input', () => {
+                if (customDateEl.value) {
+                    selectedDateMode = customDateEl.value;
+                    dateBtns.forEach(b => b.classList.remove('active'));
+                }
+            });
+        }
+
+        function submitManual(asWatched) {
+            if (!canWriteMedia) return;
+            const titleVal = (titleEl ? titleEl.value : '').trim();
+            if (!titleVal) {
+                showToast('Escribe el título para poder agregarla', 'error');
+                if (titleEl) titleEl.focus();
+                return;
+            }
+            const catVal = catEl ? catEl.value : 'Movie';
+            const isSeries = catVal === 'Series';
+            btnUnstarted.disabled = true;
+            btnWatched.disabled = true;
+            const payload = {
+                imdb_ids: [tid],
+                manual_title: titleVal,
+                manual_year: (yearEl ? yearEl.value : '').trim(),
+                category: catVal,
+                watch_status: asWatched ? (isSeries ? 'Watching' : 'Completed') : 'Unstarted'
+            };
+            if (asWatched) {
+                payload.completion_date = selectedDateMode;
+                if (isSeries) {
+                    const sEl = document.getElementById('smart-manual-s');
+                    const eEl = document.getElementById('smart-manual-e');
+                    payload.season = parseInt((sEl && sEl.value) || '1', 10);
+                    payload.episode = parseInt((eEl && eEl.value) || '1', 10);
+                }
+            }
+            postMediaAdd(payload).then(res => {
+                if (!res.success || !(res.added && res.added.length)) {
+                    showToast(res.error || 'No se pudo agregar', 'error');
+                    btnUnstarted.disabled = false;
+                    btnWatched.disabled = false;
+                    return;
+                }
+                if (smartInput) smartInput.value = '';
+                if (smartClear) smartClear.classList.add('hidden');
+                clearSmartPanel();
+                searchQuery = '';
+                fetchMedia();
+                const savedTitle = (res.added[0] && res.added[0]['Official Title']) || titleVal;
+                showToast(asWatched ? `Registrada como vista: "${savedTitle}"` : `Agregada para ver: "${savedTitle}"`);
+            }).catch(() => {
+                showToast('Error de conexión', 'error');
+                btnUnstarted.disabled = false;
+                btnWatched.disabled = false;
+            });
+        }
+
+        btnUnstarted.addEventListener('click', () => submitManual(false));
+        btnWatched.addEventListener('click', () => submitManual(true));
+        if (titleEl) titleEl.focus();
+    }
+
     function renderBatchImdbBanner(checkRes) {
         if (!smartPanel) return;
         const missing = checkRes.missing || [];
@@ -2987,7 +3107,7 @@ function initMedia() {
                     } else if (res.preview) {
                         renderNewImdbPreview(ids[0], res.preview);
                     } else {
-                        smartPanel.innerHTML = `<div style="color: var(--accent-warning);">No se encontró información para ${escapeHTML(ids[0])}.</div>`;
+                        renderManualFallbackImdbForm(ids[0]);
                     }
                 })
                 .catch(() => {
