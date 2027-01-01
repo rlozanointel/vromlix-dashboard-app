@@ -5215,27 +5215,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt5649144"
     },
     {
-      "Official Title": "Dunkirk",
-      "Spanish Title": "Dunkerque",
-      "Genres": "War, Action, History",
-      "Release Year": "2017",
-      "Release Date": "2017-07-19",
-      "IMDb Rating": 7.8,
-      "Vromlix Score": 88,
-      "Plot Summary": "The story of the miraculous evacuation of Allied soldiers from Belgium, Britain, Canada and France, who were cut off and surrounded by the German army from the beaches and harbour of Dunkirk between May 26th and June 4th 1940 during World War II.",
-      "IMDb Link": "https://www.imdb.com/title/tt5013056/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2017 (Top #7)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Christopher Nolan",
-      "Actors": "Fionn Whitehead, Tom Hardy, Mark Rylance, Kenneth Branagh, Cillian Murphy",
-      "Original Language": "en",
-      "imdb_id": "tt5013056"
-    },
-    {
       "Official Title": "The Worst Person in the World",
       "Spanish Title": "La Peor Persona del Mundo",
       "Genres": "Drama, Romance, Comedy",
@@ -17680,6 +17659,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1856101"
     },
     {
+      "Official Title": "Dunkirk",
+      "Spanish Title": "Dunkerque",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2017-08-05",
+      "Release Year": "2017",
+      "Release Date": "2017-07-19",
+      "Genres": "War, Action, History",
+      "Vromlix Score": 88,
+      "IMDb Rating": 7.8,
+      "IMDb Link": "https://www.imdb.com/title/tt5013056/",
+      "Plot Summary": "The story of the miraculous evacuation of Allied soldiers from Belgium, Britain, Canada and France, who were cut off and surrounded by the German army from the beaches and harbour of Dunkirk between May 26th and June 4th 1940 during World War II.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2017 (Top #7)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Christopher Nolan",
+      "Actors": "Fionn Whitehead, Tom Hardy, Mark Rylance, Kenneth Branagh, Cillian Murphy",
+      "Original Language": "en",
+      "imdb_id": "tt5013056"
+    },
+    {
       "Official Title": "Time Trap",
       "Spanish Title": "Trampa de tiempo",
       "Media Category": "Movie",
@@ -19052,5 +19057,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:48:00"
+  "last_updated": "2027-01-01 01:54:03"
 };
