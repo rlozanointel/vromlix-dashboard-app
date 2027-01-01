@@ -4543,27 +4543,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt36943034"
     },
     {
-      "Official Title": "Top Gun: Maverick",
-      "Spanish Title": "Top Gun: Maverick",
-      "Genres": "Action, Drama",
-      "Release Year": "2022",
-      "Release Date": "2022-05-21",
-      "IMDb Rating": 8.2,
-      "Vromlix Score": 85.3,
-      "Plot Summary": "After more than thirty years of service as one of the Navy’s top aviators, and dodging the advancement in rank that would ground him, Pete “Maverick” Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen.",
-      "IMDb Link": "https://www.imdb.com/title/tt1745960/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2022 (Top #10)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Joseph Kosinski",
-      "Actors": "Tom Cruise, Miles Teller, Jennifer Connelly, Bashir Salahuddin, Jon Hamm",
-      "Original Language": "en",
-      "imdb_id": "tt1745960"
-    },
-    {
       "Official Title": "Avengers: Endgame",
       "Spanish Title": "Vengadores: Endgame",
       "Genres": "Adventure, Science Fiction, Action",
@@ -16797,6 +16776,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt3032476"
     },
     {
+      "Official Title": "Top Gun: Maverick",
+      "Spanish Title": "Top Gun: Maverick",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2022-06-04",
+      "Release Year": "2022",
+      "Release Date": "2022-05-21",
+      "Genres": "Action, Drama",
+      "Vromlix Score": 85.3,
+      "IMDb Rating": 8.2,
+      "IMDb Link": "https://www.imdb.com/title/tt1745960/",
+      "Plot Summary": "After more than thirty years of service as one of the Navy’s top aviators, and dodging the advancement in rank that would ground him, Pete “Maverick” Mitchell finds himself training a detachment of TOP GUN graduates for a specialized mission the likes of which no living pilot has ever seen.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2022 (Top #10)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Joseph Kosinski",
+      "Actors": "Tom Cruise, Miles Teller, Jennifer Connelly, Bashir Salahuddin, Jon Hamm",
+      "Original Language": "en",
+      "imdb_id": "tt1745960"
+    },
+    {
       "Official Title": "Don't Look Up",
       "Spanish Title": "No miren arriba",
       "Media Category": "Movie",
@@ -19027,5 +19032,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:43:52"
+  "last_updated": "2027-01-01 01:46:16"
 };
