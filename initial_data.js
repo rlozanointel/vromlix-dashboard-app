@@ -4543,27 +4543,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt36943034"
     },
     {
-      "Official Title": "Avengers: Endgame",
-      "Spanish Title": "Vengadores: Endgame",
-      "Genres": "Adventure, Science Fiction, Action",
-      "Release Year": "2019",
-      "Release Date": "2019-04-24",
-      "IMDb Rating": 8.4,
-      "Vromlix Score": 85.3,
-      "Plot Summary": "After the devastating events of Avengers: Infinity War, the universe is in ruins due to the efforts of the Mad Titan, Thanos. With the help of remaining allies, the Avengers must assemble once more in order to undo Thanos' actions and restore order to the universe once and for all, no matter what consequences may be in store.",
-      "IMDb Link": "https://www.imdb.com/title/tt4154796/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2019 (Top #4)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Joe Russo, Anthony Russo",
-      "Actors": "Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson",
-      "Original Language": "en",
-      "imdb_id": "tt4154796"
-    },
-    {
       "Official Title": "Porco Rosso",
       "Spanish Title": "Porco Rosso",
       "Genres": "Animation, Adventure, Fantasy",
@@ -17504,6 +17483,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt7605074"
     },
     {
+      "Official Title": "Avengers: Endgame",
+      "Spanish Title": "Vengadores: Endgame",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2019-05-04",
+      "Release Year": "2019",
+      "Release Date": "2019-04-24",
+      "Genres": "Adventure, Science Fiction, Action",
+      "Vromlix Score": 85.3,
+      "IMDb Rating": 8.4,
+      "IMDb Link": "https://www.imdb.com/title/tt4154796/",
+      "Plot Summary": "After the devastating events of Avengers: Infinity War, the universe is in ruins due to the efforts of the Mad Titan, Thanos. With the help of remaining allies, the Avengers must assemble once more in order to undo Thanos' actions and restore order to the universe once and for all, no matter what consequences may be in store.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2019 (Top #4)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Joe Russo, Anthony Russo",
+      "Actors": "Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson",
+      "Original Language": "en",
+      "imdb_id": "tt4154796"
+    },
+    {
       "Official Title": "Green Book",
       "Spanish Title": "Green Book: Una Amistad sin Fronteras",
       "Media Category": "Movie",
@@ -19032,5 +19037,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:46:16"
+  "last_updated": "2027-01-01 01:46:29"
 };
