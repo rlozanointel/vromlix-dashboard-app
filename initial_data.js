@@ -2800,27 +2800,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt19864828"
     },
     {
-      "Official Title": "Deadpool",
-      "Spanish Title": "Deadpool",
-      "Genres": "Action, Adventure, Comedy",
-      "Release Year": "2016",
-      "Release Date": "2016-02-09",
-      "IMDb Rating": 8.0,
-      "Vromlix Score": 76.7,
-      "Plot Summary": "The origin story of former Special Forces operative turned mercenary Wade Wilson, who, after being subjected to a rogue experiment that leaves him with accelerated healing powers, adopts the alter ego Deadpool. Armed with his new abilities and a dark, twisted sense of humor, Deadpool hunts down the man who nearly destroyed his life.",
-      "IMDb Link": "https://www.imdb.com/title/tt1431045/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2016 (Top #8)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Tim Miller",
-      "Actors": "Ryan Reynolds, Morena Baccarin, Ed Skrein, T.J. Miller, Gina Carano",
-      "Original Language": "en",
-      "imdb_id": "tt1431045"
-    },
-    {
       "Official Title": "Gremlins",
       "Spanish Title": "Gremlins",
       "Genres": "Fantasy, Horror, Comedy",
@@ -18129,6 +18108,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt2140479"
     },
     {
+      "Official Title": "Deadpool",
+      "Spanish Title": "Deadpool",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2016-02-20",
+      "Release Year": "2016",
+      "Release Date": "2016-02-09",
+      "Genres": "Action, Adventure, Comedy",
+      "Vromlix Score": 76.7,
+      "IMDb Rating": 8.0,
+      "IMDb Link": "https://www.imdb.com/title/tt1431045/",
+      "Plot Summary": "The origin story of former Special Forces operative turned mercenary Wade Wilson, who, after being subjected to a rogue experiment that leaves him with accelerated healing powers, adopts the alter ego Deadpool. Armed with his new abilities and a dark, twisted sense of humor, Deadpool hunts down the man who nearly destroyed his life.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2016 (Top #8)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Tim Miller",
+      "Actors": "Ryan Reynolds, Morena Baccarin, Ed Skrein, T.J. Miller, Gina Carano",
+      "Original Language": "en",
+      "imdb_id": "tt1431045"
+    },
+    {
       "Official Title": "The Hunger Games: Mockingjay - Part 2",
       "Spanish Title": "Los juegos del hambre: Sinsajo - Parte 2",
       "Media Category": "Movie",
@@ -18877,5 +18882,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:19:17"
+  "last_updated": "2027-01-01 01:19:37"
 };
