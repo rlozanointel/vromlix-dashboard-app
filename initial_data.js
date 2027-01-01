@@ -5635,27 +5635,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt8613070"
     },
     {
-      "Official Title": "Inside Out",
-      "Spanish Title": "Intensa-Mente",
-      "Genres": "Animation, Family, Adventure, Drama, Comedy",
-      "Release Year": "2015",
-      "Release Date": "2015-06-17",
-      "IMDb Rating": 8.1,
-      "Vromlix Score": 91,
-      "Plot Summary": "When 11-year-old Riley moves to a new city, her Emotions team up to help her through the transition. Joy, Fear, Anger, Disgust and Sadness work together, but when Joy and Sadness get lost, they must journey through unfamiliar places to get back home.",
-      "IMDb Link": "https://www.imdb.com/title/tt2096673/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2015 (Top)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Pete Docter",
-      "Actors": "Amy Poehler, Phyllis Smith, Richard Kind, Bill Hader, Lewis Black",
-      "Original Language": "en",
-      "imdb_id": "tt2096673"
-    },
-    {
       "Official Title": "You Can See Everything",
       "Spanish Title": "Puedes verlo todo",
       "Genres": "Documentary",
@@ -17928,6 +17907,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1951266"
     },
     {
+      "Official Title": "Inside Out",
+      "Spanish Title": "Intensa-Mente",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2015-06-27",
+      "Release Year": "2015",
+      "Release Date": "2015-06-17",
+      "Genres": "Animation, Family, Adventure, Drama, Comedy",
+      "Vromlix Score": 91,
+      "IMDb Rating": 8.1,
+      "IMDb Link": "https://www.imdb.com/title/tt2096673/",
+      "Plot Summary": "When 11-year-old Riley moves to a new city, her Emotions team up to help her through the transition. Joy, Fear, Anger, Disgust and Sadness work together, but when Joy and Sadness get lost, they must journey through unfamiliar places to get back home.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2015 (Top)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Pete Docter",
+      "Actors": "Amy Poehler, Phyllis Smith, Richard Kind, Bill Hader, Lewis Black",
+      "Original Language": "en",
+      "imdb_id": "tt2096673"
+    },
+    {
       "Official Title": "Mad Max: Fury Road",
       "Spanish Title": "Mad Max: Furia en el camino",
       "Media Category": "Movie",
@@ -19092,5 +19097,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 02:04:02"
+  "last_updated": "2027-01-01 02:04:17"
 };
