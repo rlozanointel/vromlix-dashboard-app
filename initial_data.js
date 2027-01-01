@@ -1477,27 +1477,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt7984766"
     },
     {
-      "Official Title": "Independence Day",
-      "Spanish Title": "El Día de la Independencia",
-      "Genres": "Action, Adventure, Science Fiction",
-      "Release Year": "1996",
-      "Release Date": "1996-07-02",
-      "IMDb Rating": 7.0,
-      "Vromlix Score": 68.7,
-      "Plot Summary": "Strange phenomena surface around the globe. The skies ignite. Terror races through the world's major cities. As these extraordinary events unfold, it becomes increasingly clear that a force of incredible magnitude has arrived. Its mission: total annihilation over the Fourth of July weekend. The last hope to stop the destruction is an unlikely group of people united by fate and unimaginable circumstances.",
-      "IMDb Link": "https://www.imdb.com/title/tt0116629/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (TOP ¡Las mejores películas de ALIENS! ...están aquí. 👽👽)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Roland Emmerich",
-      "Actors": "Will Smith, Bill Pullman, Jeff Goldblum, Mary McDonnell, Judd Hirsch",
-      "Original Language": "en",
-      "imdb_id": "tt0116629"
-    },
-    {
       "Official Title": "Yellow Letters",
       "Spanish Title": "Cartas amarillas",
       "Genres": "Drama",
@@ -18729,6 +18708,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0116996"
     },
     {
+      "Official Title": "Independence Day",
+      "Spanish Title": "El Día de la Independencia",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "1996-07-27",
+      "Release Year": "1996",
+      "Release Date": "1996-07-02",
+      "Genres": "Action, Adventure, Science Fiction",
+      "Vromlix Score": 68.7,
+      "IMDb Rating": 7.0,
+      "IMDb Link": "https://www.imdb.com/title/tt0116629/",
+      "Plot Summary": "Strange phenomena surface around the globe. The skies ignite. Terror races through the world's major cities. As these extraordinary events unfold, it becomes increasingly clear that a force of incredible magnitude has arrived. Its mission: total annihilation over the Fourth of July weekend. The last hope to stop the destruction is an unlikely group of people united by fate and unimaginable circumstances.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (TOP ¡Las mejores películas de ALIENS! ...están aquí. 👽👽)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Roland Emmerich",
+      "Actors": "Will Smith, Bill Pullman, Jeff Goldblum, Mary McDonnell, Judd Hirsch",
+      "Original Language": "en",
+      "imdb_id": "tt0116629"
+    },
+    {
       "Official Title": "The Flintstones",
       "Spanish Title": "Los Picapiedra",
       "Media Category": "Movie",
@@ -18827,5 +18832,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:04:56"
+  "last_updated": "2027-01-01 01:07:22"
 };
