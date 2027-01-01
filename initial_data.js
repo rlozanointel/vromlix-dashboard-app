@@ -2464,27 +2464,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1598778"
     },
     {
-      "Official Title": "The Platform",
-      "Spanish Title": "El hoyo",
-      "Genres": "Drama, Science Fiction, Thriller",
-      "Release Year": "2019",
-      "Release Date": "2019-11-08",
-      "IMDb Rating": 7.0,
-      "Vromlix Score": 74.7,
-      "Plot Summary": "A slab of food descends down a vertical facility. The residents above eat heartily, leaving those below starving and desperate. A rebellion is imminent.",
-      "IMDb Link": "https://www.imdb.com/title/tt8228288/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2020 (Top)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "ES",
-      "Directors": "Galder Gaztelu-Urrutia",
-      "Actors": "Ivan Massagué, Antonia San Juan, Zorion Eguileor, Emilio Buale, Alexandra Masangkay",
-      "Original Language": "es",
-      "imdb_id": "tt8228288"
-    },
-    {
       "Official Title": "Philadelphia",
       "Spanish Title": "Filadelfia",
       "Genres": "Drama",
@@ -17761,6 +17740,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1442437"
     },
     {
+      "Official Title": "The Platform",
+      "Spanish Title": "El hoyo",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2020-03-28",
+      "Release Year": "2019",
+      "Release Date": "2019-11-08",
+      "Genres": "Drama, Science Fiction, Thriller",
+      "Vromlix Score": 74.7,
+      "IMDb Rating": 7.0,
+      "IMDb Link": "https://www.imdb.com/title/tt8228288/",
+      "Plot Summary": "A slab of food descends down a vertical facility. The residents above eat heartily, leaving those below starving and desperate. A rebellion is imminent.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2020 (Top)",
+      "Next Episode Date": null,
+      "Country": "ES",
+      "Directors": "Galder Gaztelu-Urrutia",
+      "Actors": "Ivan Massagué, Antonia San Juan, Zorion Eguileor, Emilio Buale, Alexandra Masangkay",
+      "Original Language": "es",
+      "imdb_id": "tt8228288"
+    },
+    {
       "Official Title": "BoJack Horseman",
       "Spanish Title": "BoJack Horseman",
       "Media Category": "Series",
@@ -18847,5 +18852,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:11:44"
+  "last_updated": "2027-01-01 01:15:31"
 };
