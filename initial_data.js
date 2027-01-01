@@ -994,27 +994,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0114069"
     },
     {
-      "Official Title": "The Crime of Padre Amaro",
-      "Spanish Title": "El crimen del padre Amaro",
-      "Genres": "Drama, Romance",
-      "Release Year": "2002",
-      "Release Date": "2002-10-01",
-      "IMDb Rating": 6.7,
-      "Vromlix Score": 63,
-      "Plot Summary": "Sent to Mexico to help take care of aging Father Benito, young Father Amaro faces a moral challenge when he meets a 16-year-old girl who he starts an affair with. Likewise, the girl's mother had been having an affair with Father Benito. Father Amaro must choose between a holy or sinful life.",
-      "IMDb Link": "https://www.imdb.com/title/tt0313196/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (TOP - 10 películas CONTROVERSIALES)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "MX",
-      "Directors": "Carlos Carrera",
-      "Actors": "Gael García Bernal, Ana Claudia Talancón, Sancho Gracia, Angélica Aragón, Luisa Huertas",
-      "Original Language": "es",
-      "imdb_id": "tt0313196"
-    },
-    {
       "Official Title": "Child's Play",
       "Spanish Title": "Chucky: El muñeco diabólico",
       "Genres": "Horror",
@@ -18522,6 +18501,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0108778"
     },
     {
+      "Official Title": "The Crime of Padre Amaro",
+      "Spanish Title": "El crimen del padre Amaro",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2002-10-12",
+      "Release Year": "2002",
+      "Release Date": "2002-10-01",
+      "Genres": "Drama, Romance",
+      "Vromlix Score": 63,
+      "IMDb Rating": 6.7,
+      "IMDb Link": "https://www.imdb.com/title/tt0313196/",
+      "Plot Summary": "Sent to Mexico to help take care of aging Father Benito, young Father Amaro faces a moral challenge when he meets a 16-year-old girl who he starts an affair with. Likewise, the girl's mother had been having an affair with Father Benito. Father Amaro must choose between a holy or sinful life.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (TOP - 10 películas CONTROVERSIALES)",
+      "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Carlos Carrera",
+      "Actors": "Gael García Bernal, Ana Claudia Talancón, Sancho Gracia, Angélica Aragón, Luisa Huertas",
+      "Original Language": "es",
+      "imdb_id": "tt0313196"
+    },
+    {
       "Official Title": "Band of Brothers",
       "Spanish Title": "Hermanos de Sangre",
       "Media Category": "Series",
@@ -18802,5 +18807,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:00:24"
+  "last_updated": "2027-01-01 01:02:55"
 };
