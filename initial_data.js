@@ -3283,27 +3283,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt21064584"
     },
     {
-      "Official Title": "The Last Temptation of Christ",
-      "Spanish Title": "La última tentación de Cristo",
-      "Genres": "Drama",
-      "Release Year": "1988",
-      "Release Date": "1988-05-28",
-      "IMDb Rating": 7.5,
-      "Vromlix Score": 79,
-      "Plot Summary": "Jesus, a humble Judean carpenter beginning to see that he is the son of God, is drawn into revolutionary action against the Roman occupiers by Judas -- despite his protestations that love, not violence, is the path to salvation. The burden of being the savior of mankind torments Jesus throughout his life, leading him to doubt.",
-      "IMDb Link": "https://www.imdb.com/title/tt0095497/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (TOP - 10 películas CONTROVERSIALES)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Martin Scorsese",
-      "Actors": "Willem Dafoe, Harvey Keitel, Paul Greco, Steve Shill, David Bowie",
-      "Original Language": "en",
-      "imdb_id": "tt0095497"
-    },
-    {
       "Official Title": "The Plague",
       "Spanish Title": "La plaga",
       "Genres": "Drama, Thriller, Horror",
@@ -18819,6 +18798,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0097428"
     },
     {
+      "Official Title": "The Last Temptation of Christ",
+      "Spanish Title": "La última tentación de Cristo",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "1988-08-20",
+      "Release Year": "1988",
+      "Release Date": "1988-05-28",
+      "Genres": "Drama",
+      "Vromlix Score": 79,
+      "IMDb Rating": 7.5,
+      "IMDb Link": "https://www.imdb.com/title/tt0095497/",
+      "Plot Summary": "Jesus, a humble Judean carpenter beginning to see that he is the son of God, is drawn into revolutionary action against the Roman occupiers by Judas -- despite his protestations that love, not violence, is the path to salvation. The burden of being the savior of mankind torments Jesus throughout his life, leading him to doubt.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (TOP - 10 películas CONTROVERSIALES)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Martin Scorsese",
+      "Actors": "Willem Dafoe, Harvey Keitel, Paul Greco, Steve Shill, David Bowie",
+      "Original Language": "en",
+      "imdb_id": "tt0095497"
+    },
+    {
       "Official Title": "Gremlins",
       "Spanish Title": "Gremlins",
       "Media Category": "Movie",
@@ -18917,5 +18922,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:24:05"
+  "last_updated": "2027-01-01 01:24:24"
 };
