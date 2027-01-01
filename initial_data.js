@@ -5593,27 +5593,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0063522"
     },
     {
-      "Official Title": "12 Years a Slave",
-      "Spanish Title": "12 Años de Esclavitud",
-      "Genres": "Drama, History",
-      "Release Year": "2013",
-      "Release Date": "2013-10-18",
-      "IMDb Rating": 8.1,
-      "Vromlix Score": 90.7,
-      "Plot Summary": "In the pre-Civil War United States, Solomon Northup, a free black man from upstate New York, is abducted and sold into slavery. Facing cruelty as well as unexpected kindnesses Solomon struggles not only to stay alive, but to retain his dignity. In the twelfth year of his unforgettable odyssey, Solomon’s chance meeting with a Canadian abolitionist will forever alter his life.",
-      "IMDb Link": "https://www.imdb.com/title/tt2024544/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (AMERICAN FICTION: La gran SORPRESA del OSCAR)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Steve McQueen",
-      "Actors": "Chiwetel Ejiofor, Michael Fassbender, Lupita Nyong'o, Benedict Cumberbatch, Paul Dano",
-      "Original Language": "en",
-      "imdb_id": "tt2024544"
-    },
-    {
       "Official Title": "The Lord of the Rings: The Fellowship of the Ring",
       "Spanish Title": "El señor de los anillos: La comunidad del anillo",
       "Genres": "Adventure, Fantasy, Action",
@@ -18100,6 +18079,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0460649"
     },
     {
+      "Official Title": "12 Years a Slave",
+      "Spanish Title": "12 Años de Esclavitud",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2014-03-01",
+      "Release Year": "2013",
+      "Release Date": "2013-10-18",
+      "Genres": "Drama, History",
+      "Vromlix Score": 90.7,
+      "IMDb Rating": 8.1,
+      "IMDb Link": "https://www.imdb.com/title/tt2024544/",
+      "Plot Summary": "In the pre-Civil War United States, Solomon Northup, a free black man from upstate New York, is abducted and sold into slavery. Facing cruelty as well as unexpected kindnesses Solomon struggles not only to stay alive, but to retain his dignity. In the twelfth year of his unforgettable odyssey, Solomon’s chance meeting with a Canadian abolitionist will forever alter his life.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (AMERICAN FICTION: La gran SORPRESA del OSCAR)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Steve McQueen",
+      "Actors": "Chiwetel Ejiofor, Michael Fassbender, Lupita Nyong'o, Benedict Cumberbatch, Paul Dano",
+      "Original Language": "en",
+      "imdb_id": "tt2024544"
+    },
+    {
       "Official Title": "The Hunger Games: Catching Fire",
       "Spanish Title": "Los juegos del hambre: En llamas",
       "Media Category": "Movie",
@@ -19082,5 +19087,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 02:03:08"
+  "last_updated": "2027-01-01 02:03:51"
 };
