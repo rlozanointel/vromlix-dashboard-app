@@ -4039,27 +4039,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt10366206"
     },
     {
-      "Official Title": "Blade Runner 2049",
-      "Spanish Title": "Blade Runner 2049",
-      "Genres": "Science Fiction, Drama",
-      "Release Year": "2017",
-      "Release Date": "2017-10-04",
-      "IMDb Rating": 8.0,
-      "Vromlix Score": 83,
-      "Plot Summary": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what's left of society into chaos. K's discovery leads him on a quest to find Rick Deckard, a former LAPD blade runner who has been missing for 30 years.",
-      "IMDb Link": "https://www.imdb.com/title/tt1856101/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2017 (Top #1)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Denis Villeneuve",
-      "Actors": "Ryan Gosling, Harrison Ford, Ana de Armas, Dave Bautista, Robin Wright",
-      "Original Language": "en",
-      "imdb_id": "tt1856101"
-    },
-    {
       "Official Title": "Little Miss Sunshine",
       "Spanish Title": "Pequeña Miss Sunshine",
       "Genres": "Comedy, Drama",
@@ -17839,6 +17818,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt2380307"
     },
     {
+      "Official Title": "Blade Runner 2049",
+      "Spanish Title": "Blade Runner 2049",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2017-10-14",
+      "Release Year": "2017",
+      "Release Date": "2017-10-04",
+      "Genres": "Science Fiction, Drama",
+      "Vromlix Score": 83,
+      "IMDb Rating": 8.0,
+      "IMDb Link": "https://www.imdb.com/title/tt1856101/",
+      "Plot Summary": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what's left of society into chaos. K's discovery leads him on a quest to find Rick Deckard, a former LAPD blade runner who has been missing for 30 years.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2017 (Top #1)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Denis Villeneuve",
+      "Actors": "Ryan Gosling, Harrison Ford, Ana de Armas, Dave Bautista, Robin Wright",
+      "Original Language": "en",
+      "imdb_id": "tt1856101"
+    },
+    {
       "Official Title": "Time Trap",
       "Spanish Title": "Trampa de tiempo",
       "Media Category": "Movie",
@@ -18977,5 +18982,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:36:37"
+  "last_updated": "2027-01-01 01:36:58"
 };
