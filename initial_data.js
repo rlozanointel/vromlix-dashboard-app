@@ -3724,27 +3724,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt37171180"
     },
     {
-      "Official Title": "Furiosa: A Mad Max Saga",
-      "Spanish Title": "Furiosa: De la saga Mad Max",
-      "Genres": "Action, Science Fiction, Adventure",
-      "Release Year": "2024",
-      "Release Date": "2024-05-22",
-      "IMDb Rating": 7.4,
-      "Vromlix Score": 81,
-      "Plot Summary": "As the world falls, young Furiosa is snatched from the Green Place of Many Mothers into the hands of a great biker horde led by the warlord Dementus. Sweeping through the wasteland, they encounter the citadel presided over by Immortan Joe. The two tyrants wage war for dominance, and Furiosa must survive many trials as she puts together the means to find her way home.",
-      "IMDb Link": "https://www.imdb.com/title/tt12037194/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2024 (Mención)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "AU, US",
-      "Directors": "George Miller",
-      "Actors": "Anya Taylor-Joy, Chris Hemsworth, Tom Burke, Alyla Browne, George Shevtsov",
-      "Original Language": "en",
-      "imdb_id": "tt12037194"
-    },
-    {
       "Official Title": "I'm No Longer Here",
       "Spanish Title": "Ya no estoy aquí",
       "Genres": "Drama",
@@ -16639,6 +16618,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt22022452"
     },
     {
+      "Official Title": "Furiosa: A Mad Max Saga",
+      "Spanish Title": "Furiosa: De la saga Mad Max",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2024-06-01",
+      "Release Year": "2024",
+      "Release Date": "2024-05-22",
+      "Genres": "Action, Science Fiction, Adventure",
+      "Vromlix Score": 81,
+      "IMDb Rating": 7.4,
+      "IMDb Link": "https://www.imdb.com/title/tt12037194/",
+      "Plot Summary": "As the world falls, young Furiosa is snatched from the Green Place of Many Mothers into the hands of a great biker horde led by the warlord Dementus. Sweeping through the wasteland, they encounter the citadel presided over by Immortan Joe. The two tyrants wage war for dominance, and Furiosa must survive many trials as she puts together the means to find her way home.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2024 (Mención)",
+      "Next Episode Date": null,
+      "Country": "AU, US",
+      "Directors": "George Miller",
+      "Actors": "Anya Taylor-Joy, Chris Hemsworth, Tom Burke, Alyla Browne, George Shevtsov",
+      "Original Language": "en",
+      "imdb_id": "tt12037194"
+    },
+    {
       "Official Title": "Challengers",
       "Spanish Title": "Desafiantes",
       "Media Category": "Movie",
@@ -18947,5 +18952,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:28:11"
+  "last_updated": "2027-01-01 01:29:36"
 };
