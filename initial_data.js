@@ -4585,27 +4585,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt5363618"
     },
     {
-      "Official Title": "Amores Perros",
-      "Spanish Title": "Amores perros",
-      "Genres": "Drama, Thriller",
-      "Release Year": "2000",
-      "Release Date": "2000-06-16",
-      "IMDb Rating": 8.0,
-      "Vromlix Score": 85.3,
-      "Plot Summary": "A fatalistic car crash in Mexico city sets off a chain of events in the lives of three people: a supermodel, a young man wanting to run off with his sister-in-law, and a homeless man.",
-      "IMDb Link": "https://www.imdb.com/title/tt0245712/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (Reseñas Destacadas y NYT 100 (Gaby Meza))",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "MX",
-      "Directors": "Alejandro G. Iñárritu",
-      "Actors": "Emilio Echevarría, Gael García Bernal, Goya Toledo, Álvaro Guerrero, Vanessa Bauche",
-      "Original Language": "es",
-      "imdb_id": "tt0245712"
-    },
-    {
       "Official Title": "Poor Things",
       "Spanish Title": "Pobres Criaturas",
       "Genres": "Science Fiction, Romance, Comedy",
@@ -18507,6 +18486,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0146316"
     },
     {
+      "Official Title": "Amores Perros",
+      "Spanish Title": "Amores perros",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2000-06-24",
+      "Release Year": "2000",
+      "Release Date": "2000-06-16",
+      "Genres": "Drama, Thriller",
+      "Vromlix Score": 85.3,
+      "IMDb Rating": 8.0,
+      "IMDb Link": "https://www.imdb.com/title/tt0245712/",
+      "Plot Summary": "A fatalistic car crash in Mexico city sets off a chain of events in the lives of three people: a supermodel, a young man wanting to run off with his sister-in-law, and a homeless man.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (Reseñas Destacadas y NYT 100 (Gaby Meza))",
+      "Next Episode Date": null,
+      "Country": "MX",
+      "Directors": "Alejandro G. Iñárritu",
+      "Actors": "Emilio Echevarría, Gael García Bernal, Goya Toledo, Álvaro Guerrero, Vanessa Bauche",
+      "Original Language": "es",
+      "imdb_id": "tt0245712"
+    },
+    {
       "Official Title": "Cinema Paradiso",
       "Spanish Title": "Cinema Paradiso",
       "Media Category": "Movie",
@@ -19047,5 +19052,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:47:46"
+  "last_updated": "2027-01-01 01:48:00"
 };
