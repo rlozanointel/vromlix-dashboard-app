@@ -4417,27 +4417,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt15339456"
     },
     {
-      "Official Title": "Dune: Part Two",
-      "Spanish Title": "Duna: Parte dos",
-      "Genres": "Science Fiction, Adventure",
-      "Release Year": "2024",
-      "Release Date": "2024-02-27",
-      "IMDb Rating": 8.4,
-      "Vromlix Score": 85,
-      "Plot Summary": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
-      "IMDb Link": "https://www.imdb.com/title/tt15239678/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2024 (Top #3)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Denis Villeneuve",
-      "Actors": "Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem, Josh Brolin",
-      "Original Language": "en",
-      "imdb_id": "tt15239678"
-    },
-    {
       "Official Title": "The Terminator",
       "Spanish Title": "Terminator: El exterminador",
       "Genres": "Action, Thriller, Science Fiction",
@@ -16444,6 +16423,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt9859436"
     },
     {
+      "Official Title": "Dune: Part Two",
+      "Spanish Title": "Duna: Parte dos",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2024-03-09",
+      "Release Year": "2024",
+      "Release Date": "2024-02-27",
+      "Genres": "Science Fiction, Adventure",
+      "Vromlix Score": 85,
+      "IMDb Rating": 8.4,
+      "IMDb Link": "https://www.imdb.com/title/tt15239678/",
+      "Plot Summary": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family. Facing a choice between the love of his life and the fate of the known universe, Paul endeavors to prevent a terrible future only he can foresee.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2024 (Top #3)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Denis Villeneuve",
+      "Actors": "Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem, Josh Brolin",
+      "Original Language": "en",
+      "imdb_id": "tt15239678"
+    },
+    {
       "Official Title": "The Game of Keys",
       "Spanish Title": "El juego de las llaves",
       "Media Category": "Series",
@@ -19012,5 +19017,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:42:15"
+  "last_updated": "2027-01-01 01:42:48"
 };
