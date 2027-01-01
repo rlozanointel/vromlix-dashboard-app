@@ -4060,27 +4060,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0449059"
     },
     {
-      "Official Title": "Die Hard",
-      "Spanish Title": "Duro de matar",
-      "Genres": "Action, Thriller",
-      "Release Year": "1988",
-      "Release Date": "1988-07-15",
-      "IMDb Rating": 8.2,
-      "Vromlix Score": 83,
-      "Plot Summary": "High above the city of L.A. a team of terrorists has seized a building, taken hostages, and declared war. One man has managed to escape - an off-duty cop hiding somewhere inside. He's alone, tired - and the only chance anyone has got.",
-      "IMDb Link": "https://www.imdb.com/title/tt0095016/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (TOP 7 Películas ANTI-NAVIDEÑAS)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "John McTiernan",
-      "Actors": "Bruce Willis, Alan Rickman, Alexander Godunov, Bonnie Bedelia, Reginald VelJohnson",
-      "Original Language": "en",
-      "imdb_id": "tt0095016"
-    },
-    {
       "Official Title": "American Fiction",
       "Spanish Title": "Ficción Estadounidense",
       "Genres": "Comedy, Drama",
@@ -18858,6 +18837,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0097428"
     },
     {
+      "Official Title": "Die Hard",
+      "Spanish Title": "Duro de matar",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "1988-12-24",
+      "Release Year": "1988",
+      "Release Date": "1988-07-15",
+      "Genres": "Action, Thriller",
+      "Vromlix Score": 83,
+      "IMDb Rating": 8.2,
+      "IMDb Link": "https://www.imdb.com/title/tt0095016/",
+      "Plot Summary": "High above the city of L.A. a team of terrorists has seized a building, taken hostages, and declared war. One man has managed to escape - an off-duty cop hiding somewhere inside. He's alone, tired - and the only chance anyone has got.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (TOP 7 Películas ANTI-NAVIDEÑAS)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "John McTiernan",
+      "Actors": "Bruce Willis, Alan Rickman, Alexander Godunov, Bonnie Bedelia, Reginald VelJohnson",
+      "Original Language": "en",
+      "imdb_id": "tt0095016"
+    },
+    {
       "Official Title": "The Last Temptation of Christ",
       "Spanish Title": "La última tentación de Cristo",
       "Media Category": "Movie",
@@ -18982,5 +18987,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:36:58"
+  "last_updated": "2027-01-01 01:37:22"
 };
