@@ -3157,27 +3157,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt3799694"
     },
     {
-      "Official Title": "The Others",
-      "Spanish Title": "Los otros",
-      "Genres": "Horror, Mystery, Thriller",
-      "Release Year": "2001",
-      "Release Date": "2001-08-02",
-      "IMDb Rating": 7.6,
-      "Vromlix Score": 78.3,
-      "Plot Summary": "Grace is a religious woman who lives in an old house kept dark because her two children, Anne and Nicholas, have a rare sensitivity to light. When the family begins to suspect the house is haunted, Grace fights to protect her children at any cost in the face of strange events and disturbing visions.",
-      "IMDb Link": "https://www.imdb.com/title/tt0230600/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (TAG DEL TERROR | Mis preferidas y odiadas.)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Alejandro Amenábar",
-      "Actors": "Nicole Kidman, Alakina Mann, James Bentley, Fionnula Flanagan, Christopher Eccleston",
-      "Original Language": "en",
-      "imdb_id": "tt0230600"
-    },
-    {
       "Official Title": "28 Days Later",
       "Spanish Title": "Exterminio",
       "Genres": "Horror, Thriller, Science Fiction",
@@ -18492,6 +18471,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0185906"
     },
     {
+      "Official Title": "The Others",
+      "Spanish Title": "Los otros",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2001-11-10",
+      "Release Year": "2001",
+      "Release Date": "2001-08-02",
+      "Genres": "Horror, Mystery, Thriller",
+      "Vromlix Score": 78.3,
+      "IMDb Rating": 7.6,
+      "IMDb Link": "https://www.imdb.com/title/tt0230600/",
+      "Plot Summary": "Grace is a religious woman who lives in an old house kept dark because her two children, Anne and Nicholas, have a rare sensitivity to light. When the family begins to suspect the house is haunted, Grace fights to protect her children at any cost in the face of strange events and disturbing visions.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (TAG DEL TERROR | Mis preferidas y odiadas.)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Alejandro Amenábar",
+      "Actors": "Nicole Kidman, Alakina Mann, James Bentley, Fionnula Flanagan, Christopher Eccleston",
+      "Original Language": "en",
+      "imdb_id": "tt0230600"
+    },
+    {
       "Official Title": "A.I. Artificial Intelligence",
       "Spanish Title": "A.I. - Inteligencia Artificial",
       "Media Category": "Movie",
@@ -18902,5 +18907,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:22:19"
+  "last_updated": "2027-01-01 01:22:52"
 };
