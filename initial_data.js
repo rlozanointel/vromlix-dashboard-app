@@ -4144,27 +4144,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt5104604"
     },
     {
-      "Official Title": "Star Wars: The Force Awakens",
-      "Spanish Title": "Star Wars: El despertar de la fuerza",
-      "Genres": "Adventure, Action, Science Fiction",
-      "Release Year": "2015",
-      "Release Date": "2015-12-15",
-      "IMDb Rating": 7.7,
-      "Vromlix Score": 83.3,
-      "Plot Summary": "Thirty years after defeating the Galactic Empire, Han Solo and his allies face a new threat from the evil Kylo Ren and his army of Stormtroopers.",
-      "IMDb Link": "https://www.imdb.com/title/tt2488496/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2015 (Top)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "J.J. Abrams",
-      "Actors": "Daisy Ridley, John Boyega, Oscar Isaac, Adam Driver, Carrie Fisher",
-      "Original Language": "en",
-      "imdb_id": "tt2488496"
-    },
-    {
       "Official Title": "Sicario",
       "Spanish Title": "Sicario: Tierra de nadie",
       "Genres": "Action, Crime, Thriller",
@@ -18031,6 +18010,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1663202"
     },
     {
+      "Official Title": "Star Wars: The Force Awakens",
+      "Spanish Title": "Star Wars: El despertar de la fuerza",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2015-12-26",
+      "Release Year": "2015",
+      "Release Date": "2015-12-15",
+      "Genres": "Adventure, Action, Science Fiction",
+      "Vromlix Score": 83.3,
+      "IMDb Rating": 7.7,
+      "IMDb Link": "https://www.imdb.com/title/tt2488496/",
+      "Plot Summary": "Thirty years after defeating the Galactic Empire, Han Solo and his allies face a new threat from the evil Kylo Ren and his army of Stormtroopers.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2015 (Top)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "J.J. Abrams",
+      "Actors": "Daisy Ridley, John Boyega, Oscar Isaac, Adam Driver, Carrie Fisher",
+      "Original Language": "en",
+      "imdb_id": "tt2488496"
+    },
+    {
       "Official Title": "The Hunger Games: Mockingjay - Part 2",
       "Spanish Title": "Los juegos del hambre: Sinsajo - Parte 2",
       "Media Category": "Movie",
@@ -18987,5 +18992,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:37:22"
+  "last_updated": "2027-01-01 01:40:34"
 };
