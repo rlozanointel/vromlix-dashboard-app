@@ -4417,27 +4417,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt15339456"
     },
     {
-      "Official Title": "The Terminator",
-      "Spanish Title": "Terminator: El exterminador",
-      "Genres": "Action, Thriller, Science Fiction",
-      "Release Year": "1984",
-      "Release Date": "1984-10-26",
-      "IMDb Rating": 8.1,
-      "Vromlix Score": 85,
-      "Plot Summary": "In the post-apocalyptic future, reigning tyrannical supercomputers teleport a cyborg assassin known as the \"Terminator\" back to 1984 to kill Sarah Connor, whose unborn son is destined to lead insurgents against 21st century mechanical hegemony. Meanwhile, the human-resistance movement dispatches a lone warrior to safeguard Sarah. Can he stop the virtually indestructible killing machine?",
-      "IMDb Link": "https://www.imdb.com/title/tt0088247/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (#TAG - 18 FAVORITAS EN CINE (TERROR, COMEDIA, CULPOSA Y MÁS))",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "James Cameron",
-      "Actors": "Arnold Schwarzenegger, Michael Biehn, Linda Hamilton, Paul Winfield, Lance Henriksen",
-      "Original Language": "en",
-      "imdb_id": "tt0088247"
-    },
-    {
       "Official Title": "Princess Mononoke",
       "Spanish Title": "La princesa Mononoke",
       "Genres": "Adventure, Fantasy, Animation",
@@ -18893,6 +18872,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0095497"
     },
     {
+      "Official Title": "The Terminator",
+      "Spanish Title": "Terminator: El exterminador",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "1985-07-13",
+      "Release Year": "1984",
+      "Release Date": "1984-10-26",
+      "Genres": "Action, Thriller, Science Fiction",
+      "Vromlix Score": 85,
+      "IMDb Rating": 8.1,
+      "IMDb Link": "https://www.imdb.com/title/tt0088247/",
+      "Plot Summary": "In the post-apocalyptic future, reigning tyrannical supercomputers teleport a cyborg assassin known as the \"Terminator\" back to 1984 to kill Sarah Connor, whose unborn son is destined to lead insurgents against 21st century mechanical hegemony. Meanwhile, the human-resistance movement dispatches a lone warrior to safeguard Sarah. Can he stop the virtually indestructible killing machine?",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (#TAG - 18 FAVORITAS EN CINE (TERROR, COMEDIA, CULPOSA Y MÁS))",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "James Cameron",
+      "Actors": "Arnold Schwarzenegger, Michael Biehn, Linda Hamilton, Paul Winfield, Lance Henriksen",
+      "Original Language": "en",
+      "imdb_id": "tt0088247"
+    },
+    {
       "Official Title": "Gremlins",
       "Spanish Title": "Gremlins",
       "Media Category": "Movie",
@@ -19017,5 +19022,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:42:48"
+  "last_updated": "2027-01-01 01:43:11"
 };
