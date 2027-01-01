@@ -4459,27 +4459,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt5083702"
     },
     {
-      "Official Title": "Birdman or (The Unexpected Virtue of Ignorance)",
-      "Spanish Title": "Birdman o (La inesperada virtud de la ignorancia)",
-      "Genres": "Drama, Comedy",
-      "Release Year": "2014",
-      "Release Date": "2014-10-17",
-      "IMDb Rating": 7.7,
-      "Vromlix Score": 85,
-      "Plot Summary": "A fading actor best known for his portrayal of a popular superhero attempts to mount a comeback by appearing in a Broadway play. As opening night approaches, his attempts to become more altruistic, rebuild his career, and reconnect with friends and family prove more difficult than expected.",
-      "IMDb Link": "https://www.imdb.com/title/tt2562232/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (Reseñas Destacadas y NYT 100 (Gaby Meza))",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Alejandro G. Iñárritu",
-      "Actors": "Michael Keaton, Emma Stone, Zach Galifianakis, Edward Norton, Andrea Riseborough",
-      "Original Language": "en",
-      "imdb_id": "tt2562232"
-    },
-    {
       "Official Title": "Fantastic Mr. Fox",
       "Spanish Title": "El fantástico Sr. Zorro",
       "Genres": "Adventure, Animation, Comedy, Family",
@@ -18040,6 +18019,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1951266"
     },
     {
+      "Official Title": "Birdman or (The Unexpected Virtue of Ignorance)",
+      "Spanish Title": "Birdman o (La inesperada virtud de la ignorancia)",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2014-11-22",
+      "Release Year": "2014",
+      "Release Date": "2014-10-17",
+      "Genres": "Drama, Comedy",
+      "Vromlix Score": 85,
+      "IMDb Rating": 7.7,
+      "IMDb Link": "https://www.imdb.com/title/tt2562232/",
+      "Plot Summary": "A fading actor best known for his portrayal of a popular superhero attempts to mount a comeback by appearing in a Broadway play. As opening night approaches, his attempts to become more altruistic, rebuild his career, and reconnect with friends and family prove more difficult than expected.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (Reseñas Destacadas y NYT 100 (Gaby Meza))",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Alejandro G. Iñárritu",
+      "Actors": "Michael Keaton, Emma Stone, Zach Galifianakis, Edward Norton, Andrea Riseborough",
+      "Original Language": "en",
+      "imdb_id": "tt2562232"
+    },
+    {
       "Official Title": "The Hunger Games: Mockingjay - Part 1",
       "Spanish Title": "Los juegos del hambre: Sinsajo - Parte 1",
       "Media Category": "Movie",
@@ -19022,5 +19027,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:43:11"
+  "last_updated": "2027-01-01 01:43:52"
 };
