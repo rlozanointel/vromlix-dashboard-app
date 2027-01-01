@@ -3388,27 +3388,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt1179933"
     },
     {
-      "Official Title": "Challengers",
-      "Spanish Title": "Desafiantes",
-      "Genres": "Drama, Romance",
-      "Release Year": "2024",
-      "Release Date": "2024-04-18",
-      "IMDb Rating": 7.0,
-      "Vromlix Score": 80,
-      "Plot Summary": "Tennis player turned coach Tashi has taken her husband, Art, and transformed him into a world-famous Major champion. To jolt him out of his recent losing streak, she signs him up for a \"Challenger\" event — close to the lowest level of pro tournament — where he finds himself standing across the net from his former best friend and Tashi's former boyfriend.",
-      "IMDb Link": "https://www.imdb.com/title/tt16426418/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco 2024 (Top #7)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Luca Guadagnino",
-      "Actors": "Zendaya, Mike Faist, Josh O'Connor, Darnell Appling, Bryan Doo",
-      "Original Language": "en",
-      "imdb_id": "tt16426418"
-    },
-    {
       "Official Title": "When Evil Lurks",
       "Spanish Title": "Cuando acecha la maldad",
       "Genres": "Horror, Thriller",
@@ -16681,6 +16660,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt22022452"
     },
     {
+      "Official Title": "Challengers",
+      "Spanish Title": "Desafiantes",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "2024-05-04",
+      "Release Year": "2024",
+      "Release Date": "2024-04-18",
+      "Genres": "Drama, Romance",
+      "Vromlix Score": 80,
+      "IMDb Rating": 7.0,
+      "IMDb Link": "https://www.imdb.com/title/tt16426418/",
+      "Plot Summary": "Tennis player turned coach Tashi has taken her husband, Art, and transformed him into a world-famous Major champion. To jolt him out of his recent losing streak, she signs him up for a \"Challenger\" event — close to the lowest level of pro tournament — where he finds himself standing across the net from his former best friend and Tashi's former boyfriend.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco 2024 (Top #7)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Luca Guadagnino",
+      "Actors": "Zendaya, Mike Faist, Josh O'Connor, Darnell Appling, Bryan Doo",
+      "Original Language": "en",
+      "imdb_id": "tt16426418"
+    },
+    {
       "Official Title": "The Walking Dead: The Ones Who Live",
       "Spanish Title": "The Walking Dead: Sobrevivientes",
       "Media Category": "Series",
@@ -18937,5 +18942,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 01:26:15"
+  "last_updated": "2027-01-01 01:26:32"
 };
