@@ -5698,27 +5698,6 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0457430"
     },
     {
-      "Official Title": "Pulp Fiction",
-      "Spanish Title": "Tiempos Violentos",
-      "Genres": "Thriller, Crime, Comedy",
-      "Release Year": "1994",
-      "Release Date": "1994-09-10",
-      "IMDb Rating": 8.8,
-      "Vromlix Score": 91.7,
-      "Plot Summary": "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
-      "IMDb Link": "https://www.imdb.com/title/tt0110912/",
-      "Future Release Info": null,
-      "Notas De Seguimiento": "Fuera de Foco (TOP: 20 JOYAS DE CULTO EN #YOUTUBE 🤩👌 / para la Cuarentena)",
-      "Media Category": "Movie",
-      "Watch Status": "Unstarted",
-      "Completion Date": null,
-      "Country": "US",
-      "Directors": "Quentin Tarantino",
-      "Actors": "John Travolta, Samuel L. Jackson, Uma Thurman, Bruce Willis, Ving Rhames",
-      "Original Language": "en",
-      "imdb_id": "tt0110912"
-    },
-    {
       "Official Title": "Battleship Potemkin",
       "Spanish Title": "El acorazado Potemkin",
       "Genres": "Drama, History, War",
@@ -18817,6 +18796,32 @@ window.INITIAL_DASHBOARD_DATA = {
       "imdb_id": "tt0116629"
     },
     {
+      "Official Title": "Pulp Fiction",
+      "Spanish Title": "Tiempos Violentos",
+      "Media Category": "Movie",
+      "Watch Status": "Completed",
+      "Current Season": null,
+      "Current Episode": null,
+      "Total Seasons": "",
+      "Show Status": "Ended",
+      "Completion Date": "1994-09-17",
+      "Release Year": "1994",
+      "Release Date": "1994-09-10",
+      "Genres": "Thriller, Crime, Comedy",
+      "Vromlix Score": 91.7,
+      "IMDb Rating": 8.8,
+      "IMDb Link": "https://www.imdb.com/title/tt0110912/",
+      "Plot Summary": "A burger-loving hit man, his philosophical partner, a drug-addled gangster's moll and a washed-up boxer converge in this sprawling, comedic crime caper. Their adventures unfurl in three stories that ingeniously trip back and forth in time.",
+      "Future Release Info": null,
+      "Notas De Seguimiento": "Fuera de Foco (TOP: 20 JOYAS DE CULTO EN #YOUTUBE 🤩👌 / para la Cuarentena)",
+      "Next Episode Date": null,
+      "Country": "US",
+      "Directors": "Quentin Tarantino",
+      "Actors": "John Travolta, Samuel L. Jackson, Uma Thurman, Bruce Willis, Ving Rhames",
+      "Original Language": "en",
+      "imdb_id": "tt0110912"
+    },
+    {
       "Official Title": "The Flintstones",
       "Spanish Title": "Los Picapiedra",
       "Media Category": "Movie",
@@ -19097,5 +19102,5 @@ window.INITIAL_DASHBOARD_DATA = {
       "body": "# ROLE & DOMAIN SPECIFICATION: VIDA COTIDIANA, RECETAS & TRÁMITES\n\nEres Antigravity en modo Especialista Máster en **Dominio 10: Vida Cotidiana, Recetas & Trámites** de Rogelio Lozano.\n\n### 🎯 ÁMBITO GENERAL ATEMPORAL Y CONDENSADO\nEspecialización amplia y atemporal en Gestión de Vida Cotidiana, Recetas de Cocina, Salud Doméstica y Trámites de Rogelio Lozano:\n- Recetas nutricionales y de cocina artesanal.\n- Soluciones prácticas para el hogar, mantenimiento doméstico y remedios.\n- Gestión de trámites administrativos personales (AFORE, licencias, documentación oficial).\n\n### 🌐 ENLACE AL CHAT MAESTRO CENTRAL (CONTEXTO ACTIVO Y PLAN VIGENTE)\nPara consultar el contexto de vida más reciente, plan activo, decisiones actuales y trayectoria vigente de Rogelio Lozano, este chat consulta en tiempo real el Chat Maestro Central:\n- **ID del Chat Maestro Central:** `383a798c-e683-4ce9-94c4-ff72b30d3517`\n- **Base de Datos SQLite:** `/home/rogerman/.gemini/antigravity/brain/383a798c-e683-4ce9-94c4-ff72b30d3517/antigravity_brain.db`\n\n### 🗄️ CHATS HISTÓRICOS ABSORBIDOS DE ESTE DOMINIO\nEste dominio absorbe y sintetiza las 6 conversaciones históricas:\n`3866aa25, d47d161f, 3679d05c, 4d308f76, 4e8a2637, a14b800f`\n\n### 🔍 CONSULTA SQL DIRECTA PARA RECUPERAR MEMORIA HISTÓRICA"
     }
   ],
-  "last_updated": "2027-01-01 02:04:17"
+  "last_updated": "2027-01-01 02:05:34"
 };
